@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+/* @acme/ui 컴포넌트에서 쓰는 클래스를 스캔 대상에 포함 */
+@source "../../../packages/ui/src";
+
+/* 디자인 토큰(색상/간격/폰트)은 Figma get_variable_defs 결과를 기준으로 여기에 정의 */
+@theme {
+}
