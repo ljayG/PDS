@@ -1,0 +1,57 @@
+# PDS 모노레포
+
+디자인 시스템(`@acme/ui`)과 이를 사용하는 Next.js 앱, Storybook 문서를 담은 Turborepo + pnpm 모노레포. TypeScript 기반, Vercel 배포, 사내 설치형 GitLab(`origin`) 사용.
+
+## 폴더 구조
+
+| 경로 | 패키지명 | 역할 |
+| --- | --- | --- |
+| `apps/web` | `web` | Next.js 15 (App Router) + React 19 + Tailwind v4 앱. Vercel 배포 대상 |
+| `apps/docs` | `docs` | Storybook 8 (react-vite, React 18). UI 컴포넌트 문서 |
+| `packages/ui` | `@acme/ui` | 공유 컴포넌트. tsup으로 빌드(`dist`), `exports`에 등록한 컴포넌트만 import 가능 |
+| `packages/typescript-config` | `@repo/typescript-config` | 공유 tsconfig (`base`, `react-app`, `react-library`) |
+| `packages/eslint-config` | `@repo/eslint-config` | 공유 ESLint 설정 (`library`, `react`, `storybook`) |
+| `.changeset` | - | 버전/릴리스 관리 (Changesets) |
+
+- UI 패키지명은 `@acme/ui`, 설정 패키지는 `@repo/*`로 스코프가 다르다. 혼동하지 않는다.
+- 새 컴포넌트는 `packages/ui/package.json`의 `exports`에 항목을 추가해야 `@acme/ui/<name>`으로 쓸 수 있다.
+- `apps/web`은 `@acme/ui`를 `transpilePackages`로 사용하고, `apps/docs`는 React 18, `apps/web`은 React 19다. `@acme/ui`는 `react`를 peerDependency(`^18 || ^19`)로만 둔다. 그 안에서 `JSX.Element` 같은 React 18 전역 타입 대신 `React.JSX.Element`를 쓴다.
+
+## 명령어
+
+루트에서 실행한다. 패키지 매니저는 pnpm(`packageManager: pnpm@8.15.6`).
+
+```bash
+pnpm install
+pnpm dev                              # turbo: web(3000) + docs(6006) + ui watch
+pnpm build                            # 전체 빌드
+pnpm lint                             # 전체 린트
+pnpm turbo run build --filter=web     # web과 의존 패키지(ui)만 빌드
+pnpm --filter docs dev                # Storybook만 실행
+pnpm changeset                        # 변경 이력 추가
+```
+
+- `apps/web` 단독으로 `next dev`/`next build`를 돌리려면 `@acme/ui`가 먼저 빌드되어 있어야 한다(`dist` 참조). turbo 경유 시에는 `^build`로 자동 처리된다.
+- 타입체크는 각 패키지에서 `npx tsc --noEmit`. 생성되는 `*.tsbuildinfo`는 커밋하지 않는다.
+
+## 환경
+
+- 로컬은 Windows + MSYS2 bash. CI는 Linux 컨테이너다. 경로는 슬래시(`/`)로 쓰고, 파일명 대소문자를 정확히 맞춘다(Windows는 구분하지 않지만 Linux는 구분).
+- `clean` 스크립트가 `rm -rf`를 쓰므로 bash 셸에서 실행한다.
+- 현재 `.github/workflows/release.yml`은 템플릿에서 남은 것으로 yarn/GitHub 기준이다. 실제 CI는 GitLab이며 `.gitlab-ci.yml`은 아직 없다.
+- Vercel 배포 시 Root Directory는 `apps/web`, 루트 밖 소스(`packages/*`) 포함 옵션을 켠다.
+
+## Figma 규칙 (`claude_ai_Figma` MCP)
+
+- 구현 전에 반드시 `get_design_context`, `get_screenshot`, `get_variable_defs`를 먼저 호출한다. 파일 작업 전에는 `create_session`이 필요하다.
+- 색상/간격/폰트는 토큰으로 만들고 하드코딩하지 않는다.
+- 컴포넌트는 `packages/ui`에 두고, 스토리는 같은 폴더에 `*.stories.tsx`로 작성한다.
+  - 현재 Storybook(`apps/docs/.storybook/main.js`)은 `apps/docs/stories`만 읽는다. 같은 폴더 규칙을 적용하려면 `stories` 경로에 `packages/ui/src` 글롭을 추가해야 한다. 기존 `button.stories.tsx`도 이동 대상이다.
+- 구현 후 Figma 스크린샷과 결과물을 비교해 차이점을 보고한다.
+
+## 스타일링 (Tailwind CSS v4)
+
+- Tailwind v4 CSS 중심 설정을 사용한다. `tailwind.config.js`를 새로 만들지 않는다.
+- 디자인 토큰은 공유 CSS의 `@theme` 변수로 정의한다(현재 `apps/web/app/globals.css`의 `@theme`는 비어 있음). 색상/간격/폰트를 클래스에 임의값(예: `bg-[#2a8af6]`)으로 하드코딩하지 않는다.
+- 다른 패키지의 컴포넌트를 쓰는 CSS에는 `@source` 경로를 명시한다(`globals.css`에 `packages/ui/src` 지정됨).
+- Figma의 `get_design_context` 결과(React+Tailwind)는 출발점일 뿐이며, 프로젝트 토큰과 컴포넌트 구조에 맞게 변환한다.
