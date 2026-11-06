@@ -38,7 +38,7 @@ pnpm changeset                        # 변경 이력 추가
 
 - 로컬은 Windows + MSYS2 bash. CI는 Linux 컨테이너다. 경로는 슬래시(`/`)로 쓰고, 파일명 대소문자를 정확히 맞춘다(Windows는 구분하지 않지만 Linux는 구분).
 - `clean` 스크립트가 `rm -rf`를 쓰므로 bash 셸에서 실행한다.
-- 현재 `.github/workflows/release.yml`은 템플릿에서 남은 것으로 yarn/GitHub 기준이다. 실제 CI는 GitLab이며 `.gitlab-ci.yml`은 아직 없다.
+- CI는 사내 GitLab의 `.gitlab-ci.yml`이다. MR과 `main` 푸시에서 `lint`, `build`를 실행한다. CI는 pnpm 9.9.0을 쓴다(락파일이 v9 형식이라 `packageManager`의 8.15.6과 다름).
 - Vercel 배포 시 Root Directory는 `apps/web`, 루트 밖 소스(`packages/*`) 포함 옵션을 켠다.
 
 ## Figma 규칙 (`claude_ai_Figma` MCP)
