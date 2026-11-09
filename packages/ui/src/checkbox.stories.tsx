@@ -67,6 +67,19 @@ export const Matrix: Story = {
   ),
 };
 
+// 세로로 쌓아 라벨이 컨테이너 폭만큼 늘어나도 표시가 박스 위에 그려져야 한다 (회귀 방지)
+export const Stacked: Story = {
+  render: () => (
+    <div className="flex w-80 flex-col gap-4">
+      <Checkbox defaultChecked>체크박스</Checkbox>
+      <Checkbox indeterminate>체크박스</Checkbox>
+      <Checkbox defaultChecked variant="check">
+        체크박스
+      </Checkbox>
+    </div>
+  ),
+};
+
 // 박스 없는 형태: 선택 안 됨(연한 회색)과 선택됨(보라색). indeterminate는 정의가 없다.
 export const CheckMatrix: Story = {
   render: () => (

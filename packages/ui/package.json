@@ -38,6 +38,11 @@
       "types": "./src/checkbox.tsx",
       "import": "./dist/checkbox.mjs",
       "require": "./dist/checkbox.js"
+    },
+    "./radio": {
+      "types": "./src/radio.tsx",
+      "import": "./dist/radio.mjs",
+      "require": "./dist/radio.js"
     }
   },
   "scripts": {

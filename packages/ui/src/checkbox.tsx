@@ -107,7 +107,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     return (
       <label
         className={[
-          "inline-grid grid-flow-col items-center gap-x-2 has-disabled:cursor-not-allowed",
+          "inline-grid grid-flow-col items-center justify-start gap-x-2 has-disabled:cursor-not-allowed",
           className,
         ]
           .filter(Boolean)

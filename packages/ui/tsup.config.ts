@@ -9,6 +9,7 @@ export default defineConfig((options) => ({
     "src/button-link.tsx",
     "src/button-group.tsx",
     "src/checkbox.tsx",
+    "src/radio.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

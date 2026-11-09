@@ -136,6 +136,7 @@
   --color-element-primary: var(--color-primary-60);
   --color-element-neutral: var(--color-gray-40);
   --color-element-disabled: var(--color-gray-20);
+  --color-element-disabled-on: var(--color-gray-30);
   --color-border-disabled: var(--color-gray-20);
   --color-text-secondary: var(--color-secondary-70);
   --color-text-disabled-on: var(--color-gray-40);
