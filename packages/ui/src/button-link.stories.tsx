@@ -20,10 +20,15 @@ function OpenNewWindow(): React.JSX.Element {
 }
 
 const meta: Meta<typeof ButtonLink> = {
+  title: "Button/Link",
   component: ButtonLink,
   args: {
     children: "버튼",
-    href: "https://example.com",
+    // .invalid는 방문 기록이 생기지 않아 visited 색이 보이지 않고, 클릭해도 이동하지 않게 막는다
+    href: "https://example.invalid",
+    onClick: (event) => {
+      event.preventDefault();
+    },
     variant: "default",
     size: "large",
     rightIcon: <OpenNewWindow />,
@@ -58,8 +63,11 @@ export const Matrix: Story = {
             {sizes.map((size) => (
               <ButtonLink
                 disabled={disabled}
-                href="https://example.com"
+                href="https://example.invalid"
                 key={size}
+                onClick={(event) => {
+                  event.preventDefault();
+                }}
                 rightIcon={<OpenNewWindow />}
                 size={size}
                 variant={variant}

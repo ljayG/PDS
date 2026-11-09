@@ -3,6 +3,7 @@ import { Button } from "./button";
 import { ButtonGroup } from "./button-group";
 
 const meta: Meta<typeof ButtonGroup> = {
+  title: "Button/Group",
   component: ButtonGroup,
   argTypes: {
     align: { control: { type: "radio" }, options: ["horizontal", "vertical"] },

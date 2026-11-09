@@ -1,3 +1,5 @@
+import { forwardRef } from "react";
+
 export type ButtonGroupAlign = "horizontal" | "vertical";
 /**
  * equal: 버튼들이 같은 크기로 나눠 갖는다 (Figma equal-duo, equal-trio).
@@ -19,7 +21,7 @@ const base = "flex w-full gap-2 px-4";
 const layouts: Record<ButtonGroupAlign, Record<ButtonGroupType, string>> = {
   horizontal: {
     equal: "flex-row [&>*]:min-w-0 [&>*]:flex-1",
-    split: "flex-row [&>*:last-child]:flex-1",
+    split: "flex-row [&>*:not(:first-child)]:flex-1",
   },
   vertical: {
     equal: "flex-col [&>*]:w-full",
@@ -27,23 +29,23 @@ const layouts: Record<ButtonGroupAlign, Record<ButtonGroupType, string>> = {
   },
 };
 
-export function ButtonGroup({
-  children,
-  align = "horizontal",
-  type = "equal",
-  className,
-  ...other
-}: ButtonGroupProps): React.JSX.Element {
-  return (
-    <div
-      className={[base, layouts[align][type], className]
-        .filter(Boolean)
-        .join(" ")}
-      {...other}
-    >
-      {children}
-    </div>
-  );
-}
+export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
+  function ButtonGroup(
+    { children, align = "horizontal", type = "equal", className, ...other },
+    ref,
+  ): React.JSX.Element {
+    return (
+      <div
+        className={[base, layouts[align][type], className]
+          .filter(Boolean)
+          .join(" ")}
+        ref={ref}
+        {...other}
+      >
+        {children}
+      </div>
+    );
+  },
+);
 
 ButtonGroup.displayName = "ButtonGroup";

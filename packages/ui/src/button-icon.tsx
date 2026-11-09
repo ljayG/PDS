@@ -1,3 +1,5 @@
+import { forwardRef } from "react";
+
 export type ButtonIconVariant = "ghost" | "outlined";
 export type ButtonIconSize = "large" | "medium" | "small";
 
@@ -35,24 +37,24 @@ const variants: Record<
   },
 };
 
-export function ButtonIcon({
-  children,
-  variant = "ghost",
-  size = "large",
-  className,
-  ...other
-}: ButtonIconProps): React.JSX.Element {
-  return (
-    <button
-      className={[base, variants[variant][size], className]
-        .filter(Boolean)
-        .join(" ")}
-      type="button"
-      {...other}
-    >
-      {children}
-    </button>
-  );
-}
+export const ButtonIcon = forwardRef<HTMLButtonElement, ButtonIconProps>(
+  function ButtonIcon(
+    { children, variant = "ghost", size = "large", className, ...other },
+    ref,
+  ): React.JSX.Element {
+    return (
+      <button
+        className={[base, variants[variant][size], className]
+          .filter(Boolean)
+          .join(" ")}
+        ref={ref}
+        type="button"
+        {...other}
+      >
+        {children}
+      </button>
+    );
+  },
+);
 
 ButtonIcon.displayName = "ButtonIcon";

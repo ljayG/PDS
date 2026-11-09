@@ -1,3 +1,5 @@
+import { forwardRef } from "react";
+
 export type ButtonTextVariant = "primary" | "secondary";
 export type ButtonTextSize = "large" | "medium" | "small";
 
@@ -36,29 +38,35 @@ const sizes: Record<ButtonTextSize, { button: string; icon: string }> = {
   },
 };
 
-export function ButtonText({
-  children,
-  variant = "primary",
-  size = "large",
-  leftIcon,
-  rightIcon,
-  className,
-  ...other
-}: ButtonTextProps): React.JSX.Element {
-  const style = sizes[size];
-  return (
-    <button
-      className={[base, variants[variant], style.button, className]
-        .filter(Boolean)
-        .join(" ")}
-      type="button"
-      {...other}
-    >
-      {leftIcon ? <span className={style.icon}>{leftIcon}</span> : null}
-      {children}
-      {rightIcon ? <span className={style.icon}>{rightIcon}</span> : null}
-    </button>
-  );
-}
+export const ButtonText = forwardRef<HTMLButtonElement, ButtonTextProps>(
+  function ButtonText(
+    {
+      children,
+      variant = "primary",
+      size = "large",
+      leftIcon,
+      rightIcon,
+      className,
+      ...other
+    },
+    ref,
+  ): React.JSX.Element {
+    const style = sizes[size];
+    return (
+      <button
+        className={[base, variants[variant], style.button, className]
+          .filter(Boolean)
+          .join(" ")}
+        ref={ref}
+        type="button"
+        {...other}
+      >
+        {leftIcon ? <span className={style.icon}>{leftIcon}</span> : null}
+        {children}
+        {rightIcon ? <span className={style.icon}>{rightIcon}</span> : null}
+      </button>
+    );
+  },
+);
 
 ButtonText.displayName = "ButtonText";

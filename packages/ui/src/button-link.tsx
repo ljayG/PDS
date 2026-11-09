@@ -1,3 +1,5 @@
+import { forwardRef } from "react";
+
 export type ButtonLinkVariant = "default" | "subtle";
 export type ButtonLinkSize = "large" | "medium" | "small";
 
@@ -17,7 +19,7 @@ export interface ButtonLinkProps
 const base =
   "inline-flex items-center cursor-pointer border border-transparent px-0.5 underline decoration-from-font " +
   "hover:text-link-hover active:text-link-pressed visited:text-link-visited " +
-  "aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:text-text-disabled";
+  "aria-disabled:pointer-events-none aria-disabled:text-text-disabled";
 
 const variants: Record<ButtonLinkVariant, string> = {
   default: "text-link-default",
@@ -39,33 +41,43 @@ const sizes: Record<ButtonLinkSize, { link: string; icon: string }> = {
   },
 };
 
-export function ButtonLink({
-  children,
-  variant = "default",
-  size = "large",
-  rightIcon,
-  disabled = false,
-  className,
-  href,
-  onClick,
-  ...other
-}: ButtonLinkProps): React.JSX.Element {
-  const style = sizes[size];
-  return (
-    <a
-      aria-disabled={disabled || undefined}
-      className={[base, variants[variant], style.link, className]
-        .filter(Boolean)
-        .join(" ")}
-      href={disabled ? undefined : href}
-      onClick={disabled ? undefined : onClick}
-      tabIndex={disabled ? -1 : undefined}
-      {...other}
-    >
-      {children}
-      {rightIcon ? <span className={style.icon}>{rightIcon}</span> : null}
-    </a>
-  );
-}
+export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
+  function ButtonLink(
+    {
+      children,
+      variant = "default",
+      size = "large",
+      rightIcon,
+      disabled = false,
+      className,
+      href,
+      onClick,
+      tabIndex,
+      ...other
+    },
+    ref,
+  ): React.JSX.Element {
+    const style = sizes[size];
+    // href가 없는 <a>는 링크 role을 잃으므로 비활성일 때 role="link"를 유지한다.
+    // 비활성 상태는 소비자가 넘긴 tabIndex, onClick보다 우선한다.
+    return (
+      <a
+        {...other}
+        aria-disabled={disabled || undefined}
+        className={[base, variants[variant], style.link, className]
+          .filter(Boolean)
+          .join(" ")}
+        href={disabled ? undefined : href}
+        onClick={disabled ? undefined : onClick}
+        ref={ref}
+        role={disabled ? "link" : other.role}
+        tabIndex={disabled ? -1 : tabIndex}
+      >
+        {children}
+        {rightIcon ? <span className={style.icon}>{rightIcon}</span> : null}
+      </a>
+    );
+  },
+);
 
 ButtonLink.displayName = "ButtonLink";

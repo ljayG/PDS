@@ -21,6 +21,7 @@ function Search(): React.JSX.Element {
 }
 
 const meta: Meta<typeof ButtonIcon> = {
+  title: "Button/Icon",
   component: ButtonIcon,
   args: {
     "aria-label": "검색",

@@ -1,3 +1,5 @@
+import { forwardRef } from "react";
+
 export type ButtonVariant = "primary" | "secondary" | "tertiary";
 export type ButtonSize = "large" | "medium" | "small" | "xsmall";
 
@@ -53,21 +55,25 @@ const sizes: Record<ButtonSize, { button: string; left: string; right: string }>
   },
 };
 
-export function Button({
-  children,
-  variant = "primary",
-  size = "large",
-  leftIcon,
-  rightIcon,
-  className,
-  ...other
-}: ButtonProps): React.JSX.Element {
+export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    children,
+    variant = "primary",
+    size = "large",
+    leftIcon,
+    rightIcon,
+    className,
+    ...other
+  },
+  ref,
+): React.JSX.Element {
   const style = sizes[size];
   return (
     <button
       className={[base, variants[variant], style.button, className]
         .filter(Boolean)
         .join(" ")}
+      ref={ref}
       type="button"
       {...other}
     >
@@ -84,6 +90,6 @@ export function Button({
       ) : null}
     </button>
   );
-}
+});
 
 Button.displayName = "Button";

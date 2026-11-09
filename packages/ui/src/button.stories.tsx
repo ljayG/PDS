@@ -6,6 +6,7 @@ const variants: ButtonVariant[] = ["primary", "secondary", "tertiary"];
 const sizes: ButtonSize[] = ["large", "medium", "small", "xsmall"];
 
 const meta: Meta<typeof Button> = {
+  title: "Button/Filled",
   component: Button,
   args: {
     children: "버튼",
