@@ -135,6 +135,23 @@
   --color-element-white: var(--color-gray-0);
   --color-element-primary: var(--color-primary-60);
   --color-element-neutral: var(--color-gray-40);
+  --color-text-secondary: var(--color-secondary-70);
+  --color-text-disabled-on: var(--color-gray-40);
+
+  /* 버튼 색상: Figma color/button/* (스타일 가이드가 아닌 Button 컴포넌트에서 확인) */
+  --color-button-primary-fill: var(--color-primary-60);
+  --color-button-primary-fill-hover: var(--color-primary-70);
+  --color-button-primary-fill-pressed: var(--color-primary-80);
+  --color-button-secondary-fill: var(--color-secondary-5);
+  --color-button-secondary-fill-hover: var(--color-secondary-10);
+  --color-button-secondary-fill-pressed: var(--color-secondary-20);
+  --color-button-secondary-border: var(--color-secondary-30);
+  --color-button-tertiary-fill: transparent;
+  --color-button-tertiary-fill-hover: var(--color-gray-5);
+  --color-button-tertiary-fill-pressed: var(--color-gray-10);
+  --color-button-tertiary-border: var(--color-gray-20);
+  --color-button-disabled-fill: var(--color-gray-20);
+  --color-button-disabled-border: var(--color-gray-30);
 
   /* 타이포그래피: 폰트 로딩은 fonts.css, 줄간격은 모두 1.5 */
   --font-sans: "Pretendard Variable", "Pretendard", ui-sans-serif, system-ui, sans-serif;
@@ -157,6 +174,10 @@
   --text-body-medium--line-height: 1.5;
   --text-body-small: 0.9375rem; /* 15px */
   --text-body-small--line-height: 1.5;
+  --text-label-large: 1.125rem; /* 18px */
+  --text-label-large--line-height: 1.5;
+  --text-label-medium: 1rem; /* 16px */
+  --text-label-medium--line-height: 1.5;
   --text-label-small: 0.9375rem; /* 15px */
   --text-label-small--line-height: 1.5;
   --text-label-xsmall: 0.8125rem; /* 13px */
