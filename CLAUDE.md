@@ -48,7 +48,7 @@ pnpm changeset                        # 변경 이력 추가
 - 구현 전에 반드시 `get_design_context`, `get_screenshot`, `get_variable_defs`를 먼저 호출한다. 파일 작업 전에는 `create_session`이 필요하다.
 - 색상/간격/폰트는 토큰으로 만들고 하드코딩하지 않는다.
 - 컴포넌트는 `packages/ui`에 두고, 스토리는 같은 폴더에 `*.stories.tsx`로 작성한다.
-  - 현재 Storybook(`apps/docs/.storybook/main.js`)은 `apps/docs/stories`만 읽는다. 같은 폴더 규칙을 적용하려면 `stories` 경로에 `packages/ui/src` 글롭을 추가해야 한다. 기존 `button.stories.tsx`도 이동 대상이다.
+  - Storybook(`apps/docs/.storybook/main.js`)은 `packages/ui/src/**/*.stories.@(ts|tsx)`와 `apps/docs/stories`를 읽는다. 컴포넌트 스토리는 `packages/ui/src`에 두고(`button.stories.tsx` 이동 완료), `apps/docs/stories`는 컴포넌트와 무관한 문서용이다. `@acme/ui`는 타입 때문에 `@storybook/react`를 devDependency로 가진다. `tsup`은 `exports`에 등록한 진입점만 빌드하므로 스토리는 `dist`에 포함되지 않는다.
 - 구현 후 Figma 스크린샷과 결과물을 비교해 차이점을 보고한다.
 
 ## 스타일링 (Tailwind CSS v4)

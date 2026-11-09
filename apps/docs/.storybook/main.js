@@ -5,7 +5,12 @@ function getAbsolutePath(value) {
 }
 
 const config = {
-  stories: ["../stories/*.stories.tsx", "../stories/**/*.stories.tsx"],
+  stories: [
+    // 컴포넌트 스토리는 packages/ui 안에서 컴포넌트와 같은 폴더에 둔다
+    "../../../packages/ui/src/**/*.stories.@(ts|tsx)",
+    "../stories/*.stories.tsx",
+    "../stories/**/*.stories.tsx",
+  ],
   addons: [
     getAbsolutePath("@storybook/addon-links"),
     getAbsolutePath("@storybook/addon-essentials"),

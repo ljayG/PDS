@@ -158,7 +158,7 @@ importers:
     dependencies:
       react:
         specifier: ^18.2.0 || ^19.0.0
-        version: 18.3.1
+        version: 19.3.1
     devDependencies:
       '@repo/eslint-config':
         specifier: workspace:*
@@ -166,6 +166,9 @@ importers:
       '@repo/typescript-config':
         specifier: workspace:*
         version: link:../typescript-config
+      '@storybook/react':
+        specifier: ^8.2.6
+        version: 8.2.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5)))(typescript@5.5.4)
       '@types/react':
         specifier: ^18.2.61
         version: 18.3.2
@@ -7772,6 +7775,12 @@ snapshots:
       react-dom: 18.3.1(react@18.3.1)
       storybook: 8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5))
 
+  '@storybook/react-dom-shim@8.2.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5)))':
+    dependencies:
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      storybook: 8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5))
+
   '@storybook/react-vite@8.2.6(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.17.2)(storybook@8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5)))(typescript@5.5.4)(vite@5.2.11(@types/node@20.12.12)(lightningcss@1.33.0))':
     dependencies:
       '@joshwooding/vite-plugin-react-docgen-typescript': 0.3.1(typescript@5.5.4)(vite@5.2.11(@types/node@20.12.12)(lightningcss@1.33.0))
@@ -7815,6 +7824,35 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       react-element-to-jsx-string: 15.0.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      semver: 7.6.2
+      storybook: 8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5))
+      ts-dedent: 2.2.0
+      type-fest: 2.19.0
+      util-deprecate: 1.0.2
+    optionalDependencies:
+      typescript: 5.5.4
+
+  '@storybook/react@8.2.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5)))(typescript@5.5.4)':
+    dependencies:
+      '@storybook/components': 8.2.6(storybook@8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5)))
+      '@storybook/global': 5.0.0
+      '@storybook/manager-api': 8.2.6(storybook@8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5)))
+      '@storybook/preview-api': 8.2.6(storybook@8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5)))
+      '@storybook/react-dom-shim': 8.2.6(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(storybook@8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5)))
+      '@storybook/theming': 8.2.6(storybook@8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5)))
+      '@types/escodegen': 0.0.6
+      '@types/estree': 0.0.51
+      '@types/node': 18.19.33
+      acorn: 7.4.1
+      acorn-jsx: 5.3.2(acorn@7.4.1)
+      acorn-walk: 7.2.0
+      escodegen: 2.1.0
+      html-tags: 3.3.1
+      lodash: 4.17.21
+      prop-types: 15.8.1
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
+      react-element-to-jsx-string: 15.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       semver: 7.6.2
       storybook: 8.2.6(@babel/preset-env@7.24.5(@babel/core@7.24.5))
       ts-dedent: 2.2.0
@@ -11855,6 +11893,14 @@ snapshots:
       is-plain-object: 5.0.0
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
+      react-is: 18.1.0
+
+  react-element-to-jsx-string@15.0.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1):
+    dependencies:
+      '@base2/pretty-print-object': 1.0.1
+      is-plain-object: 5.0.0
+      react: 19.3.1
+      react-dom: 19.3.1(react@19.3.1)
       react-is: 18.1.0
 
   react-is@16.13.1: {}
