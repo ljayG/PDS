@@ -8,6 +8,21 @@
       "types": "./src/button.tsx",
       "import": "./dist/button.mjs",
       "require": "./dist/button.js"
+    },
+    "./button-text": {
+      "types": "./src/button-text.tsx",
+      "import": "./dist/button-text.mjs",
+      "require": "./dist/button-text.js"
+    },
+    "./button-icon": {
+      "types": "./src/button-icon.tsx",
+      "import": "./dist/button-icon.mjs",
+      "require": "./dist/button-icon.js"
+    },
+    "./button-floating": {
+      "types": "./src/button-floating.tsx",
+      "import": "./dist/button-floating.mjs",
+      "require": "./dist/button-floating.js"
     }
   },
   "scripts": {

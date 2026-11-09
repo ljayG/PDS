@@ -137,6 +137,7 @@
   --color-element-neutral: var(--color-gray-40);
   --color-text-secondary: var(--color-secondary-70);
   --color-text-disabled-on: var(--color-gray-40);
+  --color-text-disabled: var(--color-gray-30);
 
   /* 버튼 색상: Figma color/button/* (스타일 가이드가 아닌 Button 컴포넌트에서 확인) */
   --color-button-primary-fill: var(--color-primary-60);
@@ -152,6 +153,21 @@
   --color-button-tertiary-border: var(--color-gray-20);
   --color-button-disabled-fill: var(--color-gray-20);
   --color-button-disabled-border: var(--color-gray-30);
+  --color-button-text-fill: transparent;
+  --color-button-text-fill-hover: var(--color-secondary-5);
+  --color-button-text-fill-pressed: var(--color-secondary-10);
+
+  /* 액션 색상(floating, icon 버튼): Figma color/action/* */
+  --color-action-default: var(--color-gray-0);
+  --color-action-primary-hover: var(--color-primary-5);
+  --color-action-primary-pressed: var(--color-primary-10);
+  --color-action-neutral-hover: var(--color-gray-5);
+  --color-action-neutral-pressed: var(--color-gray-10);
+
+  /* 그림자: Figma shadow1(radius 2), shadow2(offset y 4, radius 8) */
+  --color-alpha-shadow1: rgb(0 0 0 / 0.08);
+  --color-alpha-shadow2: rgb(0 0 0 / 0.1);
+  --shadow-floating: 0 0 2px var(--color-alpha-shadow1), 0 4px 8px var(--color-alpha-shadow2);
 
   /* 타이포그래피: 폰트 로딩은 fonts.css, 줄간격은 모두 1.5 */
   --font-sans: "Pretendard Variable", "Pretendard", ui-sans-serif, system-ui, sans-serif;
