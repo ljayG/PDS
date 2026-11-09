@@ -1,0 +1,9 @@
+@import "tailwindcss";
+
+/* 디자인 토큰과 폰트는 @acme/tokens에서 공유한다 (apps/web과 동일) */
+@import "@acme/tokens/fonts.css";
+@import "@acme/tokens/theme.css";
+
+/* @acme/ui 컴포넌트와 스토리에서 쓰는 클래스를 스캔 대상에 포함 */
+@source "../../../packages/ui/src";
+@source "../stories";

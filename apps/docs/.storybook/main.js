@@ -19,8 +19,10 @@ const config = {
 
   async viteFinal(config, { configType }) {
     // customize the Vite config here
+    const { default: tailwindcss } = await import("@tailwindcss/vite");
     return {
       ...config,
+      plugins: [...(config.plugins ?? []), tailwindcss()],
       define: { "process.env": {} },
       resolve: {
         alias: [
