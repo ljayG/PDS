@@ -5,8 +5,8 @@
 
 /*
  * 디자인 토큰: Figma PDS_v2 (TfKoaZGm6FLyil4IXu34SR) 스타일가이드_색상 프레임의 get_variable_defs 기준.
+ * 스타일가이드_형태 프레임의 간격/radius 변수 포함.
  * 이름은 Figma 변수명(color/light/gray/50 -> --color-gray-50)을 따른다.
- * 간격/radius/레이아웃은 스타일가이드_형태 프레임을 읽은 뒤 추가한다.
  */
 @theme {
   /* 팔레트 (light) */
@@ -127,6 +127,15 @@
   --color-divider-neutral-dark: var(--color-gray-50);
   --color-element-neutral-dark: var(--color-gray-50);
   --color-background-default: var(--color-gray-0);
+  --color-icon-gray-light: var(--color-gray-60);
+  --color-icon-warning: var(--color-warning-50);
+  --color-border-neutral: var(--color-gray-30);
+  --color-border-neutral-dark: var(--color-gray-60);
+  --color-border-secondary-light: var(--color-secondary-20);
+  --color-border-warning-light: var(--color-warning-20);
+  --color-divider-neutral-light: var(--color-gray-10);
+  --color-surface-elevated-02: var(--color-gray-0);
+  --color-surface-warning-subtler: var(--color-warning-5);
 
   /* 타이포그래피: 폰트 선언만 (로딩은 미정), 줄간격은 모두 1.5 */
   --font-sans: "Pretendard", ui-sans-serif, system-ui, sans-serif;
@@ -145,6 +154,37 @@
   --text-body-medium--line-height: 1.5;
   --text-body-small: 0.9375rem; /* 15px */
   --text-body-small--line-height: 1.5;
+  --text-label-small: 0.9375rem; /* 15px */
+  --text-label-small--line-height: 1.5;
   --text-label-xsmall: 0.8125rem; /* 13px */
   --text-label-xsmall--line-height: 1.5;
+
+  /* 간격: Figma gap/N, padding/N 등 (N은 Figma 단계 번호, 값은 px를 rem으로 환산) */
+  --spacing-gap-2: 0.25rem; /* 4px */
+  --spacing-gap-3: 0.5rem; /* 8px */
+  --spacing-gap-5: 1rem; /* 16px */
+  --spacing-gap-7: 1.5rem; /* 24px */
+  --spacing-gap-10: 3rem; /* 48px */
+  --spacing-gap-11: 4rem; /* 64px */
+  --spacing-padding-1: 0.125rem; /* 2px */
+  --spacing-padding-3: 0.5rem; /* 8px */
+  --spacing-padding-5: 0.75rem; /* 12px */
+  --spacing-padding-card-medium: 1.5rem; /* 24px */
+  --spacing-padding-card-xlarge: 2.5rem; /* 40px */
+  --spacing-gap-layout-title-body-medium: 1.25rem; /* 20px */
+  --spacing-gap-layout-image-text-medium: 1.5rem; /* 24px */
+  --spacing-gap-layout-h2-h3: 2.5rem; /* 40px */
+  --spacing-gap-layout-h3-h3: 4rem; /* 64px */
+  --spacing-gap-layout-h2-h2: 5rem; /* 80px */
+  --spacing-size-height-7: 3rem; /* 48px */
+
+  /* radius */
+  --radius-min: 0.25rem; /* 4px */
+  --radius-xsmall: 0.375rem; /* 6px */
+  --radius-small: 0.5rem; /* 8px */
+  --radius-medium: 0.625rem; /* 10px */
+  --radius-large: 0.75rem; /* 12px */
+  --radius-xlarge: 0.875rem; /* 14px */
+  --radius-max: 1rem; /* 16px */
+  --radius-full: 1000px;
 }
