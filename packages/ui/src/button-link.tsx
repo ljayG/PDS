@@ -1,0 +1,71 @@
+export type ButtonLinkVariant = "default" | "subtle";
+export type ButtonLinkSize = "large" | "medium" | "small";
+
+export interface ButtonLinkProps
+  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+  children: React.ReactNode;
+  variant?: ButtonLinkVariant;
+  size?: ButtonLinkSize;
+  /** 보통 새 창 아이콘(svg)을 넘긴다. */
+  rightIcon?: React.ReactNode;
+  /** 링크에는 disabled 속성이 없어 href를 제거하고 aria-disabled로 표시한다. */
+  disabled?: boolean;
+}
+
+// 값은 Figma PDS_v2 Button__link 기준. Tailwind가 스캔하므로 클래스는 완전한 문자열로 적는다.
+// hovered / pressed / visited 색은 type(default, subtle)과 무관하게 같다.
+const base =
+  "inline-flex items-center cursor-pointer border border-transparent px-0.5 underline decoration-from-font " +
+  "hover:text-link-hover active:text-link-pressed visited:text-link-visited " +
+  "aria-disabled:pointer-events-none aria-disabled:cursor-not-allowed aria-disabled:text-text-disabled";
+
+const variants: Record<ButtonLinkVariant, string> = {
+  default: "text-link-default",
+  subtle: "text-text-basic",
+};
+
+const sizes: Record<ButtonLinkSize, { link: string; icon: string }> = {
+  large: {
+    link: "gap-1 rounded-small text-body-large",
+    icon: "inline-flex shrink-0 size-5 [&>svg]:size-full",
+  },
+  medium: {
+    link: "gap-1 rounded-xsmall text-body-medium",
+    icon: "inline-flex shrink-0 size-4.5 [&>svg]:size-full",
+  },
+  small: {
+    link: "gap-0.5 rounded-xsmall text-body-small",
+    icon: "inline-flex shrink-0 size-4 [&>svg]:size-full",
+  },
+};
+
+export function ButtonLink({
+  children,
+  variant = "default",
+  size = "large",
+  rightIcon,
+  disabled = false,
+  className,
+  href,
+  onClick,
+  ...other
+}: ButtonLinkProps): React.JSX.Element {
+  const style = sizes[size];
+  return (
+    <a
+      aria-disabled={disabled || undefined}
+      className={[base, variants[variant], style.link, className]
+        .filter(Boolean)
+        .join(" ")}
+      href={disabled ? undefined : href}
+      onClick={disabled ? undefined : onClick}
+      tabIndex={disabled ? -1 : undefined}
+      {...other}
+    >
+      {children}
+      {rightIcon ? <span className={style.icon}>{rightIcon}</span> : null}
+    </a>
+  );
+}
+
+ButtonLink.displayName = "ButtonLink";

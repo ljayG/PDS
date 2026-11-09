@@ -157,6 +157,12 @@
   --color-button-text-fill-hover: var(--color-secondary-5);
   --color-button-text-fill-pressed: var(--color-secondary-10);
 
+  /* 링크 색상: Figma color/link/*. default/hover/pressed는 팔레트에 없는 값이라 hex로 정의 */
+  --color-link-default: #0b50d0;
+  --color-link-hover: #083891;
+  --color-link-pressed: #052561;
+  --color-link-visited: var(--color-primary-60);
+
   /* 액션 색상(floating, icon 버튼): Figma color/action/* */
   --color-action-default: var(--color-gray-0);
   --color-action-primary-hover: var(--color-primary-5);

@@ -23,6 +23,16 @@
       "types": "./src/button-floating.tsx",
       "import": "./dist/button-floating.mjs",
       "require": "./dist/button-floating.js"
+    },
+    "./button-link": {
+      "types": "./src/button-link.tsx",
+      "import": "./dist/button-link.mjs",
+      "require": "./dist/button-link.js"
+    },
+    "./button-group": {
+      "types": "./src/button-group.tsx",
+      "import": "./dist/button-group.mjs",
+      "require": "./dist/button-group.js"
     }
   },
   "scripts": {

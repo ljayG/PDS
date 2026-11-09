@@ -6,6 +6,8 @@ export default defineConfig((options) => ({
     "src/button-text.tsx",
     "src/button-icon.tsx",
     "src/button-floating.tsx",
+    "src/button-link.tsx",
+    "src/button-group.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,
