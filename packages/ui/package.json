@@ -33,6 +33,11 @@
       "types": "./src/button-group.tsx",
       "import": "./dist/button-group.mjs",
       "require": "./dist/button-group.js"
+    },
+    "./checkbox": {
+      "types": "./src/checkbox.tsx",
+      "import": "./dist/checkbox.mjs",
+      "require": "./dist/checkbox.js"
     }
   },
   "scripts": {

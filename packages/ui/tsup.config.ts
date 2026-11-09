@@ -8,6 +8,7 @@ export default defineConfig((options) => ({
     "src/button-floating.tsx",
     "src/button-link.tsx",
     "src/button-group.tsx",
+    "src/checkbox.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,
