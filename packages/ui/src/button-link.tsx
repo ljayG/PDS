@@ -6,6 +6,8 @@ export type ButtonLinkSize = "large" | "medium" | "small";
 export interface ButtonLinkProps
   extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   children: React.ReactNode;
+  /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
+  className?: string;
   variant?: ButtonLinkVariant;
   size?: ButtonLinkSize;
   /** 보통 새 창 아이콘(svg)을 넘긴다. */
