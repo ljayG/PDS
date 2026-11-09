@@ -1,0 +1,14 @@
+{
+  "name": "@acme/tokens",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "description": "PDS 디자인 토큰(Tailwind v4 @theme)과 폰트 CSS. React/Vue 등 프레임워크에 무관하게 공유한다.",
+  "exports": {
+    "./theme.css": "./theme.css",
+    "./fonts.css": "./fonts.css"
+  },
+  "dependencies": {
+    "pretendard": "^1.3.9"
+  }
+}

@@ -9,6 +9,7 @@
 | `apps/web` | `web` | Next.js 15 (App Router) + React 19 + Tailwind v4 앱. Vercel 배포 대상 |
 | `apps/docs` | `docs` | Storybook 8 (react-vite, React 18). UI 컴포넌트 문서 |
 | `packages/ui` | `@acme/ui` | 공유 컴포넌트. tsup으로 빌드(`dist`), `exports`에 등록한 컴포넌트만 import 가능 |
+| `packages/tokens` | `@acme/tokens` | 디자인 토큰(`theme.css`, Tailwind v4 `@theme`)과 폰트(`fonts.css`, Pretendard). 프레임워크 무관, React/Vue 공유 |
 | `packages/typescript-config` | `@repo/typescript-config` | 공유 tsconfig (`base`, `react-app`, `react-library`) |
 | `packages/eslint-config` | `@repo/eslint-config` | 공유 ESLint 설정 (`library`, `react`, `storybook`) |
 | `.changeset` | - | 버전/릴리스 관리 (Changesets) |
@@ -53,6 +54,8 @@ pnpm changeset                        # 변경 이력 추가
 ## 스타일링 (Tailwind CSS v4)
 
 - Tailwind v4 CSS 중심 설정을 사용한다. `tailwind.config.js`를 새로 만들지 않는다.
-- 디자인 토큰은 공유 CSS의 `@theme` 변수로 정의한다(현재 `apps/web/app/globals.css`의 `@theme`는 비어 있음). 색상/간격/폰트를 클래스에 임의값(예: `bg-[#2a8af6]`)으로 하드코딩하지 않는다.
+- 디자인 토큰은 `packages/tokens/theme.css`의 `@theme`에 정의한다. 앱은 `globals.css`에서 `@import "@acme/tokens/theme.css"`(와 `fonts.css`)로 가져온다. 색상/간격/폰트를 클래스에 임의값(예: `bg-[#2a8af6]`)으로 하드코딩하지 않는다.
+- 토큰은 Figma `PDS_v2`의 변수 기준이다. 색상, 글자 크기, radius, 그리드(`--grid-*`)는 토큰으로 정의하고, 간격과 브레이크포인트는 Tailwind 기본값을 쓴다(Figma 값 -> 클래스 대응표는 `theme.css` 주석).
+- radius는 Figma 이름을 유지해 `rounded-small`(8px)과 Tailwind `rounded-sm`(4px)이 다르다. 혼동에 주의한다.
 - 다른 패키지의 컴포넌트를 쓰는 CSS에는 `@source` 경로를 명시한다(`globals.css`에 `packages/ui/src` 지정됨).
 - Figma의 `get_design_context` 결과(React+Tailwind)는 출발점일 뿐이며, 프로젝트 토큰과 컴포넌트 구조에 맞게 변환한다.
