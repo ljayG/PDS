@@ -136,6 +136,10 @@
   --color-divider-neutral-light: var(--color-gray-10);
   --color-surface-elevated-02: var(--color-gray-0);
   --color-surface-warning-subtler: var(--color-warning-5);
+  --color-surface-secondary-subtler: var(--color-secondary-5);
+  --color-element-white: var(--color-gray-0);
+  --color-element-primary: var(--color-primary-60);
+  --color-element-neutral: var(--color-gray-40);
 
   /* 타이포그래피: 폰트 선언만 (로딩은 미정), 줄간격은 모두 1.5 */
   --font-sans: "Pretendard", ui-sans-serif, system-ui, sans-serif;
@@ -148,6 +152,10 @@
   --text-heading-medium--line-height: 1.5;
   --text-heading-small: 1.25rem; /* 20px */
   --text-heading-small--line-height: 1.5;
+  --text-heading-xsmall: 1.125rem; /* 18px */
+  --text-heading-xsmall--line-height: 1.5;
+  --text-body-xsmall: 0.8125rem; /* 13px */
+  --text-body-xsmall--line-height: 1.5;
   --text-body-large: 1.125rem; /* 18px */
   --text-body-large--line-height: 1.5;
   --text-body-medium: 1rem; /* 16px */
@@ -159,26 +167,17 @@
   --text-label-xsmall: 0.8125rem; /* 13px */
   --text-label-xsmall--line-height: 1.5;
 
-  /* 간격: Figma gap/N, padding/N 등 (N은 Figma 단계 번호, 값은 px를 rem으로 환산) */
-  --spacing-gap-2: 0.25rem; /* 4px */
-  --spacing-gap-3: 0.5rem; /* 8px */
-  --spacing-gap-5: 1rem; /* 16px */
-  --spacing-gap-7: 1.5rem; /* 24px */
-  --spacing-gap-10: 3rem; /* 48px */
-  --spacing-gap-11: 4rem; /* 64px */
-  --spacing-padding-1: 0.125rem; /* 2px */
-  --spacing-padding-3: 0.5rem; /* 8px */
-  --spacing-padding-5: 0.75rem; /* 12px */
-  --spacing-padding-card-medium: 1.5rem; /* 24px */
-  --spacing-padding-card-xlarge: 2.5rem; /* 40px */
-  --spacing-gap-layout-title-body-medium: 1.25rem; /* 20px */
-  --spacing-gap-layout-image-text-medium: 1.5rem; /* 24px */
-  --spacing-gap-layout-h2-h3: 2.5rem; /* 40px */
-  --spacing-gap-layout-h3-h3: 4rem; /* 64px */
-  --spacing-gap-layout-h2-h2: 5rem; /* 80px */
-  --spacing-size-height-7: 3rem; /* 48px */
+  /*
+   * 간격(gap, padding, layout gap, size-height)은 토큰을 만들지 않고 Tailwind 기본 스케일(4px 단위)을 쓴다.
+   * Figma 값 -> 클래스 단계: 2px=0.5, 4=1, 8=2, 12=3, 16=4, 20=5, 24=6, 40=10, 48=12, 64=16, 80=20
+   * 예) Figma gap/5(16px) -> gap-4, padding-card/xlarge(40px) -> p-10, size-height/7(48px) -> h-12
+   *
+   * 브레이크포인트도 Tailwind 기본값을 쓴다. Figma PDS 그리드 표 대응:
+   * small(~767) = 접두사 없음, medium(768~1023) = md:, large(1024~) = lg:
+   */
 
-  /* radius */
+  /* radius: Figma 이름 유지 (Tailwind rounded-sm=4px, rounded-md=6px와 이름이 달라 혼동 주의) */
+  --radius-xsmall1: 0.125rem; /* 2px */
   --radius-min: 0.25rem; /* 4px */
   --radius-xsmall: 0.375rem; /* 6px */
   --radius-small: 0.5rem; /* 8px */
@@ -187,4 +186,28 @@
   --radius-xlarge: 0.875rem; /* 14px */
   --radius-max: 1rem; /* 16px */
   --radius-full: 1000px;
+}
+
+/*
+ * 그리드: Figma PDS 그리드 표. 모드별로 값이 달라져 CSS 변수로 두고 md/lg 구간에서 덮어쓴다.
+ * 사용 예) px-(--grid-margin), gap-(--grid-gutter), grid-cols-(--grid-columns)
+ */
+:root {
+  --grid-columns: 6;
+  --grid-gutter: 1rem; /* 16px */
+  --grid-margin: 1.25rem; /* 20px */
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --grid-columns: 12;
+    --grid-gutter: 1.5rem; /* 24px */
+    --grid-margin: 2.5rem; /* 40px */
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --grid-margin: 5rem; /* 80px */
+  }
 }
