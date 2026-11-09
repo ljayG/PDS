@@ -137,6 +137,8 @@
   --color-element-neutral: var(--color-gray-40);
   --color-element-disabled: var(--color-gray-20);
   --color-element-disabled-on: var(--color-gray-30);
+  --color-element-neutral-light: var(--color-gray-30);
+  --color-element-white-static: var(--color-gray-0);
   --color-border-disabled: var(--color-gray-20);
   --color-text-secondary: var(--color-secondary-70);
   --color-text-disabled-on: var(--color-gray-40);
@@ -177,6 +179,9 @@
   --color-alpha-shadow1: rgb(0 0 0 / 0.08);
   --color-alpha-shadow2: rgb(0 0 0 / 0.1);
   --shadow-floating: 0 0 2px var(--color-alpha-shadow1), 0 4px 8px var(--color-alpha-shadow2);
+  /* 토글 핸들(켜짐): Figma drop shadow (-1px, 0) blur 1px, color/light/alpha/black25 */
+  --color-alpha-black25: rgb(0 0 0 / 0.25);
+  --shadow-toggle-handle: -1px 0 1px var(--color-alpha-black25);
 
   /* 타이포그래피: 폰트 로딩은 fonts.css, 줄간격은 모두 1.5 */
   --font-sans: "Pretendard Variable", "Pretendard", ui-sans-serif, system-ui, sans-serif;

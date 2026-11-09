@@ -43,6 +43,11 @@
       "types": "./src/radio.tsx",
       "import": "./dist/radio.mjs",
       "require": "./dist/radio.js"
+    },
+    "./toggle": {
+      "types": "./src/toggle.tsx",
+      "import": "./dist/toggle.mjs",
+      "require": "./dist/toggle.js"
     }
   },
   "scripts": {
