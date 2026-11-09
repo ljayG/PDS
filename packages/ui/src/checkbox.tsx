@@ -33,6 +33,7 @@ export type CheckboxProps = CheckboxBaseProps &
 // 입력, 표시(svg), 라벨 텍스트는 같은 그리드의 형제라서 peer-*로 상태를 전달할 수 있다.
 const boxInput =
   "peer col-start-1 row-start-1 cursor-pointer appearance-none rounded-xsmall border " +
+  "transition-colors duration-200 " +
   "border-border-neutral bg-element-white " +
   "enabled:checked:border-transparent enabled:checked:bg-element-primary " +
   "enabled:indeterminate:border-transparent enabled:indeterminate:bg-element-primary " +
@@ -55,8 +56,8 @@ const markBase =
 const boxMark = `${markBase} text-element-white peer-disabled:text-text-disabled`;
 // 선택 안 됨은 연한 회색, 선택됨은 보라색 체크. 둘은 선 굵기와 경로가 달라 svg를 따로 둔다.
 // Figma에 disabled 정의가 없어 비활성은 연한 회색으로 둔다(추정).
-const checkMarkOff = `${markBase} text-gray-20 peer-checked:hidden`;
-const checkMarkOn = `${markBase} hidden text-element-primary peer-checked:block peer-disabled:text-gray-20`;
+const checkMarkOff = `${markBase} text-gray-20 transition-opacity duration-200 peer-checked:opacity-0`;
+const checkMarkOn = `${markBase} text-element-primary opacity-0 transition-opacity duration-200 peer-checked:opacity-100 peer-disabled:text-gray-20`;
 
 interface Stroke {
   d: string;
@@ -158,9 +159,11 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
         {isBox && !indeterminate ? (
           <svg
             aria-hidden="true"
-            className={[boxMark, "hidden peer-checked:block", style.box.check].join(
-              " ",
-            )}
+            className={[
+              boxMark,
+              "opacity-0 transition-opacity duration-200 peer-checked:opacity-100",
+              style.box.check,
+            ].join(" ")}
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"

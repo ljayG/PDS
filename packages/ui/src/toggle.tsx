@@ -33,10 +33,11 @@ type ToggleNameProps =
 export type ToggleProps = ToggleBaseProps & ToggleShapeProps & ToggleNameProps;
 
 // 값은 Figma PDS_v2 Toggle 기준. 트랙(입력 요소 자체, appearance-none), 핸들, 체크 아이콘, 라벨은
-// 같은 그리드의 형제라서 peer-*로 상태를 전달한다. 핸들 이동에는 transition을 두지 않았다(Figma 정의 없음).
+// 같은 그리드의 형제라서 peer-*로 상태를 전달한다. 전환(0.2s)은 Figma 정의가 아니라 추가한 값이다.
 // 의미는 네이티브 checkbox에 role="switch"를 줘서 스위치로 전달한다.
 const track =
   "peer col-start-1 row-start-1 cursor-pointer appearance-none rounded-full " +
+  "transition-colors duration-200 " +
   "disabled:cursor-not-allowed";
 // none: 꺼짐은 회색 트랙, 켜짐은 보라색 트랙. Figma에는 투명 테두리가 있지만 레이아웃용이고
 // 크기와 핸들 위치는 고정값이라 두지 않는다.
@@ -51,6 +52,7 @@ const trackIcon =
 
 const handle =
   "pointer-events-none col-start-1 row-start-1 ml-0.5 self-center justify-self-start rounded-full " +
+  "transition-all duration-200 " +
   "peer-checked:peer-enabled:bg-element-white-static peer-disabled:bg-element-white";
 // 켜짐 핸들의 그림자는 none 타입에만 있다.
 const handlePlain =
@@ -58,8 +60,9 @@ const handlePlain =
 const handleIcon = "bg-element-neutral-light";
 
 const iconBase =
-  "pointer-events-none col-start-1 row-start-1 hidden self-center justify-self-start " +
-  "fill-current text-element-white peer-checked:block peer-disabled:text-element-neutral";
+  "pointer-events-none col-start-1 row-start-1 self-center justify-self-start " +
+  "fill-current text-element-white opacity-0 transition-opacity duration-200 " +
+  "peer-checked:opacity-100 peer-disabled:text-element-neutral";
 
 const sizes: Record<
   ToggleSize,

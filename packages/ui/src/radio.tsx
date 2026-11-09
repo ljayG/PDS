@@ -30,14 +30,15 @@ export type RadioProps = RadioBaseProps &
 // 선택 시 테두리 굵기(large 1.6px, medium 1.4px)는 Figma 값이며 대응하는 토큰이나 스케일이 없어 직접 적었다.
 const input =
   "peer col-start-1 row-start-1 cursor-pointer appearance-none rounded-full border " +
-  "border-element-neutral " +
+  "border-element-neutral transition-colors duration-200 " +
   "enabled:checked:border-element-primary " +
   "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-element-disabled";
 
 // 안쪽 점은 입력 위에 겹쳐 그리고, 클릭은 입력이 받는다.
 const dot =
-  "pointer-events-none col-start-1 row-start-1 hidden place-self-center rounded-full " +
-  "bg-element-primary peer-checked:block peer-disabled:bg-element-disabled-on";
+  "pointer-events-none col-start-1 row-start-1 scale-0 place-self-center rounded-full opacity-0 " +
+  "bg-element-primary transition duration-200 peer-checked:scale-100 peer-checked:opacity-100 " +
+  "peer-disabled:bg-element-disabled-on";
 
 const sizes: Record<
   RadioSize,
