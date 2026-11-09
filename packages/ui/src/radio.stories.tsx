@@ -73,3 +73,38 @@ export const Matrix: Story = {
     </div>
   ),
 };
+
+// 라벨 없이 단독으로 쓰는 형태 (Figma radio_button__item). 접근 가능한 이름(aria-label)이 필수다.
+export const Standalone: Story = {
+  render: (args) => <Radio aria-label="결제 수단" size={args.size} />,
+};
+
+// Figma radio_button__item의 Size x Check x State 매트릭스를 단독으로 보여 준다.
+// 단독이면 위아래 여백이 없어 large 24px, medium 20px 그대로다.
+export const StandaloneMatrix: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      {sizes.map((size) => (
+        <div className="flex flex-col gap-4" key={size}>
+          {[false, true].map((checked) => (
+            <div className="flex items-center gap-8" key={String(checked)}>
+              <Radio
+                aria-label="라디오버튼"
+                defaultChecked={checked}
+                name={`a-${size}-${checked}`}
+                size={size}
+              />
+              <Radio
+                aria-label="라디오버튼"
+                defaultChecked={checked}
+                disabled
+                name={`b-${size}-${checked}`}
+                size={size}
+              />
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  ),
+};

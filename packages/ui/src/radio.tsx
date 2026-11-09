@@ -2,14 +2,26 @@ import { forwardRef } from "react";
 
 export type RadioSize = "large" | "medium";
 
-export interface RadioProps
+interface RadioBaseProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
-  /** 라벨 텍스트. 없으면 라디오만 그려지므로 `aria-label`을 넘긴다. */
-  children?: React.ReactNode;
   /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
   className?: string;
   size?: RadioSize;
 }
+
+/**
+ * 라벨(`children`)과 함께 쓰거나, 라벨 없이 단독으로 쓸 수 있다.
+ * 단독일 때는 스크린리더가 읽을 이름이 필요하므로 `aria-label` 또는 `aria-labelledby`가 필수다.
+ * 단독이면 위아래 여백이 없어 Figma의 radio_button__item과 같은 크기(large 24px, medium 20px)가 된다.
+ */
+export type RadioProps = RadioBaseProps &
+  (
+    | { children: React.ReactNode }
+    | ({ children?: undefined } & (
+        | { "aria-label": string }
+        | { "aria-labelledby": string }
+      ))
+  );
 
 // 값은 Figma PDS_v2 Radio button 기준 (large 24px, medium 20px, 라벨과 gap 8px).
 // 같은 그룹은 네이티브 `name` 속성으로 묶는다(한 개만 선택, 방향키 이동은 브라우저가 처리).
@@ -17,7 +29,7 @@ export interface RadioProps
 // 입력, 안쪽 점, 라벨 텍스트는 같은 그리드의 형제라서 peer-*로 상태를 전달할 수 있다.
 // 선택 시 테두리 굵기(large 1.6px, medium 1.4px)는 Figma 값이며 대응하는 토큰이나 스케일이 없어 직접 적었다.
 const input =
-  "peer col-start-1 row-start-1 my-0.75 cursor-pointer appearance-none rounded-full border " +
+  "peer col-start-1 row-start-1 cursor-pointer appearance-none rounded-full border " +
   "border-element-neutral " +
   "enabled:checked:border-element-primary " +
   "disabled:cursor-not-allowed disabled:border-transparent disabled:bg-element-disabled";
@@ -58,7 +70,9 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         .join(" ")}
     >
       <input
-        className={[input, style.input].join(" ")}
+        className={[input, children ? "my-0.75" : "", style.input]
+          .filter(Boolean)
+          .join(" ")}
         ref={ref}
         type="radio"
         {...other}
