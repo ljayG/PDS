@@ -7,6 +7,12 @@ const fieldBoxError =
   "shadow-[inset_0_0_0_1px_var(--color-input-border-error)]";
 const fieldBoxLocked = "border-input-border-disabled bg-input-surface-disabled";
 
+/** 박스 안 요소(input, button)에 포커스가 있으면 보라색 2px로 보이는 기본 박스. TextField, Select가 쓴다. */
+export const fieldBoxFocusWithin =
+  "border-input-border bg-input-surface " +
+  "focus-within:border-input-border-active " +
+  "focus-within:shadow-[inset_0_0_0_1px_var(--color-input-border-active)]";
+
 /** 박스 상태 클래스. 잠금, 오류, 기본(포커스 포함, 컴포넌트가 넘김) 순으로 우선한다. */
 export function fieldBox(
   locked: boolean,

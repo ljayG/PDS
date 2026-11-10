@@ -188,6 +188,8 @@
   --color-icon-danger: var(--color-danger-60);
   --color-icon-success: var(--color-success-60);
   --color-icon-gray-fill: var(--color-gray-30);
+  /* Figma color/icon/disabled-on */
+  --color-icon-disabled-on: var(--color-gray-40);
   /* 글자수 카운터: Figma color/text/subtler, color/text/primary */
   --color-text-subtler: var(--color-gray-50);
   --color-text-primary: var(--color-primary-60);

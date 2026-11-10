@@ -4,6 +4,7 @@ import { forwardRef, useId, useRef, useState } from "react";
 import {
   FieldMessage,
   fieldBox,
+  fieldBoxFocusWithin,
   fieldControlText,
   pickMessage,
 } from "./field-message";
@@ -65,10 +66,6 @@ const sizes: Record<
 
 // Tailwind는 완성된 클래스 문자열만 감지하므로 조립하지 않고 그대로 적는다.
 const boxBase = "group/box flex items-center gap-2 border px-4";
-const boxNormal =
-  "border-input-border bg-input-surface " +
-  "focus-within:border-input-border-active " +
-  "focus-within:shadow-[inset_0_0_0_1px_var(--color-input-border-active)]";
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
   function TextField(
@@ -123,7 +120,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
     };
 
     const message = pickMessage(hint, error, success);
-    const boxState = fieldBox(locked, Boolean(error), boxNormal);
+    const boxState = fieldBox(locked, Boolean(error), fieldBoxFocusWithin);
 
     return (
       <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>

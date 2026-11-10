@@ -15,6 +15,7 @@ export default defineConfig((options) => ({
     "src/textarea.tsx",
     "src/modal.tsx",
     "src/bottom-sheet.tsx",
+    "src/select.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

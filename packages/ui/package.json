@@ -68,6 +68,11 @@
       "types": "./src/bottom-sheet.tsx",
       "import": "./dist/bottom-sheet.mjs",
       "require": "./dist/bottom-sheet.js"
+    },
+    "./select": {
+      "types": "./src/select.tsx",
+      "import": "./dist/select.mjs",
+      "require": "./dist/select.js"
     }
   },
   "scripts": {
