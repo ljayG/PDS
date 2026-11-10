@@ -188,6 +188,9 @@
   --color-icon-danger: var(--color-danger-60);
   --color-icon-success: var(--color-success-60);
   --color-icon-gray-fill: var(--color-gray-30);
+  /* 글자수 카운터: Figma color/text/subtler, color/text/primary */
+  --color-text-subtler: var(--color-gray-50);
+  --color-text-primary: var(--color-primary-60);
 
   /* 그림자: Figma shadow1(radius 2), shadow2(offset y 4, radius 8) */
   --color-alpha-shadow1: rgb(0 0 0 / 0.08);

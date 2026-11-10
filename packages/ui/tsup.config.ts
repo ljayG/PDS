@@ -12,6 +12,7 @@ export default defineConfig((options) => ({
     "src/radio.tsx",
     "src/toggle.tsx",
     "src/text-field.tsx",
+    "src/textarea.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

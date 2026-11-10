@@ -53,6 +53,11 @@
       "types": "./src/text-field.tsx",
       "import": "./dist/text-field.mjs",
       "require": "./dist/text-field.js"
+    },
+    "./textarea": {
+      "types": "./src/textarea.tsx",
+      "import": "./dist/textarea.mjs",
+      "require": "./dist/textarea.js"
     }
   },
   "scripts": {

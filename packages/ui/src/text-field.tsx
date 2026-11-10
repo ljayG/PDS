@@ -1,4 +1,10 @@
 import { forwardRef, useId, useRef, useState } from "react";
+import {
+  FieldMessage,
+  fieldBox,
+  fieldControlText,
+  pickMessage,
+} from "./field-message";
 
 export type TextFieldSize = "large" | "medium" | "small";
 export type TextFieldAlign = "left" | "right";
@@ -34,7 +40,6 @@ export type TextFieldProps = TextFieldBaseProps &
   );
 
 // 값은 Figma PDS_v2 Text field 기준. 포커스(보라색 2px), 오류(빨간색 2px), 완료, disabled, read only 상태를 따른다.
-// 테두리는 항상 1px이고, 2px로 보이는 상태는 안쪽 그림자 1px을 더해 입력 위치가 움직이지 않게 한다.
 const sizes: Record<
   TextFieldSize,
   { box: string; text: string; clearIcon: string }
@@ -62,62 +67,6 @@ const boxNormal =
   "border-input-border bg-input-surface " +
   "focus-within:border-input-border-active " +
   "focus-within:shadow-[inset_0_0_0_1px_var(--color-input-border-active)]";
-const boxError =
-  "border-input-border-error bg-input-surface " +
-  "shadow-[inset_0_0_0_1px_var(--color-input-border-error)]";
-const boxLocked = "border-input-border-disabled bg-input-surface-disabled";
-
-type MessageKind = "hint" | "error" | "success";
-
-const messageStyle: Record<MessageKind, { icon: string; text: string }> = {
-  hint: { icon: "text-text-subtle", text: "text-text-subtle" },
-  error: { icon: "text-icon-danger", text: "text-text-danger" },
-  success: { icon: "text-icon-success", text: "text-text-success" },
-};
-
-// 상태 아이콘(16px 영역에 13.33px 원). 원 색은 text 색, 안쪽 기호는 흰색이다.
-function StatusIcon({ kind }: { kind: MessageKind }): React.JSX.Element {
-  return (
-    <svg
-      aria-hidden="true"
-      className={`size-4 shrink-0 ${messageStyle[kind].icon}`}
-      fill="none"
-      viewBox="-1.3333 -1.3333 16 16"
-    >
-      {kind === "hint" ? (
-        <>
-          <circle
-            cx="6.6667"
-            cy="6.6667"
-            r="6.1"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
-          <path
-            d="M6.6667 6V9.6M6.6667 3.9V4.4"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="1.2"
-          />
-        </>
-      ) : (
-        <>
-          <circle cx="6.6667" cy="6.6667" fill="currentColor" r="6.6667" />
-          <path
-            className="fill-icon-inverse"
-            clipRule="evenodd"
-            d={
-              kind === "error"
-                ? "M5.04327 4.28967C4.83499 4.08139 4.4973 4.08139 4.28902 4.28967C4.08074 4.49795 4.08074 4.83564 4.28902 5.04392L5.91242 6.66732L4.29006 8.28967C4.08178 8.49795 4.08178 8.83564 4.29006 9.04392C4.49834 9.2522 4.83603 9.2522 5.04431 9.04392L6.66667 7.42157L8.28902 9.04392C8.4973 9.2522 8.83499 9.2522 9.04327 9.04392C9.25155 8.83564 9.25155 8.49795 9.04327 8.28967L7.42091 6.66732L9.04431 5.04392C9.25259 4.83564 9.25259 4.49795 9.04431 4.28967C8.83603 4.08139 8.49834 4.08139 8.29006 4.28967L6.66667 5.91307L5.04327 4.28967Z"
-                : "M9.16861 4.22632C9.4118 4.39251 9.47424 4.72437 9.30805 4.96757L6.57472 8.96757C6.48519 9.09859 6.34197 9.18293 6.18397 9.19769C6.02597 9.21245 5.86961 9.15608 5.75737 9.04391L4.08966 7.37724C3.88132 7.16903 3.88121 6.83134 4.08943 6.62299C4.29764 6.41465 4.63533 6.41454 4.84367 6.62276L6.0567 7.83503L8.42736 4.36577C8.59355 4.12257 8.92541 4.06014 9.16861 4.22632Z"
-            }
-            fillRule="evenodd"
-          />
-        </>
-      )}
-    </svg>
-  );
-}
 
 export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
   function TextField(
@@ -171,13 +120,8 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       input.focus();
     };
 
-    const message = error ?? success ?? hint;
-    let messageKind: MessageKind = "hint";
-    if (error) messageKind = "error";
-    else if (success) messageKind = "success";
-    let boxState = boxNormal;
-    if (locked) boxState = boxLocked;
-    else if (error) boxState = boxError;
+    const message = pickMessage(hint, error, success);
+    const boxState = fieldBox(locked, Boolean(error), boxNormal);
 
     return (
       <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
@@ -194,9 +138,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             aria-invalid={error ? true : undefined}
             className={[
               "min-w-0 flex-1 bg-transparent outline-none",
-              "text-text-basic placeholder:text-text-disabled",
-              "disabled:text-text-disabled-on disabled:placeholder:text-text-disabled-on",
-              "read-only:text-text-subtle",
+              fieldControlText,
               error ? "caret-icon-danger" : "caret-icon-primary",
               align === "right" ? "text-right" : "",
               style.text,
@@ -255,18 +197,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           ) : null}
         </div>
         {message ? (
-          <p
-            className={[
-              "flex items-start gap-1 text-label-xsmall",
-              messageStyle[messageKind].text,
-            ].join(" ")}
-            id={messageId}
-          >
-            <span className="flex items-center pt-0.5">
-              <StatusIcon kind={messageKind} />
-            </span>
-            <span className="min-w-0 flex-1 break-words">{message}</span>
-          </p>
+          <FieldMessage id={messageId} kind={message.kind} text={message.text} />
         ) : null}
       </div>
     );
