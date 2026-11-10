@@ -1,3 +1,5 @@
+"use client";
+
 import { forwardRef, useEffect, useRef } from "react";
 
 export type CheckboxSize = "large" | "medium";
