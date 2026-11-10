@@ -13,6 +13,8 @@ export default defineConfig((options) => ({
     "src/toggle.tsx",
     "src/text-field.tsx",
     "src/textarea.tsx",
+    "src/modal.tsx",
+    "src/bottom-sheet.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

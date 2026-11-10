@@ -199,6 +199,13 @@
   /* 토글 핸들(켜짐): Figma drop shadow (-1px, 0) blur 1px, color/light/alpha/black25 */
   --color-alpha-black25: rgb(0 0 0 / 0.25);
   --shadow-toggle-handle: -1px 0 1px var(--color-alpha-black25);
+  /* 모달: Figma shadow4 = (radius 2, color/alpha/shadow2) + (offset y 16, radius 24, color/alpha/shadow3) */
+  --color-alpha-shadow3: rgb(0 0 0 / 0.16);
+  --shadow-modal: 0 0 2px var(--color-alpha-shadow2), 0 16px 24px var(--color-alpha-shadow3);
+
+  /* 오버레이(Modal, BottomSheet): Figma color/surface/dimmed, color/surface/elevated-03 */
+  --color-surface-dimmed: rgb(0 0 0 / 0.5);
+  --color-surface-elevated-03: var(--color-gray-0);
 
   /* 타이포그래피: 폰트 로딩은 fonts.css, 줄간격은 모두 1.5 */
   --font-sans: "Pretendard Variable", "Pretendard", ui-sans-serif, system-ui, sans-serif;

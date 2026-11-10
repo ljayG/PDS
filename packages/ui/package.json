@@ -58,6 +58,16 @@
       "types": "./src/textarea.tsx",
       "import": "./dist/textarea.mjs",
       "require": "./dist/textarea.js"
+    },
+    "./modal": {
+      "types": "./src/modal.tsx",
+      "import": "./dist/modal.mjs",
+      "require": "./dist/modal.js"
+    },
+    "./bottom-sheet": {
+      "types": "./src/bottom-sheet.tsx",
+      "import": "./dist/bottom-sheet.mjs",
+      "require": "./dist/bottom-sheet.js"
     }
   },
   "scripts": {
