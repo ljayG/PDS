@@ -11,6 +11,7 @@ export default defineConfig((options) => ({
     "src/checkbox.tsx",
     "src/radio.tsx",
     "src/toggle.tsx",
+    "src/text-field.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

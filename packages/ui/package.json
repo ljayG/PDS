@@ -48,6 +48,11 @@
       "types": "./src/toggle.tsx",
       "import": "./dist/toggle.mjs",
       "require": "./dist/toggle.js"
+    },
+    "./text-field": {
+      "types": "./src/text-field.tsx",
+      "import": "./dist/text-field.mjs",
+      "require": "./dist/text-field.js"
     }
   },
   "scripts": {
