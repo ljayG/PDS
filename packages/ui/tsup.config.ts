@@ -19,6 +19,7 @@ export default defineConfig((options) => ({
     "src/text-field-select.tsx",
     "src/calendar.tsx",
     "src/date-picker.tsx",
+    "src/search-bar.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

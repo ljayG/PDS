@@ -13,6 +13,12 @@ export const fieldSizes: Record<FieldSize, { box: string; text: string; clearIco
   small: { box: "h-10 rounded-medium", text: "text-label-small", clearIcon: "size-4" },
 };
 
+/** 값을 네이티브 setter로 바꾸고 input 이벤트를 내보내 onChange가 제어/비제어 모두에서 동작하게 한다. */
+export function setInputValue(input: HTMLInputElement, value: string): void {
+  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, value);
+  input.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
 interface FieldInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   size: FieldSize;
   invalid: boolean;
@@ -41,12 +47,10 @@ export const FieldInput = forwardRef<HTMLInputElement, FieldInputProps>(function
   const hasValue = value !== undefined ? String(value) !== "" : filled;
   const locked = Boolean(disabled || readOnly);
 
-  // 값을 네이티브 setter로 비우고 input 이벤트를 내보내 onChange가 제어/비제어 모두에서 동작하게 한다.
   const clear = (): void => {
     const input = inputRef.current;
     if (!input) return;
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set?.call(input, "");
-    input.dispatchEvent(new Event("input", { bubbles: true }));
+    setInputValue(input, "");
     input.focus();
   };
 

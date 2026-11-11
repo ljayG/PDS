@@ -179,7 +179,7 @@
   /* Figma color/action/primary-selected: 달력 기간 중간. action-primary-hover와 값은 같지만 Figma 변수가 다르다 */
   --color-action-primary-selected: var(--color-primary-5);
 
-  /* 입력 필드 색상: Figma color/input/*, 메시지(오류, 완료)와 아이콘 색상 */
+  /* 입력 필드 색상: Figma color/input/*, 메시지(오류, 완료, 안내)와 아이콘 색상 */
   --color-input-surface: var(--color-gray-0);
   --color-input-surface-disabled: var(--color-gray-10);
   --color-input-border: var(--color-gray-20);
@@ -188,6 +188,8 @@
   --color-input-border-disabled: var(--color-gray-20);
   --color-text-danger: var(--color-danger-60);
   --color-text-success: var(--color-success-60);
+  /* Figma color/text/information: 안내(info) 메시지 */
+  --color-text-information: var(--color-info-60);
   --color-icon-primary: var(--color-primary-60);
   --color-icon-danger: var(--color-danger-60);
   --color-icon-success: var(--color-success-60);

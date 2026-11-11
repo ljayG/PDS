@@ -88,6 +88,11 @@
       "types": "./src/date-picker.tsx",
       "import": "./dist/date-picker.mjs",
       "require": "./dist/date-picker.js"
+    },
+    "./search-bar": {
+      "types": "./src/search-bar.tsx",
+      "import": "./dist/search-bar.mjs",
+      "require": "./dist/search-bar.js"
     }
   },
   "scripts": {

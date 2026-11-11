@@ -21,7 +21,7 @@ export type SelectMobileType = "bottomSheet" | "dropdown";
 // - 목록은 항목 5개 높이까지 보이고 넘치면 스크롤된다(max-h = 항목 x 5 + padding 16 + 테두리 2).
 // - 바텀시트 항목은 터치 영역을 위해 크기와 관계없이 large를 쓴다. 항목을 누르면 바로 적용하고 닫는다.
 // - Figma의 왼쪽 이미지 슬롯, 비활성 항목, 검색은 1차에서 제외했다.
-const sizes: Record<SelectSize, { list: string; option: string; check: string }> = {
+export const listSizes: Record<SelectSize, { list: string; option: string; check: string }> = {
   large: { list: "max-h-74.5", option: "h-14 p-3 rounded-large text-label-large", check: "size-6" },
   medium: {
     list: "max-h-64.5",
@@ -31,11 +31,11 @@ const sizes: Record<SelectSize, { list: string; option: string; check: string }>
   small: { list: "max-h-54.5", option: "h-10 px-3 py-2 rounded-medium text-label-small", check: "size-4" },
 };
 
-const listBase =
+export const listBase =
   "absolute inset-x-0 top-full z-10 -mt-0.5 flex flex-col overflow-y-auto rounded-xlarge border " +
   "border-border-neutral-light bg-surface-elevated-03 p-2 shadow-floating";
 
-const optionBase =
+export const optionBase =
   "flex shrink-0 cursor-pointer items-center gap-2 active:bg-action-neutral-pressed";
 
 // Tailwind md 브레이크포인트. 이보다 넓으면 PC로 보고 드롭다운을 연다.
@@ -179,7 +179,7 @@ export function useSelectPopup({
   const renderOption = (option: SelectOption, index: number, inSheet: boolean): React.JSX.Element => {
     const isSelected = index === selectedIndex;
     const optionSize = inSheet ? "large" : size;
-    const { option: row, check } = sizes[optionSize];
+    const { option: row, check } = listSizes[optionSize];
     const modeProps: React.LiHTMLAttributes<HTMLLIElement> = inSheet
       ? {
           tabIndex: 0,
@@ -250,7 +250,7 @@ export function useSelectPopup({
     dropdown:
       mode === "dropdown" ? (
         <ul
-          className={`${listBase} ${sizes[size].list}`}
+          className={`${listBase} ${listSizes[size].list}`}
           id={listId}
           onMouseDown={keepFocus}
           role="listbox"
