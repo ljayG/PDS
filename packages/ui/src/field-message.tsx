@@ -1,4 +1,9 @@
-// TextField, Textarea가 함께 쓰는 입력 필드 공용 조각. exports에 등록하지 않는 내부 모듈이다.
+// TextField, Textarea, Select, TextFieldSelect가 함께 쓰는 입력 필드 공용 조각. exports에 등록하지 않는 내부 모듈이다.
+
+/** mousedown 기본 동작을 막아 지금 포커스(입력, 셀렉트 트리거)를 유지한다. 누른 요소 때문에 blur가 생기지 않게 할 때 쓴다. */
+export const keepFocus = (event: React.MouseEvent): void => {
+  event.preventDefault();
+};
 
 // 오류, 잠금(disabled/read only) 박스. 포커스 상태는 선택자가 달라(focus-within, focus) 각 컴포넌트에 둔다.
 // 테두리는 항상 1px이고, 2px로 보이는 상태는 안쪽 그림자 1px을 더해 입력 위치가 움직이지 않게 한다.
@@ -7,7 +12,7 @@ const fieldBoxError =
   "shadow-[inset_0_0_0_1px_var(--color-input-border-error)]";
 const fieldBoxLocked = "border-input-border-disabled bg-input-surface-disabled";
 
-/** 박스 안 요소(input, button)에 포커스가 있으면 보라색 2px로 보이는 기본 박스. TextField, Select가 쓴다. */
+/** 박스 안 요소(input, button)에 포커스가 있으면 보라색 2px로 보이는 기본 박스. TextField, Select, TextFieldSelect가 쓴다. */
 export const fieldBoxFocusWithin =
   "border-input-border bg-input-surface " +
   "focus-within:border-input-border-active " +
