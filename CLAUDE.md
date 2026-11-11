@@ -63,3 +63,10 @@ pnpm changeset                        # 변경 이력 추가
 - 컴포넌트의 `className`은 여백, 정렬 같은 레이아웃용이다. 크기와 색은 `size`, `variant` 같은 props로 바꾼다. 클래스 충돌을 정리하지 않으므로(`tailwind-merge` 없음) `className`으로 같은 속성(높이, radius, 색 등)을 덮어쓸 수 없다.
 - 포커스 스타일은 Figma에 정의가 없어서 브라우저 기본 포커스 링을 그대로 쓴다(컴포넌트에 `focus-visible` 스타일을 따로 넣지 않는다). 디자인이 정해지면 토큰으로 추가한다.
 - Figma의 `get_design_context` 결과(React+Tailwind)는 출발점일 뿐이며, 프로젝트 토큰과 컴포넌트 구조에 맞게 변환한다.
+
+## 인수인계 규칙
+
+- 세션 시작 시 `docs/handoff/CURRENT.md`를 읽고 현재 상태를 요약해 확인받는다.
+- 작업을 마칠 때 `docs/handoff/TEMPLATE.md` 양식에 맞춰 `CURRENT.md`를 갱신한다.
+- 갱신 전 이전 `CURRENT.md`는 `docs/handoff/archive/`에 날짜를 붙여 보관한다.
+- 접속 정보, 토큰, 고객사 내부 정보는 적지 않는다.
