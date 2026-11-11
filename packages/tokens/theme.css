@@ -174,6 +174,10 @@
   --color-action-primary-pressed: var(--color-primary-10);
   --color-action-neutral-hover: var(--color-gray-5);
   --color-action-neutral-pressed: var(--color-gray-10);
+  /* Figma color/action/neutral-active: 달력 선택(검정 원) */
+  --color-action-neutral-active: var(--color-gray-95);
+  /* Figma color/action/primary-selected: 달력 기간 중간. action-primary-hover와 값은 같지만 Figma 변수가 다르다 */
+  --color-action-primary-selected: var(--color-primary-5);
 
   /* 입력 필드 색상: Figma color/input/*, 메시지(오류, 완료)와 아이콘 색상 */
   --color-input-surface: var(--color-gray-0);
@@ -193,6 +197,10 @@
   /* 글자수 카운터: Figma color/text/subtler, color/text/primary */
   --color-text-subtler: var(--color-gray-50);
   --color-text-primary: var(--color-primary-60);
+  /* Figma color/text/basic-inverse: 달력 선택 원(action-neutral-active) 위 글자. text-inverse-static과 값은 같지만 Figma 변수가 다르다 */
+  --color-text-basic-inverse: var(--color-gray-0);
+  /* Figma color/border/primary-light: 달력 오늘 테두리 */
+  --color-border-primary-light: var(--color-primary-20);
 
   /* 그림자: Figma shadow1(radius 2), shadow2(offset y 4, radius 8) */
   --color-alpha-shadow1: rgb(0 0 0 / 0.08);

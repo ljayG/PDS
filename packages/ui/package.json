@@ -78,6 +78,16 @@
       "types": "./src/select.tsx",
       "import": "./dist/select.mjs",
       "require": "./dist/select.js"
+    },
+    "./calendar": {
+      "types": "./src/calendar.tsx",
+      "import": "./dist/calendar.mjs",
+      "require": "./dist/calendar.js"
+    },
+    "./date-picker": {
+      "types": "./src/date-picker.tsx",
+      "import": "./dist/date-picker.mjs",
+      "require": "./dist/date-picker.js"
     }
   },
   "scripts": {
