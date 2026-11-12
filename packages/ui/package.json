@@ -148,6 +148,11 @@
       "types": "./src/card.tsx",
       "import": "./dist/card.mjs",
       "require": "./dist/card.js"
+    },
+    "./accordion": {
+      "types": "./src/accordion.tsx",
+      "import": "./dist/accordion.mjs",
+      "require": "./dist/accordion.js"
     }
   },
   "scripts": {
