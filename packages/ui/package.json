@@ -108,6 +108,16 @@
       "types": "./src/chip-action.tsx",
       "import": "./dist/chip-action.mjs",
       "require": "./dist/chip-action.js"
+    },
+    "./tag": {
+      "types": "./src/tag.tsx",
+      "import": "./dist/tag.mjs",
+      "require": "./dist/tag.js"
+    },
+    "./tag-list": {
+      "types": "./src/tag-list.tsx",
+      "import": "./dist/tag-list.mjs",
+      "require": "./dist/tag-list.js"
     }
   },
   "scripts": {

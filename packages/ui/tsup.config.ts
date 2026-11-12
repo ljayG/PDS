@@ -23,6 +23,8 @@ export default defineConfig((options) => ({
     "src/search-bar.tsx",
     "src/chip.tsx",
     "src/chip-action.tsx",
+    "src/tag.tsx",
+    "src/tag-list.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

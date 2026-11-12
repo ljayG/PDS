@@ -178,6 +178,9 @@
   --color-action-neutral-active: var(--color-gray-95);
   /* Figma color/action/primary-selected: 달력 기간 중간. action-primary-hover와 값은 같지만 Figma 변수가 다르다 */
   --color-action-primary-selected: var(--color-primary-5);
+  /* Figma color/action/primary-on, primary-on-hover: 추천 태그(tag__button) 배경 */
+  --color-action-primary-on: var(--color-primary-5);
+  --color-action-primary-on-hover: var(--color-gray-0);
 
   /* 입력 필드 색상: Figma color/input/*, 메시지(오류, 완료, 안내)와 아이콘 색상 */
   --color-input-surface: var(--color-gray-0);
@@ -208,6 +211,9 @@
   /* Figma color/border/primary: 칩 선택 테두리 */
   --color-border-primary: var(--color-primary-50);
 
+  /* Figma color/alpha/base0, base100: 태그 목록 펼침 버튼 앞 그라디언트(흰색 투명 -> 흰색) */
+  --color-alpha-base0: rgb(255 255 255 / 0);
+  --color-alpha-base100: rgb(255 255 255);
   /* 그림자: Figma shadow1(radius 2), shadow2(offset y 4, radius 8) */
   --color-alpha-shadow1: rgb(0 0 0 / 0.08);
   --color-alpha-shadow2: rgb(0 0 0 / 0.1);
