@@ -128,6 +128,11 @@
       "types": "./src/list.tsx",
       "import": "./dist/list.mjs",
       "require": "./dist/list.js"
+    },
+    "./data-cell": {
+      "types": "./src/data-cell.tsx",
+      "import": "./dist/data-cell.mjs",
+      "require": "./dist/data-cell.js"
     }
   },
   "scripts": {

@@ -1,11 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import { useState } from "react";
 import { Badge } from "./badge";
 import { Button } from "./button";
 import { Checkbox } from "./checkbox";
 import { List, ListItem } from "./list";
 import type { ListItemSize } from "./list";
 import { Toggle } from "./toggle";
+import { avatar } from "./story-parts";
 
 const sizes: ListItemSize[] = ["large", "medium", "small"];
 
@@ -17,11 +17,6 @@ const meta: Meta<typeof ListItem> = {
 export default meta;
 
 type Story = StoryObj<typeof ListItem>;
-
-// 스토리용 원형 이미지 자리(Figma image/dummy avatar).
-const avatar = (
-  <span className="block border border-border-neutral-light bg-surface-neutral-subtler" />
-);
 
 // Figma 크기별 오른쪽 컨트롤 크기: Button large는 small(40), 나머지는 xsmall(32). Checkbox small은 medium을 쓴다.
 const buttonSize = {
@@ -123,60 +118,4 @@ export const Divider: Story = {
       ))}
     </List>
   ),
-};
-
-// Figma 샘플(11418:35471): 제목만 있는 목록 + 배지, 간격 24px
-export const BadgeSample: Story = {
-  render: () => (
-    <List className="w-87.5 gap-6">
-      {["공지사항", "이벤트", "자주 묻는 질문"].map((name) => (
-        <ListItem key={name} title={name} />
-      ))}
-      <ListItem
-        title="마이데이터"
-        trailing={<Badge color="information">오픈예정</Badge>}
-      />
-    </List>
-  ),
-};
-
-// Figma 샘플(11418:37004): medium 체크 목록, 아이템 위아래 8px
-export const CheckSample: Story = {
-  render: function Render() {
-    const items = ["전체 동의", "서비스 이용약관", "개인정보 수집 및 이용"];
-    const [checked, setChecked] = useState<string[]>([]);
-    return (
-      <List className="w-90 gap-3">
-        {items.map((item, index) => {
-          const id = `agree-${index}`;
-          const isOn = checked.some((value) => value === item);
-          return (
-            <ListItem
-              className="py-2"
-              controlId={id}
-              key={item}
-              size="medium"
-              title={item}
-              trailing={
-                <Checkbox
-                  aria-labelledby={`${id}-title`}
-                  checked={isOn}
-                  id={id}
-                  onChange={() => {
-                    setChecked((list) =>
-                      isOn
-                        ? list.filter((value) => value !== item)
-                        : [...list, item],
-                    );
-                  }}
-                  size="medium"
-                  variant="check"
-                />
-              }
-            />
-          );
-        })}
-      </List>
-    );
-  },
 };

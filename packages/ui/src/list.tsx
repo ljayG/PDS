@@ -12,11 +12,13 @@ export interface ListProps {
 }
 
 // 값은 Figma PDS_v2 List item(11418:35342) 기준. 가이드대로 목록(ul)과 아이템(li)으로 스크린리더가 목록 구조를 알 수 있다.
+// role="list"를 명시한다. 글머리 기호를 없앤 ul(list-style: none)을 Safari VoiceOver가 목록으로 알리지 않는 문제를 보정한다.
 // Figma 정의가 없어 정한 것:
 // - 아이템 간격은 샘플마다 12~32px로 달라 className(gap)으로 정한다.
 // - 구분선은 Figma에서 숨겨져 있어 색은 border-neutral-light, 여백은 위아래 12px로 정했다.
 export function List({ children, divider = false, className }: ListProps): React.JSX.Element {
   return (
+    // eslint-disable-next-line jsx-a11y/no-redundant-roles -- Safari VoiceOver 보정(위 주석)
     <ul
       className={[
         "flex flex-col",
@@ -27,6 +29,7 @@ export function List({ children, divider = false, className }: ListProps): React
       ]
         .filter(Boolean)
         .join(" ")}
+      role="list"
     >
       {children}
     </ul>
