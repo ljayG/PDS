@@ -197,3 +197,58 @@ export const CheckLists: Story = {
     </div>
   ),
 };
+
+// Figma Badge 샘플(11389:87323): 제목 줄 오른쪽 끝에 알림 배지(숫자 +99, N), 아이템 위아래 16
+// Figma는 18px 제목에도 이미지 32를 쓰지만 ListItem large는 이미지 40이다.
+export const AlertBadgeList: Story = {
+  render: () => (
+    <List className="px-5">
+      <ListItem
+        className="py-4"
+        href="#notice"
+        image={avatar}
+        size="medium"
+        title={
+          <span className="flex items-center gap-1">
+            <span className="flex-1">리스트 타이틀</span>
+            <Badge count={120} label="읽지 않은 알림 120개" type="count" />
+          </span>
+        }
+      />
+      <ListItem
+        className="py-4"
+        href="#message"
+        image={avatar}
+        title={
+          <span className="flex items-center gap-1">
+            <span className="flex-1">리스트 타이틀</span>
+            <Badge label="새 메시지" type="status" />
+          </span>
+        }
+      />
+    </List>
+  ),
+};
+
+// Figma Badge 샘플(11389:87351): 제목 바로 옆에 라벨 배지 2개(간격 8)
+export const LabelBadgeList: Story = {
+  render: () => (
+    <List className="px-5">
+      <ListItem
+        className="py-4"
+        href="#product"
+        image={avatar}
+        size="medium"
+        title={
+          <span className="flex items-center gap-2">
+            List-title
+            <Badge type="solid">인기</Badge>
+            <Badge color="point" type="solid">
+              신규
+            </Badge>
+          </span>
+        }
+      />
+    </List>
+  ),
+};

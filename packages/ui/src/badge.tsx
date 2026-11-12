@@ -170,7 +170,8 @@ export function Badge(props: BadgeProps): React.JSX.Element {
   return (
     <span
       className={[
-        "inline-flex shrink-0 items-center justify-center whitespace-nowrap px-2",
+        // 굵은 제목 안에 넣어도 Figma대로 Regular가 되게 굵기를 정한다.
+        "inline-flex shrink-0 items-center justify-center whitespace-nowrap px-2 font-normal",
         labelSizes[size],
         labelColors[type][color],
         className,
