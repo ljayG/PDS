@@ -205,6 +205,8 @@
   --color-text-basic-inverse: var(--color-gray-0);
   /* Figma color/border/primary-light: 달력 오늘 테두리 */
   --color-border-primary-light: var(--color-primary-20);
+  /* Figma color/border/primary: 칩 선택 테두리 */
+  --color-border-primary: var(--color-primary-50);
 
   /* 그림자: Figma shadow1(radius 2), shadow2(offset y 4, radius 8) */
   --color-alpha-shadow1: rgb(0 0 0 / 0.08);

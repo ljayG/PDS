@@ -98,6 +98,16 @@
       "types": "./src/search-bar.tsx",
       "import": "./dist/search-bar.mjs",
       "require": "./dist/search-bar.js"
+    },
+    "./chip": {
+      "types": "./src/chip.tsx",
+      "import": "./dist/chip.mjs",
+      "require": "./dist/chip.js"
+    },
+    "./chip-action": {
+      "types": "./src/chip-action.tsx",
+      "import": "./dist/chip-action.mjs",
+      "require": "./dist/chip-action.js"
     }
   },
   "scripts": {

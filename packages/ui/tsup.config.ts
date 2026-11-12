@@ -21,6 +21,8 @@ export default defineConfig((options) => ({
     "src/calendar.tsx",
     "src/date-picker.tsx",
     "src/search-bar.tsx",
+    "src/chip.tsx",
+    "src/chip-action.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,
