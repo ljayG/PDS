@@ -140,7 +140,9 @@ export const TextFieldSelect = forwardRef<HTMLInputElement, TextFieldSelectProps
         aria-readonly={readOnly || undefined}
         className={[
           "flex min-w-0 items-center gap-1 rounded-xsmall text-left",
-          atEnd ? "flex-1" : "shrink-0",
+          // 앞에 있을 때는 글자 폭만큼 차지하되 박스의 2/5를 넘지 않는다. 넘으면 말줄임해(Figma "SKT...")
+          // 전화번호처럼 짧은 입력값이 잘리지 않게 한다.
+          atEnd ? "flex-1" : "max-w-2/5 shrink-0",
           triggerPadding[size],
           textStyle.cursor,
           style.text,

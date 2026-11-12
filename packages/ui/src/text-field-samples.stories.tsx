@@ -73,7 +73,7 @@ function NumericSample(): React.JSX.Element {
         segments={[4, 4, 4, 4]}
       />
       <TextFieldMulti defaultValue={["09", "28"]} label="카드 유효기간" placeholder={["MM", "YY"]} segments={[2, 2]} separator="/" />
-      <TextField align="right" defaultValue="345,000" label="사용 포인트" readOnly unit="원" />
+      <TextField align="right" defaultValue="345,000" inputMode="numeric" label="사용 포인트" unit="원" />
       <TextField
         align="right"
         inputMode="numeric"
