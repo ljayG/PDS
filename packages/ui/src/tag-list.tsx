@@ -2,6 +2,7 @@
 
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { ButtonIcon } from "./button-icon";
+import { chevronDownPath } from "./icon-paths";
 
 export interface TagListProps {
   /** 태그들(TagSorting large 기준). */
@@ -208,14 +209,13 @@ export function TagList({
               size="small"
               variant="outlined"
             >
-              {/* 경로는 select-popup의 chevron(large)과 같다. */}
               <svg
                 className={`text-icon-gray transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
                 fill="none"
                 viewBox="0 0 20 20"
               >
                 <path
-                  d="M14.7021 7.02067C14.9666 6.76481 15.3885 6.77189 15.6445 7.03613C15.9006 7.30068 15.8944 7.72326 15.6299 7.97933L10.4639 12.9793C10.2054 13.2295 9.79462 13.2294 9.53613 12.9793L4.3693 7.97933L4.32292 7.92887C4.10527 7.67056 4.11386 7.28411 4.35384 7.03613C4.59394 6.78803 4.98045 6.76651 5.24577 6.97591L5.29704 7.02067L9.99919 11.5715L14.7021 7.02067Z"
+                  d={chevronDownPath}
                   fill="currentColor"
                 />
               </svg>
