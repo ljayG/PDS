@@ -137,6 +137,25 @@
   /* Figma color/element/primary-lighter, information-lighter: 배지(solid-pastel) 배경 */
   --color-element-primary-lighter: var(--color-primary-5);
   --color-element-information-lighter: var(--color-info-5);
+  /* Figma color/element/*: 배지(solid 배경, outline 테두리, solid-pastel 배경)와 알림 배지 */
+  --color-element-secondary: var(--color-secondary-50);
+  --color-element-point: var(--color-point-50);
+  --color-element-danger: var(--color-danger-50);
+  --color-element-warning: var(--color-warning-30);
+  --color-element-success: var(--color-success-50);
+  --color-element-information: var(--color-info-50);
+  --color-element-neutral-border: var(--color-gray-60);
+  --color-element-neutral-lighter: var(--color-gray-5);
+  --color-element-secondary-lighter: var(--color-secondary-5);
+  --color-element-point-lighter: var(--color-point-5);
+  --color-element-danger-lighter: var(--color-danger-5);
+  --color-element-warning-lighter: var(--color-warning-5);
+  --color-element-success-lighter: var(--color-success-5);
+  /* Figma color/text/point, warning, color/border/warning, inverse: 배지 글자와 테두리 */
+  --color-text-point: var(--color-point-60);
+  --color-text-warning: var(--color-warning-60);
+  --color-border-warning: var(--color-warning-50);
+  --color-border-inverse: var(--color-gray-0);
   --color-element-neutral: var(--color-gray-40);
   --color-element-disabled: var(--color-gray-20);
   --color-element-disabled-on: var(--color-gray-30);

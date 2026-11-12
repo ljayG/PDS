@@ -70,7 +70,7 @@ export const BadgeList: Story = {
         <ListItem
           image={avatar}
           title="리스트 타이틀"
-          trailing={<Badge color="information">오픈예정</Badge>}
+          trailing={<Badge color="info">오픈예정</Badge>}
         />
       </List>
     </div>
