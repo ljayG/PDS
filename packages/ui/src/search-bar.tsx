@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useId, useRef, useState } from "react";
-import { FieldInput, fieldSizes, setInputValue, type FieldSize } from "./field-input";
+import { forwardRef, useEffect, useId, useRef, useState } from "react";
+import { assignRef, FieldInput, fieldSizes, setInputValue, type FieldSize } from "./field-input";
 import {
   FieldMessage,
   fieldBox,
@@ -9,7 +9,7 @@ import {
   keepFocus,
   pickMessage,
 } from "./field-message";
-import { listBase, listSizes, optionBase } from "./select-popup";
+import { HighlightMatch, listBase, listPlacement, listSizes, optionBase } from "./select-popup";
 
 export type SearchBarSize = "xlarge" | "large" | "medium" | "small";
 
@@ -45,6 +45,8 @@ interface SearchBarProps
 // - 지우기 버튼은 TextField 규칙(값이 있고 포커스일 때)과 크기를 따른다. xlarge는 large와 같다.
 // - 제안 목록은 Select 드롭다운 모양을 빌린다. 포커스하거나 입력하면 열리고, 화살표로 고르고 Enter/클릭이면
 //   그 검색어를 넣고 검색한다. Esc, 검색(돋보기, Enter), blur에서 닫힌다.
+// - 제안 항목에서 입력한 글자와 처음 일치하는 부분(대소문자 무시, 위치 무관)은 primary 색으로 칠한다.
+// - 한글 조합 중에 제안이 잠깐 비면 직전 제안을 유지해 목록이 깜빡이지 않게 한다.
 // - disabled는 TextField와 같은 잠금 모양이다.
 
 // 밑줄형(xlarge) 상태. 2px로 보이는 상태는 아래쪽 안쪽 그림자 1px을 더한다.
@@ -78,6 +80,8 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
     onKeyDown,
     onFocus,
     onBlur,
+    onCompositionStart,
+    onCompositionEnd,
     ...other
   },
   ref,
@@ -95,16 +99,27 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
   const inputRef = useRef<HTMLInputElement | null>(null);
   const setRef = (node: HTMLInputElement | null): void => {
     inputRef.current = node;
-    if (typeof ref === "function") ref(node);
-    else if (ref) ref.current = node;
+    assignRef(ref, node);
   };
+
+  // 제안 항목에서 입력한 부분을 칠하려고 현재 글자를 따라간다. 제어 컴포넌트면 value를 쓴다.
+  const [typed, setTyped] = useState(other.defaultValue === undefined ? "" : String(other.defaultValue));
+  const text = other.value === undefined ? typed : String(other.value);
 
   // 목록을 열어도 되는 상태. 포커스, 입력에서 열고 blur, Esc, 검색에서 닫는다.
   const [expanded, setExpanded] = useState(false);
   const [active, setActive] = useState(-1);
   // suggestions를 넘기면 목록이 비어도 combobox로 둔다(입력 중 역할이 바뀌지 않게).
   const combobox = suggestions !== undefined;
-  const options = suggestions ?? [];
+  // 한글처럼 글자를 조합하는 동안(ㅋ→카)에는 중간 글자로 거른 제안이 잠깐 비어 목록이 닫혔다 열린다.
+  // 조합 중에 제안이 비면 직전 제안을 그대로 보여주고, 조합이 끝나면 넘긴 제안을 따른다.
+  const [composing, setComposing] = useState(false);
+  const lastOptions = useRef<string[]>([]);
+  const given = suggestions ?? [];
+  const options = composing && given.length === 0 ? lastOptions.current : given;
+  useEffect(() => {
+    if (suggestions && suggestions.length > 0) lastOptions.current = suggestions;
+  }, [suggestions]);
   const open = expanded && !locked && options.length > 0;
   const list = listSizes[fieldSize];
 
@@ -184,8 +199,17 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
               onBlur?.(event);
             }}
             onChange={(event) => {
+              setTyped(event.target.value);
               setOpen(true);
               onChange?.(event);
+            }}
+            onCompositionEnd={(event) => {
+              setComposing(false);
+              onCompositionEnd?.(event);
+            }}
+            onCompositionStart={(event) => {
+              setComposing(true);
+              onCompositionStart?.(event);
             }}
             onFocus={(event) => {
               setOpen(true);
@@ -214,7 +238,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
         </div>
         {open ? (
           <ul
-            className={`${listBase} ${list.list}`}
+            className={`${listBase} ${listPlacement.below} ${list.list}`}
             id={listId}
             // 목록을 눌러도 입력 포커스를 유지해 blur로 닫히지 않게 한다.
             onMouseDown={keepFocus}
@@ -243,7 +267,9 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
                 }}
                 role="option"
               >
-                <span className="min-w-0 flex-1 truncate">{suggestion}</span>
+                <span className="min-w-0 flex-1 truncate">
+                  <HighlightMatch query={text} text={suggestion} />
+                </span>
               </li>
             ))}
           </ul>

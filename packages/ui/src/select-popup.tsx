@@ -1,6 +1,7 @@
 // Select, TextFieldSelect가 함께 쓰는 목록 열기(드롭다운/바텀시트), 키보드 조작, 아이콘. exports에 등록하지 않는 내부 모듈이다.
+// 목록 모양(listBase, listPlacement, listSizes, optionBase)과 useListPlacement, HighlightMatch는 SearchBar, 이메일 자동완성도 쓴다.
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { BottomSheet } from "./bottom-sheet";
 import type { FieldSize } from "./field-input";
 import { keepFocus } from "./field-message";
@@ -31,9 +32,53 @@ export const listSizes: Record<SelectSize, { list: string; option: string; check
   small: { list: "max-h-54.5", option: "h-10 px-3 py-2 rounded-medium text-label-small", check: "size-4" },
 };
 
+// 목록 위치는 listPlacement로 따로 붙인다(트리거 아래 또는 위, 트리거와 2px 겹침).
 export const listBase =
-  "absolute inset-x-0 top-full z-10 -mt-0.5 flex flex-col overflow-y-auto rounded-xlarge border " +
+  "absolute inset-x-0 z-10 flex flex-col overflow-y-auto rounded-xlarge border " +
   "border-border-neutral-light bg-surface-elevated-03 p-2 shadow-floating";
+
+export const listPlacement = { below: "top-full -mt-0.5", above: "bottom-full -mb-0.5" } as const;
+
+/**
+ * 목록 항목 글자 안에서 입력한 글자와 처음 일치하는 부분(대소문자 무시, 위치 무관)을 primary 색으로 칠한다. SearchBar 제안, 이메일 자동완성이 쓴다.
+ * 색만 바뀌므로 스크린리더는 항목 글자를 그대로 읽는다. 같은 부분이 없으면 그대로 보여준다.
+ */
+export function HighlightMatch({ text, query }: { text: string; query: string }): React.JSX.Element {
+  const start = query ? text.toLowerCase().indexOf(query.toLowerCase()) : -1;
+  if (start < 0) return <>{text}</>;
+  const end = start + query.length;
+  return (
+    <>
+      {text.slice(0, start)}
+      <span className="text-text-primary">{text.slice(start, end)}</span>
+      {text.slice(end)}
+    </>
+  );
+}
+
+/**
+ * 목록을 트리거 아래와 위 중 어디에 열지 정한다. 아래 공간이 모자라고 위가 더 넓으면 위.
+ * 아래로 그린 목록을 칠하기 전에 잰다. 기준은 목록이 붙은 relative 부모(offsetParent)다.
+ * 목록 높이는 항목 수에 따라 달라서(최대 5개 높이) 항목 수가 바뀌면 다시 잰다. 닫히면 아래로 돌아간다.
+ */
+export function useListPlacement(
+  open: boolean,
+  listRef: React.RefObject<HTMLElement>,
+  itemCount: number,
+): keyof typeof listPlacement {
+  const [placement, setPlacement] = useState<keyof typeof listPlacement>("below");
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!open || !list?.offsetParent) {
+      setPlacement("below");
+      return;
+    }
+    const anchor = list.offsetParent.getBoundingClientRect();
+    const below = window.innerHeight - anchor.bottom;
+    setPlacement(list.offsetHeight > below && anchor.top > below ? "above" : "below");
+  }, [open, listRef, itemCount]);
+  return placement;
+}
 
 export const optionBase =
   "flex shrink-0 cursor-pointer items-center gap-2 active:bg-action-neutral-pressed";
@@ -100,6 +145,7 @@ export function useSelectPopup({
   // 막 열었을 때 선택 항목이 보이게 스크롤한다(마우스 hover로 활성 항목이 바뀔 때는 스크롤하지 않는다).
   const scrollToActive = useRef(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const activeId = mode === "dropdown" ? optionId(active) : undefined;
 
   const open = (): void => {
@@ -133,6 +179,8 @@ export function useSelectPopup({
       document.removeEventListener("pointerdown", onPointerDown);
     };
   }, [mode]);
+
+  const placement = useListPlacement(mode === "dropdown", listRef, options.length);
 
   useEffect(() => {
     if (!activeId || !scrollToActive.current) return;
@@ -250,9 +298,10 @@ export function useSelectPopup({
     dropdown:
       mode === "dropdown" ? (
         <ul
-          className={`${listBase} ${listSizes[size].list}`}
+          className={`${listBase} ${listPlacement[placement]} ${listSizes[size].list}`}
           id={listId}
           onMouseDown={keepFocus}
+          ref={listRef}
           role="listbox"
           {...listName}
         >

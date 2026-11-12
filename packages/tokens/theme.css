@@ -182,6 +182,8 @@
   /* 입력 필드 색상: Figma color/input/*, 메시지(오류, 완료, 안내)와 아이콘 색상 */
   --color-input-surface: var(--color-gray-0);
   --color-input-surface-disabled: var(--color-gray-10);
+  /* Figma color/input/surface-gray: Text_field__full Type=fill의 기본 배경 */
+  --color-input-surface-gray: var(--color-gray-5);
   --color-input-border: var(--color-gray-20);
   --color-input-border-active: var(--color-primary-60);
   --color-input-border-error: var(--color-danger-50);

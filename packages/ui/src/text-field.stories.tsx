@@ -1,5 +1,6 @@
 import { useState } from "react";
 import type { Meta, StoryObj } from "@storybook/react";
+import { Button } from "./button";
 import { TextField } from "./text-field";
 import type { TextFieldAlign, TextFieldSize } from "./text-field";
 import { TextFieldSelect } from "./text-field-select";
@@ -287,4 +288,104 @@ export const WithSelectMatrix: Story = {
       )}
     </div>
   ),
+};
+
+// ---- 라벨이 박스 안 왼쪽 (layout="row", Figma Text_field__row) ----
+// 자물쇠(secureIcon)는 보안 정보임을 보여주는 장식이다.
+
+export const Row: Story = { args: { layout: "row", secureIcon: true } };
+
+export const RowRightWithUnit: Story = {
+  args: { layout: "row", align: "right", unit: "원", secureIcon: true, placeholder: "금액 입력" },
+};
+
+// Figma의 Align x Size x State 매트릭스(Text_field__row)와 비교하기 위한 전체 보기.
+export const RowMatrix: Story = {
+  decorators: [],
+  render: () => (
+    <div className="flex flex-col gap-8">
+      {aligns.map((align) =>
+        sizes.map((size) => {
+          const common = {
+            layout: "row" as const,
+            align,
+            size,
+            label: "레이블",
+            secureIcon: true,
+            unit: align === "right" ? "원" : undefined,
+          };
+          return (
+            <div className="grid grid-cols-[repeat(5,22.5rem)] gap-6" key={`${align}-${size}`}>
+              <TextField {...common} hint="입력시 필요한 정보를 입력해 주세요" placeholder="내용을 입력하세요" />
+              <TextField {...common} defaultValue="입력 값" error="오류가 있는 경우 입력해주세요" />
+              <TextField {...common} defaultValue="입력 값" success="메시지를 입력해 주세요" />
+              <TextField {...common} disabled placeholder="내용을 입력하세요" />
+              <TextField {...common} defaultValue="입력 값" readOnly />
+            </div>
+          );
+        }),
+      )}
+    </div>
+  ),
+};
+
+// ---- 라벨이 박스 안 값 위 (layout="full", Figma Text_field__full) ----
+// appearance="fill"은 평소 회색 배경, 포커스·오류일 때는 line과 같다. 크기는 하나(높이 80)다.
+
+export const Full: Story = { args: { layout: "full", hint: undefined } };
+
+export const FullFill: Story = { args: { layout: "full", appearance: "fill", hint: undefined } };
+
+export const FullWithButton: Story = {
+  args: {
+    layout: "full",
+    hint: undefined,
+    action: (
+      <Button size="small" variant="secondary">
+        버튼
+      </Button>
+    ),
+  },
+};
+
+// Figma의 Type x Additional Elements x State 매트릭스와 비교하기 위한 전체 보기.
+export const FullMatrix: Story = {
+  decorators: [],
+  render: () => (
+    <div className="flex flex-col gap-8">
+      {(["line", "fill"] as const).map((appearance) =>
+        [false, true].map((withButton) => {
+          const button = (disabled: boolean): React.JSX.Element | undefined =>
+            withButton ? (
+              <Button disabled={disabled} size="small" variant="secondary">
+                버튼
+              </Button>
+            ) : undefined;
+          const common = { layout: "full" as const, appearance, label: "레이블" };
+          return (
+            <div className="grid grid-cols-[repeat(5,22.5rem)] gap-6" key={`${appearance}-${String(withButton)}`}>
+              <TextField {...common} action={button(true)} placeholder="내용을 입력하세요" />
+              <TextField {...common} action={button(false)} defaultValue="입력 값" error="오류가 있는 경우 입력해주세요" />
+              <TextField {...common} action={button(false)} defaultValue="입력 값" />
+              <TextField {...common} action={button(true)} disabled placeholder="내용을 입력하세요" />
+              <TextField {...common} action={button(true)} defaultValue="입력 값" readOnly />
+            </div>
+          );
+        }),
+      )}
+    </div>
+  ),
+};
+
+// ---- 이메일 도메인 자동완성 (emailDomains) ----
+// "@"를 입력하면 많이 쓰는 도메인 5개가 열리고, "@" 뒤 글자로 거른다. 목록에 없는 도메인은 그대로 입력한다.
+export const EmailDomains: Story = {
+  decorators: [
+    (Story) => (
+      <div className="h-96 w-90">
+        <Story />
+      </div>
+    ),
+  ],
+  args: { emailDomains: true, label: "이메일", placeholder: "이메일을 입력하세요", type: "email", hint: undefined },
 };

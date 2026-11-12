@@ -59,6 +59,11 @@
       "import": "./dist/text-field-select.mjs",
       "require": "./dist/text-field-select.js"
     },
+    "./text-field-multi": {
+      "types": "./src/text-field-multi.tsx",
+      "import": "./dist/text-field-multi.mjs",
+      "require": "./dist/text-field-multi.js"
+    },
     "./textarea": {
       "types": "./src/textarea.tsx",
       "import": "./dist/textarea.mjs",

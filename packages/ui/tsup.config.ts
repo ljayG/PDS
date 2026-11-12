@@ -17,6 +17,7 @@ export default defineConfig((options) => ({
     "src/bottom-sheet.tsx",
     "src/select.tsx",
     "src/text-field-select.tsx",
+    "src/text-field-multi.tsx",
     "src/calendar.tsx",
     "src/date-picker.tsx",
     "src/search-bar.tsx",
