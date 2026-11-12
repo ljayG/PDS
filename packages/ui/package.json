@@ -138,6 +138,11 @@
       "types": "./src/table.tsx",
       "import": "./dist/table.mjs",
       "require": "./dist/table.js"
+    },
+    "./avatar": {
+      "types": "./src/avatar.tsx",
+      "import": "./dist/avatar.mjs",
+      "require": "./dist/avatar.js"
     }
   },
   "scripts": {
