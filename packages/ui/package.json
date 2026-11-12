@@ -118,6 +118,16 @@
       "types": "./src/tag-list.tsx",
       "import": "./dist/tag-list.mjs",
       "require": "./dist/tag-list.js"
+    },
+    "./badge": {
+      "types": "./src/badge.tsx",
+      "import": "./dist/badge.mjs",
+      "require": "./dist/badge.js"
+    },
+    "./list": {
+      "types": "./src/list.tsx",
+      "import": "./dist/list.mjs",
+      "require": "./dist/list.js"
     }
   },
   "scripts": {

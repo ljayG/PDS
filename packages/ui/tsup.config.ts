@@ -25,6 +25,8 @@ export default defineConfig((options) => ({
     "src/chip-action.tsx",
     "src/tag.tsx",
     "src/tag-list.tsx",
+    "src/badge.tsx",
+    "src/list.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

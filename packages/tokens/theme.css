@@ -134,6 +134,9 @@
   --color-surface-secondary-subtler: var(--color-secondary-5);
   --color-element-white: var(--color-gray-0);
   --color-element-primary: var(--color-primary-60);
+  /* Figma color/element/primary-lighter, information-lighter: 배지(solid-pastel) 배경 */
+  --color-element-primary-lighter: var(--color-primary-5);
+  --color-element-information-lighter: var(--color-info-5);
   --color-element-neutral: var(--color-gray-40);
   --color-element-disabled: var(--color-gray-20);
   --color-element-disabled-on: var(--color-gray-30);
