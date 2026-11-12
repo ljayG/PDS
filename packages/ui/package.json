@@ -133,6 +133,11 @@
       "types": "./src/data-cell.tsx",
       "import": "./dist/data-cell.mjs",
       "require": "./dist/data-cell.js"
+    },
+    "./table": {
+      "types": "./src/table.tsx",
+      "import": "./dist/table.mjs",
+      "require": "./dist/table.js"
     }
   },
   "scripts": {

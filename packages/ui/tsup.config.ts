@@ -28,6 +28,7 @@ export default defineConfig((options) => ({
     "src/badge.tsx",
     "src/list.tsx",
     "src/data-cell.tsx",
+    "src/table.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,
