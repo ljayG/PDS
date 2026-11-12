@@ -26,10 +26,28 @@ export function formatDate(value: string): string {
   return value.split("-").join(".");
 }
 
-/** 달력 한 달을 주 단위로(일요일 시작, 6주 x 7일). 앞뒤 달 날짜도 채운다. */
+/** 직접 입력한 날짜("2025.12.10", "2025-12-10", "2025/12/10", "20251210")를 "YYYY-MM-DD"로. 없는 날짜면 undefined. */
+export function parseDateInput(text: string): string | undefined {
+  const trimmed = text.trim();
+  let parts: string[];
+  if (/^\d{8}$/.test(trimmed)) parts = [trimmed.slice(0, 4), trimmed.slice(4, 6), trimmed.slice(6)];
+  else if (/^\d{4}[.\-/]\s*\d{1,2}[.\-/]\s*\d{1,2}\.?$/.test(trimmed)) parts = trimmed.split(/[.\-/]\s*/);
+  else return undefined;
+  const [year, month, day] = parts.slice(0, 3).map(Number);
+  const date = new Date(year, month - 1, day);
+  // 2월 30일처럼 넘친 날짜는 다음 달로 바뀌므로 되돌려 비교해 걸러낸다.
+  if (date.getFullYear() !== year || date.getMonth() !== month - 1 || date.getDate() !== day) {
+    return undefined;
+  }
+  return toDateString(date);
+}
+
+/** 달력 한 달을 주 단위로(일요일 시작, 필요한 만큼 4~6주 x 7일). 첫 주와 마지막 주의 빈 칸은 앞뒤 달 날짜로 채운다. */
 export function monthDays(year: number, month: number): Date[][] {
-  const offset = 1 - new Date(year, month - 1, 1).getDay();
-  return Array.from({ length: 6 }, (_, week) =>
+  const firstDay = new Date(year, month - 1, 1).getDay();
+  const offset = 1 - firstDay;
+  const weekCount = Math.ceil((firstDay + new Date(year, month, 0).getDate()) / 7);
+  return Array.from({ length: weekCount }, (_, week) =>
     Array.from({ length: 7 }, (__, day) => new Date(year, month - 1, offset + week * 7 + day)),
   );
 }

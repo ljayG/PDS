@@ -67,6 +67,6 @@ pnpm changeset                        # 변경 이력 추가
 ## 인수인계 규칙
 
 - 세션 시작 시 `docs/handoff/CURRENT.md`를 읽고 현재 상태를 요약해 확인받는다.
-- 작업을 마칠 때 `docs/handoff/TEMPLATE.md` 양식에 맞춰 `CURRENT.md`를 갱신한다.
+- `CURRENT.md`는 사용자가 요청할 때만 `docs/handoff/TEMPLATE.md` 양식에 맞춰 갱신한다. 작업을 마쳤다고 먼저 갱신하거나 갱신을 제안하지 않는다.
 - 갱신 전 이전 `CURRENT.md`는 `docs/handoff/archive/`에 날짜를 붙여 보관한다.
 - 접속 정보, 토큰, 고객사 내부 정보는 적지 않는다.

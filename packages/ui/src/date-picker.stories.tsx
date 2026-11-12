@@ -26,7 +26,8 @@ export default meta;
 
 type Story = StoryObj<typeof DatePicker>;
 
-// 누르면 달력 시트가 열리고, 적용을 눌러야 필드에 들어간다. md 이상에서는 가운데 카드로 열린다.
+// 날짜를 직접 입력(2025.12.10, 20251210 등)하거나, 달력 아이콘으로 시트를 열어 고른다.
+// 시트에서는 적용을 눌러야 필드에 들어간다. md 이상에서는 가운데 카드로 열린다.
 export const Default: Story = {};
 
 export const WithValue: Story = { args: { defaultValue: "2025-12-10" } };

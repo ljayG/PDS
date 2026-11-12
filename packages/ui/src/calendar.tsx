@@ -46,7 +46,8 @@ interface CalendarPeriodProps {
 
 export type CalendarProps = CalendarBaseProps & (CalendarDayProps | CalendarPeriodProps);
 
-// 값은 Figma PDS_v2 Calendar(Type=day) 기준. 헤더 [이전][년▾][월▾][다음], 일요일 시작, 44px 원형 셀 6주.
+// 값은 Figma PDS_v2 Calendar(Type=day) 기준. 헤더 [이전][년▾][월▾][다음], 일요일 시작, 44px 원형 셀.
+// 주 수는 그 달에 필요한 만큼(4~6주)이라 달마다 높이가 달라진다. 다음 달 날짜만 있는 줄은 그리지 않는다.
 // 선택은 검정 원, 기간 중간은 연보라 원(셀마다 따로, 띠로 잇지 않음), 오늘은 보라 테두리, 주말은 subtler, 공휴일은 빨강.
 // Figma 정의가 없어 정한 것:
 // - period도 day와 같이 한 달씩 이동한다(Figma period는 여러 달 세로 스크롤).
