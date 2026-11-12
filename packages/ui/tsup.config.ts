@@ -30,6 +30,7 @@ export default defineConfig((options) => ({
     "src/data-cell.tsx",
     "src/table.tsx",
     "src/avatar.tsx",
+    "src/card.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

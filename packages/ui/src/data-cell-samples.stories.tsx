@@ -1,11 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useId, useState } from "react";
 import { ButtonText } from "./button-text";
+import { Card } from "./card";
 import { DataCell, DataCellList } from "./data-cell";
 import { avatar, CertifiedIcon } from "./story-parts";
 
 // Figma PDS_v2 Data cell 샘플(11418:37376)을 기존 컴포넌트 조합으로 옮긴 스토리. 컴포넌트가 아니라 사용 예시다.
-// 화면 폭은 390px, 좌우 여백 20px이다. Figma 카드 제목의 #000은 변수가 아니라 text-basic으로 썼다.
+// 화면 폭은 390px, 좌우 여백 20px이다. 흰 카드는 Card로 그린다(제목은 Card 규격 18px, Figma 샘플은 20px·#000).
 const meta: Meta = {
   title: "Samples/DataCell",
   decorators: [
@@ -176,40 +177,43 @@ function AccountCard({
   const [expanded, setExpanded] = useState(defaultExpanded);
   const detailId = useId();
   return (
-    <section className="flex flex-col gap-4 rounded-max border border-border-neutral-light bg-surface-elevated-01 p-5">
-      <h3 className={pageTitle}>대신밸류리츠_일반</h3>
+    <Card
+      footer={
+        <div className="flex flex-col items-center gap-2.5 rounded-small bg-surface-neutral-subtler px-4 py-3">
+          <div className="w-full" hidden={!expanded} id={detailId}>
+            <DataCellList className="gap-2">
+              {account.map((item) => (
+                <DataCell
+                  key={item.label}
+                  label={item.label}
+                  labelSize="small"
+                  value={item.value}
+                  valueSize="small"
+                />
+              ))}
+            </DataCellList>
+          </div>
+          <ButtonText
+            aria-controls={detailId}
+            aria-expanded={expanded}
+            onClick={() => {
+              setExpanded((value) => !value);
+            }}
+            size="small"
+            variant="secondary"
+          >
+            {expanded ? "닫기" : "자세히보기"}
+          </ButtonText>
+        </div>
+      }
+      title="대신밸류리츠_일반"
+    >
       <DataCellList className={expanded ? "gap-2" : "gap-4"}>
         {account.map((item) => (
           <DataCell key={item.label} label={item.label} value={item.value} />
         ))}
       </DataCellList>
-      <div className="flex flex-col items-center gap-2.5 rounded-small bg-surface-neutral-subtler px-4 py-3">
-        <div className="w-full" hidden={!expanded} id={detailId}>
-          <DataCellList className="gap-2">
-            {account.map((item) => (
-              <DataCell
-                key={item.label}
-                label={item.label}
-                labelSize="small"
-                value={item.value}
-                valueSize="small"
-              />
-            ))}
-          </DataCellList>
-        </div>
-        <ButtonText
-          aria-controls={detailId}
-          aria-expanded={expanded}
-          onClick={() => {
-            setExpanded((value) => !value);
-          }}
-          size="small"
-          variant="secondary"
-        >
-          {expanded ? "닫기" : "자세히보기"}
-        </ButtonText>
-      </div>
-    </section>
+    </Card>
   );
 }
 

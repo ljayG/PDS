@@ -143,6 +143,11 @@
       "types": "./src/avatar.tsx",
       "import": "./dist/avatar.mjs",
       "require": "./dist/avatar.js"
+    },
+    "./card": {
+      "types": "./src/card.tsx",
+      "import": "./dist/card.mjs",
+      "require": "./dist/card.js"
     }
   },
   "scripts": {

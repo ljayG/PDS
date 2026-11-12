@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useId } from "react";
 import { Badge } from "./badge";
+import { Card } from "./card";
 import { Checkbox } from "./checkbox";
 import { List, ListItem } from "./list";
 import { Toggle } from "./toggle";
@@ -8,7 +9,7 @@ import { avatar } from "./story-parts";
 
 // Figma PDS_v2 List item 샘플(11418:35407)을 기존 컴포넌트 조합으로 옮긴 스토리. 컴포넌트가 아니라 사용 예시다.
 // 상단 status bar, top app bar(검색창), 탭은 아직 컴포넌트가 없어 본문만 옮겼다. 화면 폭은 390px이다.
-// Figma 카드 1의 radius 24는 토큰이 없어 가장 가까운 rounded-max(16)를 쓴다.
+// 카드는 Card로 그린다. Figma 카드 1의 radius 24, 카드 2·3의 제목 20px·제목 아래 간격 24는 Card 규격(16, 18px, 16)을 따른다.
 const meta: Meta = {
   title: "Samples/List",
   decorators: [
@@ -81,7 +82,7 @@ export const BadgeList: Story = {
 export const CardList: Story = {
   render: () => (
     <div className="flex flex-col gap-6 px-4 pt-6">
-      <div className="rounded-max border border-border-neutral-light p-6">
+      <Card size="large">
         <List className="gap-8">
           {[...insurance, { title: "롯데 체크카드", subtext: undefined }].map(
             (item, index) => (
@@ -97,11 +98,8 @@ export const CardList: Story = {
             ),
           )}
         </List>
-      </div>
-      <section className="flex flex-col gap-6 rounded-max border border-border-neutral-light bg-surface-elevated-02 p-5">
-        <h3 className="text-heading-small font-semibold text-text-basic">
-          타이틀
-        </h3>
+      </Card>
+      <Card title="타이틀">
         <List className="gap-3">
           {["notice", "marketing"].map((key) => (
             <ListItem
@@ -120,11 +118,8 @@ export const CardList: Story = {
             />
           ))}
         </List>
-      </section>
-      <section className="flex flex-col gap-4 rounded-max border border-border-neutral-light bg-surface-elevated-02 p-5">
-        <h3 className="text-heading-small font-semibold text-text-basic">
-          타이틀
-        </h3>
+      </Card>
+      <Card title="타이틀">
         <List className="gap-3">
           {["주식", "젤리 투자", "송금 송금내역"].map((title) => (
             <ListItem
@@ -136,7 +131,7 @@ export const CardList: Story = {
             />
           ))}
         </List>
-      </section>
+      </Card>
     </div>
   ),
 };
