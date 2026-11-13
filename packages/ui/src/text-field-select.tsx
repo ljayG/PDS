@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useId } from "react";
+import { forwardRef, useId, useRef } from "react";
 import { FieldInput, fieldSizes, type FieldSize } from "./field-input";
 import {
   FieldMessage,
@@ -54,7 +54,9 @@ interface TextFieldSelectBaseProps
  * 셀렉트는 `select*` props로 다룬다. disabled, readOnly는 둘 다에 적용된다.
  *
  * 라벨(`label`)과 함께 쓰거나, 라벨 없이 쓸 수 있다. 라벨이 없으면 입력의 `aria-label` 또는 `aria-labelledby`가 필수다.
- * 드롭다운 목록은 필드 전체 너비로 아래에 absolute로 붙는다(Select와 같은 제약).
+ * 드롭다운 목록은 top layer(Popover API)에 필드 박스 전체 너비로 열려 overflow가 막힌 부모 안에서도 잘리지 않는다.
+ * 열린 동안 바깥이 스크롤되거나 창 크기가 바뀌면 닫힌다. Popover API가 없는 브라우저에서는 필드 아래에 absolute로
+ * 붙어 overflow가 막힌 부모 안에서 잘리거나 부모에 스크롤이 생길 수 있다(Select와 같음).
  */
 export type TextFieldSelectProps = TextFieldSelectBaseProps &
   (
@@ -110,6 +112,8 @@ export const TextFieldSelect = forwardRef<HTMLInputElement, TextFieldSelectProps
     const messageId = `${inputId}-message`;
     const { disabled, readOnly } = other;
     const locked = Boolean(disabled || readOnly);
+    // 목록은 트리거가 아니라 필드 박스 전체 폭으로 연다.
+    const anchorRef = useRef<HTMLDivElement>(null);
 
     const popup = useSelectPopup({
       baseId: selectId,
@@ -122,6 +126,7 @@ export const TextFieldSelect = forwardRef<HTMLInputElement, TextFieldSelectProps
       size,
       listName: { "aria-label": selectLabel },
       sheetTitle: selectLabel,
+      anchorRef,
     });
 
     const message = pickMessage(hint, error, success);
@@ -192,13 +197,14 @@ export const TextFieldSelect = forwardRef<HTMLInputElement, TextFieldSelectProps
             {label}
           </label>
         ) : null}
-        <div className="relative">
+        <div className="relative" ref={anchorRef}>
           <div
             className={[
               boxBase,
               style.box,
               fieldBox(locked, Boolean(error), fieldBoxFocusWithin),
-              // 열린 목록이 박스 아래로 2px 겹칠 때 박스 테두리가 위에 보이게 한다.
+              // Popover API 미지원 폴백(absolute)에서 목록이 박스 아래로 2px 겹칠 때 박스 테두리가 위에 보이게 한다.
+              // Popover 경로는 목록이 top layer에 겹침 없이 열려 이 값이 쓰이지 않는다.
               popup.dropdownOpen ? "relative z-20" : "",
             ].join(" ")}
           >
