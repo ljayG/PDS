@@ -43,7 +43,7 @@ pnpm changeset                        # 변경 이력 추가
 - 저장소는 GitHub(`origin`, Private)다. CI는 `.github/workflows/ci.yml`(GitHub Actions)이며 PR과 `main` 푸시에서 `lint`, `build`를 실행한다.
 - Node는 `.nvmrc`(26 LTS) 기준이다.
 - `packageManager`는 pnpm 9.9.0이고 락파일은 v9 형식이다. CI(`pnpm/action-setup`)와 Vercel도 이 버전을 따른다.
-- Vercel 배포 시 Root Directory는 `apps/web`, 루트 밖 소스(`packages/*`) 포함 옵션을 켠다.
+- 확인한 Storybook Vercel 프로젝트(`pds-docs-beta`)의 Root Directory는 `apps/docs`이고, Output Directory는 `storybook-static`이다. 루트 밖 소스(`packages/*`) 포함 옵션을 켠다. 다른 Vercel 프로젝트의 설정은 별도로 확인한다.
 
 ## Figma 규칙 (`claude_ai_Figma` MCP)
 
