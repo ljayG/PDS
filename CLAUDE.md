@@ -41,6 +41,7 @@ pnpm changeset                        # 변경 이력 추가
 - 로컬은 Windows + MSYS2 bash. CI는 Linux 컨테이너다. 경로는 슬래시(`/`)로 쓰고, 파일명 대소문자를 정확히 맞춘다(Windows는 구분하지 않지만 Linux는 구분).
 - `clean` 스크립트가 `rm -rf`를 쓰므로 bash 셸에서 실행한다.
 - 저장소는 GitHub(`origin`, Private)다. CI는 `.github/workflows/ci.yml`(GitHub Actions)이며 PR과 `main` 푸시에서 `lint`, `build`를 실행한다.
+- Node는 `.nvmrc`(26 LTS) 기준이다.
 - `packageManager`는 pnpm 9.9.0이고 락파일은 v9 형식이다. CI(`pnpm/action-setup`)와 Vercel도 이 버전을 따른다.
 - Vercel 배포 시 Root Directory는 `apps/web`, 루트 밖 소스(`packages/*`) 포함 옵션을 켠다.
 
