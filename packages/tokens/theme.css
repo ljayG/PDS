@@ -248,6 +248,10 @@
   /* 모달: Figma shadow4 = (radius 2, color/alpha/shadow2) + (offset y 16, radius 24, color/alpha/shadow3) */
   --color-alpha-shadow3: rgb(0 0 0 / 0.16);
   --shadow-modal: 0 0 2px var(--color-alpha-shadow2), 0 16px 24px var(--color-alpha-shadow3);
+  /* 토스트(light): Figma shadow3 = (radius 2, color/alpha/shadow2) + (offset y 8, radius 16, color/alpha/shadow3) */
+  --shadow-toast: 0 0 2px var(--color-alpha-shadow2), 0 8px 16px var(--color-alpha-shadow3);
+  /* 토스트(dark) 배경: Figma color/surface/inverse */
+  --color-surface-inverse: var(--color-gray-90);
 
   /* 오버레이(Modal, BottomSheet): Figma color/surface/dimmed, color/surface/elevated-03 */
   --color-surface-dimmed: rgb(0 0 0 / 0.5);
