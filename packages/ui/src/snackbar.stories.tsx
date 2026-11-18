@@ -119,13 +119,14 @@ export const NoAutoClose: Story = {
   render: () => <Demo duration={null} position="bottom" />,
 };
 
-// 모달이 열려 있어도 스낵바가 모달 위에 보인다.
-export const OverModal: Story = {
+// 모달이 열린 동안에는 바깥이 비활성이라 스낵바 액션을 누를 수 없다. 모달을 닫고 스낵바를 띄운다.
+export const AfterModal: Story = {
   render: function Render() {
     const [modal, setModal] = useState(false);
     const [open, setOpen] = useState(false);
+    const [log, setLog] = useState("");
     return (
-      <>
+      <div className="flex flex-col items-start gap-4">
         <Button
           onClick={() => {
             setModal(true);
@@ -133,10 +134,12 @@ export const OverModal: Story = {
         >
           모달 열기
         </Button>
+        <p className="text-body-small text-text-subtle">{log || " "}</p>
         <Modal
           footer={
             <Button
               onClick={() => {
+                setModal(false);
                 setOpen(true);
               }}
             >
@@ -149,11 +152,17 @@ export const OverModal: Story = {
           open={modal}
           title="알림 삭제"
         >
-          삭제를 누르면 스낵바가 뜹니다.
+          삭제를 누르면 모달이 닫히고 스낵바가 뜹니다.
         </Modal>
         <SnackbarViewport>
           <Snackbar
-            action={{ type: "button", label: "실행 취소", onClick: noop }}
+            action={{
+              type: "button",
+              label: "실행 취소",
+              onClick: () => {
+                setLog("실행 취소를 눌렀습니다.");
+              },
+            }}
             onClose={() => {
               setOpen(false);
             }}
@@ -161,7 +170,7 @@ export const OverModal: Story = {
             title="알림을 삭제했어요"
           />
         </SnackbarViewport>
-      </>
+      </div>
     );
   },
 };

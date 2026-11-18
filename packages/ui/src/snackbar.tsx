@@ -34,6 +34,8 @@ export interface SnackbarViewportProps {
 /**
  * 스낵바를 화면에 띄우는 자리. 화면에 하나 두고 그 안에 `Snackbar`를 넣는다.
  * 위치, 좌우 여백, top layer 처리는 Toast와 같다(notice-viewport.tsx).
+ * 액션이 있는 스낵바는 모달(Modal, BottomSheet)을 닫은 뒤에 띄운다. `showModal()`로 열린 모달의 바깥은
+ * 비활성(inert)이라, 스낵바가 모달 위에 보여도 누르거나 포커스할 수 없고 스크린리더가 읽지 않을 수 있다.
  */
 export function SnackbarViewport({
   position = "bottom",
