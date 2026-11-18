@@ -163,6 +163,11 @@
       "types": "./src/snackbar.tsx",
       "import": "./dist/snackbar.mjs",
       "require": "./dist/snackbar.js"
+    },
+    "./tabs": {
+      "types": "./src/tabs.tsx",
+      "import": "./dist/tabs.mjs",
+      "require": "./dist/tabs.js"
     }
   },
   "scripts": {

@@ -1,0 +1,392 @@
+"use client";
+
+import {
+  createContext,
+  useContext,
+  useId,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react";
+import { ButtonIcon } from "./button-icon";
+import { arrowRightPath } from "./icon-paths";
+
+export type TabsType = "primary" | "secondary";
+/** scroll: 탭이 글자 폭, 넘치면 가로 스크롤. fill: 탭이 폭을 똑같이 나눈다. */
+export type TabsLayout = "scroll" | "fill";
+
+interface TabsContextValue {
+  type: TabsType;
+  layout: TabsLayout;
+  selected: string;
+  select: (value: string) => void;
+  baseId: string;
+}
+
+const TabsContext = createContext<TabsContextValue | null>(null);
+
+function useTabs(): TabsContextValue {
+  const context = useContext(TabsContext);
+  if (!context) throw new Error("TabList, Tab, TabPanel은 Tabs 안에서 써야 한다.");
+  return context;
+}
+
+// value에 공백 같은 글자가 있어도 id(aria-controls, aria-labelledby)로 쓸 수 있게 바꾼다.
+const idPart = (value: string): string => value.replace(/[^\w-]/g, "_");
+
+interface TabsBaseProps {
+  /** TabList와 TabPanel들. */
+  children: React.ReactNode;
+  type?: TabsType;
+  layout?: TabsLayout;
+  /** 여백, 너비 같은 레이아웃용이다. */
+  className?: string;
+}
+
+/**
+ * 같은 화면 안에서 콘텐츠 영역을 바꾸는 탭(Figma tab). 페이지 이동이 아니다.
+ * `Tabs` 안에 탭 줄 `TabList`(그 안에 `Tab`)와 탭마다 `TabPanel`을 둔다. `Tab`과 `TabPanel`은 value로 짝을 짓는다.
+ */
+export type TabsProps = TabsBaseProps &
+  (
+    | {
+        /** 선택된 탭의 value(제어). */
+        value: string;
+        onChange: (value: string) => void;
+        defaultValue?: never;
+      }
+    | {
+        /** 처음 선택할 탭의 value(비제어). */
+        defaultValue: string;
+        value?: never;
+        onChange?: (value: string) => void;
+      }
+  );
+
+export function Tabs(props: TabsProps): React.JSX.Element {
+  const { children, type = "primary", layout = "scroll", className } = props;
+  const [inner, setInner] = useState(props.defaultValue ?? "");
+  const selected = props.value ?? inner;
+  const baseId = useId();
+
+  const select = (value: string): void => {
+    if (value === selected) return;
+    if (props.value === undefined) setInner(value);
+    props.onChange?.(value);
+  };
+
+  return (
+    <TabsContext.Provider value={{ type, layout, selected, select, baseId }}>
+      <div className={className}>{children}</div>
+    </TabsContext.Provider>
+  );
+}
+
+// 값은 Figma PDS_v2 Tab(tab 5163:4331, tab__atomic 5163:22690) 기준. 탭 사이 4, 최소 폭 48, 글자 SemiBold.
+// primary: 높이 48, 좌우 8, 글자 20px. 선택은 글자 text-basic + 아래 3px 선(border-neutral-darker).
+// secondary: 높이 40, 좌우 12, 글자 16px, pill. 선택은 action-neutral-active 배경 + text-bolder-inverse 글자.
+// 선택 안 됨은 text-subtler. hover, pressed는 action-neutral-hover/pressed 배경 + text-subtle 글자.
+// fill(Figma 샘플 Primary block 11359:87160): 탭이 폭을 똑같이 나누고 primary도 글자 16px.
+// 넘칠 때 좌우 끝의 그라디언트(24px) + 원형 버튼은 Figma swiper(TagList와 같은 모양).
+// Figma 정의가 없어 정한 것:
+// - 아래 3px 선은 primary 탭 모두에 투명하게 두고 색만 바꾼다. 높이 48 안에 들어가 선택이 바뀌어도 글자가 움직이지 않는다.
+// - hover, pressed 배경은 선택 안 된 탭에만 준다(Figma 상태가 선택과 따로 정의돼 있다).
+// - 스크롤 버튼은 넘칠 때 그쪽 끝에만 보이고, 누르면 보이는 폭의 80%만큼 넘긴다. 키보드는 화살표 키로 탭을 옮기면
+//   포커스한 탭이 보이게 스크롤되므로, 버튼은 마우스용으로 두고 포커스와 스크린리더에서 뺀다.
+// - 버튼이 보이면 scroll-padding(64px)을 두고, 탭에 포커스가 오면 그 안으로 스크롤해 버튼에 가리지 않게 한다.
+// - 키보드는 가이드대로 화살표(처음, 끝은 Home, End)로 옮기고 Enter, Space로 선택한다(수동 선택).
+// - 콘텐츠 영역을 밀어 탭을 바꾸는 스와이프는 넣지 않았다(가이드의 선택 사항).
+// - disabled, 아이콘 탭, secondary 아래 구분선은 Figma에 정의가 없어 만들지 않았다.
+const tabBase =
+  "flex cursor-pointer items-center justify-center whitespace-nowrap font-semibold";
+
+const tabLayouts: Record<TabsLayout, string> = {
+  scroll: "min-w-12 shrink-0",
+  fill: "min-w-0 flex-1",
+};
+
+const tabTypes: Record<
+  TabsType,
+  { base: string; selected: string; unselected: string }
+> = {
+  primary: {
+    base: "h-12 border-b-3 px-2",
+    selected: "border-border-neutral-darker text-text-basic",
+    unselected:
+      "border-transparent text-text-subtler hover:bg-action-neutral-hover hover:text-text-subtle " +
+      "active:bg-action-neutral-pressed active:text-text-subtle",
+  },
+  secondary: {
+    base: "h-10 rounded-full px-3 text-label-medium",
+    selected: "bg-action-neutral-active text-text-bolder-inverse",
+    unselected:
+      "text-text-subtler hover:bg-action-neutral-hover hover:text-text-subtle " +
+      "active:bg-action-neutral-pressed active:text-text-subtle",
+  },
+};
+
+// primary 글자 크기만 layout에 따라 다르다. secondary는 base의 16px.
+const primaryText: Record<TabsLayout, string> = {
+  scroll: "text-heading-small",
+  fill: "text-label-medium",
+};
+
+export interface TabListProps {
+  /** Tab들. */
+  children: React.ReactNode;
+  /** 탭 묶음의 이름. 화면에 제목이 있으면 대신 aria-labelledby를 쓴다. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  /** 여백 같은 레이아웃용이다. */
+  className?: string;
+}
+
+/** 탭 줄. 화살표 키로 탭 사이를 옮긴다. scroll에서 넘치면 끝에 스크롤 버튼이 보인다. */
+export function TabList({
+  children,
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
+  className,
+}: TabListProps): React.JSX.Element {
+  const { layout } = useTabs();
+  const listRef = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+  const scrollable = layout === "scroll";
+
+  // 앞뒤로 더 넘길 내용이 있는지 잰다. 소수점 오차 때문에 1px 여유를 둔다.
+  const measure = (): void => {
+    const list = listRef.current;
+    if (!list || !scrollable) return;
+    const max = list.scrollWidth - list.clientWidth;
+    const start = list.scrollLeft > 1;
+    const end = list.scrollLeft < max - 1;
+    setEdges((prev) =>
+      prev.start === start && prev.end === end ? prev : { start, end },
+    );
+  };
+  const measureRef = useRef(measure);
+  measureRef.current = measure;
+
+  // 탭이 바뀌면(children) 다시 잰다.
+  useLayoutEffect(() => {
+    measureRef.current();
+  }, [children, scrollable]);
+
+  // 폭이 바뀌면 다시 잰다.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list || !scrollable) return;
+    const observer = new ResizeObserver(() => {
+      measureRef.current();
+    });
+    observer.observe(list);
+    return () => {
+      observer.disconnect();
+    };
+  }, [scrollable]);
+
+  const scrollBy = (direction: 1 | -1): void => {
+    const list = listRef.current;
+    if (!list) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    list.scrollBy({
+      left: direction * list.clientWidth * 0.8,
+      behavior: reduce ? "auto" : "smooth",
+    });
+  };
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
+    const tabs = Array.from(
+      event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'),
+    );
+    const current = tabs.indexOf(event.target as HTMLElement);
+    if (current < 0) return;
+    const last = tabs.length - 1;
+    const next = {
+      ArrowRight: current === last ? 0 : current + 1,
+      ArrowLeft: current === 0 ? last : current - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next]?.focus();
+  };
+
+  const showStart = scrollable && edges.start;
+  const showEnd = scrollable && edges.end;
+
+  return (
+    <div className={["relative", className].filter(Boolean).join(" ")}>
+      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- 포커스는 안의 탭이 받고, 키 입력은 탭에서 올라온 것을 여기서 처리한다 */}
+      <div
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        className={[
+          "flex gap-1",
+          scrollable
+            ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            : "",
+          showStart ? "scroll-pl-16" : "",
+          showEnd ? "scroll-pr-16" : "",
+        ]
+          .filter(Boolean)
+          .join(" ")}
+        onFocus={(event) => {
+          // 탭이 스크롤 영역 안에 있어도 스크롤 버튼에 가려질 수 있다. scroll-padding을 지키도록 다시 보이게 한다.
+          if (event.target.getAttribute("role") === "tab") {
+            event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
+          }
+        }}
+        onKeyDown={handleKeyDown}
+        onScroll={measure}
+        ref={listRef}
+        role="tablist"
+      >
+        {children}
+      </div>
+      {showStart ? (
+        <ScrollButton
+          onClick={() => {
+            scrollBy(-1);
+          }}
+          side="start"
+        />
+      ) : null}
+      {showEnd ? (
+        <ScrollButton
+          onClick={() => {
+            scrollBy(1);
+          }}
+          side="end"
+        />
+      ) : null}
+    </div>
+  );
+}
+
+// 마우스용 스크롤 버튼(Figma swiper). 키보드는 화살표 키로 탭을 옮기면 되므로 포커스와 스크린리더에서 뺀다.
+// 높이는 탭 줄(바깥 relative 안에서 흐름에 있는 유일한 요소)에 맞춘다.
+function ScrollButton({
+  side,
+  onClick,
+}: {
+  side: "start" | "end";
+  onClick: () => void;
+}): React.JSX.Element {
+  const start = side === "start";
+  return (
+    <div
+      aria-hidden="true"
+      className={[
+        "absolute inset-y-0 flex items-center",
+        start ? "left-0 flex-row-reverse" : "right-0",
+      ].join(" ")}
+    >
+      <span
+        className={[
+          "h-full w-6 from-alpha-base0 from-27% to-alpha-base100",
+          start ? "bg-linear-to-l" : "bg-linear-to-r",
+        ].join(" ")}
+      />
+      <span
+        className={[
+          "flex h-full items-center bg-surface-elevated-01",
+          start ? "pl-2" : "pr-2",
+        ].join(" ")}
+      >
+        <ButtonIcon
+          aria-label={start ? "이전 탭 보기" : "다음 탭 보기"}
+          onClick={onClick}
+          size="small"
+          tabIndex={-1}
+          variant="outlined"
+        >
+          <svg
+            className={["text-icon-gray", start ? "rotate-180" : ""].join(" ")}
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <path
+              clipRule="evenodd"
+              d={arrowRightPath}
+              fill="currentColor"
+              fillRule="evenodd"
+            />
+          </svg>
+        </ButtonIcon>
+      </span>
+    </div>
+  );
+}
+
+export interface TabProps {
+  /** 탭을 구분하는 값. 같은 value의 TabPanel과 짝이 된다. id에 쓰이므로 영문, 숫자, -, _로 쓴다. */
+  value: string;
+  /** 탭 글자. */
+  children: React.ReactNode;
+  /** 여백 같은 레이아웃용이다. */
+  className?: string;
+}
+
+/** 탭 하나. 누르면 선택되고 짝인 TabPanel이 보인다. */
+export function Tab({ value, children, className }: TabProps): React.JSX.Element {
+  const { type, layout, selected, select, baseId } = useTabs();
+  const isSelected = value === selected;
+  const style = tabTypes[type];
+
+  return (
+    <button
+      aria-controls={`${baseId}-panel-${idPart(value)}`}
+      aria-selected={isSelected}
+      className={[
+        tabBase,
+        style.base,
+        type === "primary" ? primaryText[layout] : "",
+        tabLayouts[layout],
+        isSelected ? style.selected : style.unselected,
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+      id={`${baseId}-tab-${idPart(value)}`}
+      onClick={() => {
+        select(value);
+      }}
+      role="tab"
+      tabIndex={isSelected ? 0 : -1}
+      type="button"
+    >
+      {children}
+    </button>
+  );
+}
+
+export interface TabPanelProps {
+  /** 짝인 Tab의 value. */
+  value: string;
+  children: React.ReactNode;
+  /** 여백 같은 레이아웃용이다. */
+  className?: string;
+}
+
+/** 탭의 내용. 짝인 Tab이 선택됐을 때만 보인다. */
+export function TabPanel({
+  value,
+  children,
+  className,
+}: TabPanelProps): React.JSX.Element {
+  const { selected, baseId } = useTabs();
+  return (
+    <div
+      aria-labelledby={`${baseId}-tab-${idPart(value)}`}
+      className={className}
+      hidden={value !== selected}
+      id={`${baseId}-panel-${idPart(value)}`}
+      role="tabpanel"
+      tabIndex={0}
+    >
+      {children}
+    </div>
+  );
+}
