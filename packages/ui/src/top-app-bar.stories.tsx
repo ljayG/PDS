@@ -1,0 +1,120 @@
+import type { Meta, StoryObj } from "@storybook/react";
+import { ButtonIcon } from "./button-icon";
+import { ButtonText } from "./button-text";
+import { SearchBar } from "./search-bar";
+import { TopAppBar } from "./top-app-bar";
+
+const meta: Meta<typeof TopAppBar> = {
+  title: "Navigation/TopAppBar",
+  component: TopAppBar,
+};
+
+export default meta;
+
+type Story = StoryObj<typeof TopAppBar>;
+
+const noop = (): void => undefined;
+
+// Figma 샘플의 오른쪽 아이콘(검색, 알림, 메뉴 등)은 아이콘 자산이 아직 없어 자리표시자 원으로 그린다.
+function ActionIcon({ label }: { label: string }): React.JSX.Element {
+  return (
+    <ButtonIcon aria-label={label} onClick={noop} size="large" variant="ghost">
+      <svg aria-hidden="true" className="text-icon-gray" fill="none" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.6" />
+      </svg>
+    </ButtonIcon>
+  );
+}
+
+const twoActions = (
+  <>
+    <ActionIcon label="알림" />
+    <ActionIcon label="전체 메뉴" />
+  </>
+);
+
+// 로고 자산이 없어 Figma image/dummy(136x32)처럼 회색 상자로 둔다.
+const logo = (
+  <span aria-label="PDS" className="block h-8 w-34 rounded-xsmall bg-surface-neutral-subtler" role="img" />
+);
+
+// 화면 폭(390) 기준으로 보여 준다.
+function Frame({ children }: { children: React.ReactNode }): React.JSX.Element {
+  return <div className="w-97.5 border border-border-neutral-light">{children}</div>;
+}
+
+// Figma type 5개.
+export const Types: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <Frame>
+        <TopAppBar actions={twoActions} logo={logo} type="logo" />
+      </Frame>
+      <Frame>
+        <TopAppBar actions={twoActions} onBack={noop} title="타이틀" type="basic" />
+      </Frame>
+      <Frame>
+        <TopAppBar
+          onBack={noop}
+          search={<SearchBar aria-label="검색" size="large" />}
+          type="search"
+        />
+      </Frame>
+      <Frame>
+        <TopAppBar actions={twoActions} onBack={noop} title="타이틀" type="big-title" />
+      </Frame>
+      <Frame>
+        <TopAppBar onClose={noop} title="타이틀" type="popup" />
+      </Frame>
+    </div>
+  ),
+};
+
+// 긴 제목은 한 줄 말줄임. popup은 닫기 버튼 자리를 비워 겹치지 않는다. 텍스트 버튼도 actions에 넣는다.
+export const LongTitle: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <Frame>
+        <TopAppBar
+          actions={twoActions}
+          onBack={noop}
+          title="제목이 아주 길면 한 줄로 두고 말줄임합니다"
+          type="basic"
+        />
+      </Frame>
+      <Frame>
+        <TopAppBar
+          actions={
+            <ButtonText onClick={noop} size="medium" variant="primary">
+              편집
+            </ButtonText>
+          }
+          onBack={noop}
+          title="제목이 아주 길면 한 줄로 두고 말줄임합니다"
+          type="big-title"
+        />
+      </Frame>
+      <Frame>
+        <TopAppBar
+          onClose={noop}
+          title="제목이 아주 길면 한 줄로 두고 말줄임합니다"
+          type="popup"
+        />
+      </Frame>
+    </div>
+  ),
+};
+
+// 뒤로가기가 없으면 제목이 왼쪽 12에서 시작한다.
+export const WithoutBack: Story = {
+  render: () => (
+    <div className="flex flex-col gap-6">
+      <Frame>
+        <TopAppBar actions={twoActions} title="타이틀" type="basic" />
+      </Frame>
+      <Frame>
+        <TopAppBar actions={twoActions} title="타이틀" type="big-title" />
+      </Frame>
+    </div>
+  ),
+};
