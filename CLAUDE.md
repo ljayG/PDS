@@ -58,7 +58,7 @@ pnpm changeset                        # 변경 이력 추가
 - Tailwind v4 CSS 중심 설정을 사용한다. `tailwind.config.js`를 새로 만들지 않는다.
 - 디자인 토큰은 `packages/tokens/theme.css`의 `@theme`에 정의한다. 앱은 `globals.css`에서 `@import "@acme/tokens/theme.css"`(와 `fonts.css`)로 가져온다. 색상/간격/폰트를 클래스에 임의값(예: `bg-[#2a8af6]`)으로 하드코딩하지 않는다.
 - Storybook(`apps/docs`)도 `.storybook/preview.css`에서 같은 토큰과 폰트를 가져오고, `viteFinal`에 `@tailwindcss/vite`를 등록해 Tailwind v4를 쓴다.
-- 토큰은 Figma `PDS_v2`의 변수 기준이다. 색상, 글자 크기, radius, 그리드(`--grid-*`)는 토큰으로 정의하고, 간격과 브레이크포인트는 Tailwind 기본값을 쓴다(Figma 값 -> 클래스 대응표는 `theme.css` 주석).
+- 토큰은 Figma `PDS_v2`의 변수 기준이다. 색상, 글자 크기, radius, 그리드(`--grid-*`)는 토큰으로 정의하고, 간격은 Tailwind 기본값을 쓴다(Figma 값 -> 클래스 대응표는 `theme.css` 주석). 브레이크포인트는 Figma 디자인 스타일 값(360, 768, 1024, 1280, 1440)을 `theme.css`에 정의하고 이름은 Tailwind 것(`sm`~`2xl`)을 그대로 쓴다.
 - radius는 Figma 이름을 유지해 `rounded-small`(8px)과 Tailwind `rounded-sm`(4px)이 다르다. 혼동에 주의한다.
 - 다른 패키지의 컴포넌트를 쓰는 CSS에는 `@source` 경로를 명시한다(`globals.css`에 `packages/ui/src` 지정됨).
 - 컴포넌트의 `className`은 여백, 정렬 같은 레이아웃용이다. 크기와 색은 `size`, `variant` 같은 props로 바꾼다. 클래스 충돌을 정리하지 않으므로(`tailwind-merge` 없음) `className`으로 같은 속성(높이, radius, 색 등)을 덮어쓸 수 없다.

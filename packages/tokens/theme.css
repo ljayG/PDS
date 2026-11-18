@@ -294,9 +294,19 @@
    * Figma 값 -> 클래스 단계: 2px=0.5, 4=1, 8=2, 12=3, 16=4, 20=5, 24=6, 40=10, 48=12, 64=16, 80=20
    * 예) Figma gap/5(16px) -> gap-4, padding-card/xlarge(40px) -> p-10, size-height/7(48px) -> h-12
    *
-   * 브레이크포인트도 Tailwind 기본값을 쓴다. Figma PDS 그리드 표 대응:
-   * small(~767) = 접두사 없음, medium(768~1023) = md:, large(1024~) = lg:
    */
+
+  /*
+   * 브레이크포인트: Figma PDS 디자인 스타일(레이아웃 > 브레이크포인트) 값. 이름은 Tailwind 것을 그대로 쓴다.
+   * xsmall(~359) = 접두사 없음, small(360~) = sm:, medium(768~) = md:, large(1024~) = lg:,
+   * xlarge(1280~) = xl:, xxlarge(1440~) = 2xl:. Tailwind 기본값과 다른 것은 sm(640)과 2xl(1536)이다.
+   * 그리드(--grid-*)는 medium, large 구간에서 바뀐다(아래 :root).
+   */
+  --breakpoint-sm: 22.5rem; /* 360px */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+  --breakpoint-xl: 80rem; /* 1280px */
+  --breakpoint-2xl: 90rem; /* 1440px */
 
   /* radius: Figma 이름 유지 (Tailwind rounded-sm=4px, rounded-md=6px와 이름이 달라 혼동 주의) */
   --radius-xsmall1: 0.125rem; /* 2px */
