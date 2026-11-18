@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from "@storybook/react";
 import { Textarea } from "./textarea";
 
 const meta: Meta<typeof Textarea> = {
-  title: "Textarea",
+  title: "Inputs/Textarea",
   component: Textarea,
   args: {
     label: "레이블",

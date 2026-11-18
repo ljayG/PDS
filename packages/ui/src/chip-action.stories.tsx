@@ -5,7 +5,7 @@ import type { ChipActionSize } from "./chip-action";
 const sizes: ChipActionSize[] = ["medium", "small"];
 
 const meta: Meta<typeof ChipAction> = {
-  title: "ChipAction",
+  title: "Actions/ChipAction",
   component: ChipAction,
   args: { children: "칩버튼", size: "medium" },
   argTypes: {

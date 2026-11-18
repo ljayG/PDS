@@ -7,7 +7,7 @@ import { Snackbar, SnackbarViewport } from "./snackbar";
 import type { SnackbarPosition, SnackbarProps } from "./snackbar";
 
 const meta: Meta<typeof Snackbar> = {
-  title: "Snackbar",
+  title: "Feedback/Snackbar",
   component: Snackbar,
 };
 

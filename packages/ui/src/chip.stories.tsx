@@ -14,7 +14,7 @@ interface PlaygroundArgs {
 }
 
 const meta: Meta<PlaygroundArgs> = {
-  title: "Chip",
+  title: "Selection/Chip",
   args: { type: "single", size: "large", indicator: "border", disabled: false },
   argTypes: {
     type: { control: { type: "radio" }, options: ["single", "multi"] },

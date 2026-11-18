@@ -16,7 +16,7 @@ const manyOptions = Array.from({ length: 12 }, (_, i) => ({
 }));
 
 const meta: Meta<typeof Select> = {
-  title: "Select",
+  title: "Inputs/Select",
   component: Select,
   args: { label: "레이블", options, hint: "입력시 필요한 정보를 입력해 주세요" },
   argTypes: {

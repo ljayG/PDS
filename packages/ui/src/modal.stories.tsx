@@ -47,7 +47,7 @@ const twoButtons = (close: () => void): React.ReactNode => (
 );
 
 const meta: Meta<typeof Demo> = {
-  title: "Modal",
+  title: "Overlay/Modal",
   component: Demo,
 };
 

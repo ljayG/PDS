@@ -16,7 +16,7 @@ function ArrowUp(): React.JSX.Element {
 }
 
 const meta: Meta<typeof ButtonFloating> = {
-  title: "Button/Floating",
+  title: "Actions/Button/Floating",
   component: ButtonFloating,
   args: {
     "aria-label": "맨 위로",

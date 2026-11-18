@@ -5,7 +5,7 @@ import type { ToggleSize } from "./toggle";
 const sizes: ToggleSize[] = ["large", "medium", "small"];
 
 const meta: Meta<typeof Toggle> = {
-  title: "Toggle",
+  title: "Selection/Toggle",
   component: Toggle,
   args: {
     children: "스위치",

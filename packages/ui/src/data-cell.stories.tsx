@@ -23,7 +23,7 @@ const valueColors: DataCellValueColor[] = [
 ];
 
 const meta: Meta<typeof DataCell> = {
-  title: "DataCell",
+  title: "Data Display/DataCell",
   component: DataCell,
   args: {
     label: "data-label",

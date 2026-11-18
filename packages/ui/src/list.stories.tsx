@@ -10,7 +10,7 @@ import { avatar } from "./story-parts";
 const sizes: ListItemSize[] = ["large", "medium", "small"];
 
 const meta: Meta<typeof ListItem> = {
-  title: "List",
+  title: "Data Display/List",
   component: ListItem,
 };
 

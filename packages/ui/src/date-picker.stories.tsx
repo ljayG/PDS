@@ -5,7 +5,7 @@ import { DatePicker, type DateRange } from "./date-picker";
 const holidays = ["2025-12-25", "2026-01-01"];
 
 const meta: Meta<typeof DatePicker> = {
-  title: "DatePicker",
+  title: "Inputs/DatePicker",
   component: DatePicker,
   args: { label: "레이블", hint: "입력시 필요한 정보를 입력해 주세요", holidays },
   argTypes: {

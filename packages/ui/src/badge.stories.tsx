@@ -23,7 +23,7 @@ interface LabelArgs {
 }
 
 const meta: Meta<LabelArgs> = {
-  title: "Badge",
+  title: "Data Display/Badge",
   args: {
     type: "solid-pastel",
     color: "primary",

@@ -6,7 +6,7 @@ const sizes: CheckboxSize[] = ["large", "medium"];
 const variants: CheckboxVariant[] = ["box", "check"];
 
 const meta: Meta<typeof Checkbox> = {
-  title: "Checkbox",
+  title: "Selection/Checkbox",
   component: Checkbox,
   args: {
     children: "체크박스",
