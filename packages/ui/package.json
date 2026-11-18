@@ -153,6 +153,11 @@
       "types": "./src/accordion.tsx",
       "import": "./dist/accordion.mjs",
       "require": "./dist/accordion.js"
+    },
+    "./toast": {
+      "types": "./src/toast.tsx",
+      "import": "./dist/toast.mjs",
+      "require": "./dist/toast.js"
     }
   },
   "scripts": {
