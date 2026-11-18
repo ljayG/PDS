@@ -1,9 +1,10 @@
 "use client";
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
+import { arrowRight } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
 import { ButtonText } from "./button-text";
-import { arrowRightPath } from "./icon-paths";
+import { Icon } from "./icon";
 import {
   noticeMotions,
   noticeTransition,
@@ -190,19 +191,7 @@ export function Snackbar({
           size="small"
           variant="ghost"
         >
-          <svg
-            aria-hidden="true"
-            className="text-icon-gray"
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <path
-              clipRule="evenodd"
-              d={arrowRightPath}
-              fill="currentColor"
-              fillRule="evenodd"
-            />
-          </svg>
+          <Icon className="text-icon-gray" icon={arrowRight} />
         </ButtonIcon>
       ) : null}
     </div>

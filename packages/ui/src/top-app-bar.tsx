@@ -1,5 +1,7 @@
+import { arrowLeft, close } from "@acme/icons";
+import type { IconData } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
-import { arrowLeftPath, closeIconPath } from "./icon-paths";
+import { Icon } from "./icon";
 
 /**
  * logo: 로고 + 오른쪽 액션(메인 화면). basic: 뒤로가기 + 왼쪽 제목 + 액션(상세 화면).
@@ -47,11 +49,11 @@ const titleSmall =
 
 function IconButton({
   label,
-  path,
+  icon,
   onClick,
 }: {
   label: string;
-  path: string;
+  icon: IconData;
   onClick: () => void;
 }): React.JSX.Element {
   return (
@@ -62,9 +64,7 @@ function IconButton({
       size="large"
       variant="ghost"
     >
-      <svg aria-hidden="true" className="text-icon-gray" fill="none" viewBox="0 0 24 24">
-        <path clipRule="evenodd" d={path} fill="currentColor" fillRule="evenodd" />
-      </svg>
+      <Icon className="text-icon-gray" icon={icon} />
     </ButtonIcon>
   );
 }
@@ -83,7 +83,7 @@ export function TopAppBar({
   className,
 }: TopAppBarProps): React.JSX.Element {
   const back = onBack ? (
-    <IconButton label={backLabel} onClick={onBack} path={arrowLeftPath} />
+    <IconButton icon={arrowLeft} label={backLabel} onClick={onBack} />
   ) : null;
   const actionGroup = actions ? (
     // 오른쪽 끝에 붙인다. 앞에 뒤로가기나 제목이 없어도 같다.
@@ -113,7 +113,7 @@ export function TopAppBar({
       <header className={classes("relative h-16 items-center justify-end px-1")}>
         <h1 className={`absolute inset-x-13 text-center ${titleSmall}`}>{title}</h1>
         {onClose ? (
-          <IconButton label={closeLabel} onClick={onClose} path={closeIconPath} />
+          <IconButton icon={close} label={closeLabel} onClick={onClose} />
         ) : null}
       </header>
     );

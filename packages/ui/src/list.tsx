@@ -1,4 +1,5 @@
-import { chevronDownPath } from "./icon-paths";
+import { chevronDown } from "@acme/icons";
+import { Icon } from "./icon";
 
 export type ListItemSize = "large" | "medium" | "small";
 
@@ -79,9 +80,7 @@ export type ListItemProps = ListItemBaseProps & (ListItemNavProps | ListItemStat
 function ArrowIcon(): React.JSX.Element {
   return (
     <span aria-hidden="true" className="inline-flex size-8 shrink-0 items-center justify-center">
-      <svg className="size-5 -rotate-90 text-icon-gray" fill="none" viewBox="0 0 20 20">
-        <path d={chevronDownPath} fill="currentColor" />
-      </svg>
+      <Icon className="-rotate-90 text-icon-gray" icon={chevronDown} size={20} />
     </span>
   );
 }

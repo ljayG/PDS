@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext, useId, useState } from "react";
-import { chevronDownPath } from "./icon-paths";
+import { chevronDown } from "@acme/icons";
+import { Icon } from "./icon";
 
 export type AccordionSize = "large" | "medium";
 
@@ -215,19 +216,16 @@ export function AccordionItem({
               {title}
             </span>
           </span>
-          <svg
-            aria-hidden="true"
+          {/* 크기는 style.arrow(large 20, medium 16)로 정하고 그림은 20px 원본을 줄여 쓴다(기존과 같다). */}
+          <Icon
             className={[
               "shrink-0 transition-transform duration-200 motion-reduce:transition-none",
               disabled ? "text-text-disabled" : "text-icon-gray",
               open ? "rotate-180" : "",
               style.arrow,
             ].join(" ")}
-            fill="none"
-            viewBox="0 0 20 20"
-          >
-            <path d={chevronDownPath} fill="currentColor" />
-          </svg>
+            icon={chevronDown}
+          />
         </button>
       </Heading>
       {/* 닫혀 있을 때도 높이 0으로 남겨 두어 부드럽게 열고 닫는다. visibility로 숨겨 포커스와 스크린리더에서 빠진다. */}

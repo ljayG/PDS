@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { closeIconPath } from "./icon-paths";
+import { close } from "@acme/icons";
 
 export type TagSize = "large" | "medium" | "small";
 
@@ -29,15 +29,22 @@ const sortingSizes: Record<
   small: { box: "h-6 pl-2 text-label-xsmall", withDelete: "pr-1", withoutDelete: "pr-2", icon: "size-3.5" },
 };
 
+// 삭제(x)는 칸(18/16/14) 안에 close를 2/3 크기로 그린다. Icon은 viewBox 여백을 바꿀 수 없어 여기서 직접 그린다.
+// Figma의 작은 x 아이콘(icon/x_small, x_medium)을 확보하면 그것으로 바꾼다.
+const deletePaths = close[24]?.paths ?? [];
+
 function DeleteIcon({ className }: { className: string }): React.JSX.Element {
   return (
     <svg aria-hidden="true" className={className} fill="none" viewBox="-6 -6 36 36">
-      <path
-        clipRule="evenodd"
-        d={closeIconPath}
-        fill="currentColor"
-        fillRule="evenodd"
-      />
+      {deletePaths.map((path) => (
+        <path
+          clipRule={path.evenodd ? "evenodd" : undefined}
+          d={path.d}
+          fill="currentColor"
+          fillRule={path.evenodd ? "evenodd" : undefined}
+          key={path.d}
+        />
+      ))}
     </svg>
   );
 }

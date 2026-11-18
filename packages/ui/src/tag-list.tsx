@@ -1,8 +1,9 @@
 "use client";
 
 import { useId, useLayoutEffect, useRef, useState } from "react";
+import { chevronDown } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
-import { chevronDownPath } from "./icon-paths";
+import { Icon } from "./icon";
 
 export interface TagListProps {
   /** 태그들(TagSorting large 기준). */
@@ -209,16 +210,10 @@ export function TagList({
               size="small"
               variant="outlined"
             >
-              <svg
+              <Icon
                 className={`text-icon-gray transition-transform duration-200 ${expanded ? "rotate-180" : ""}`}
-                fill="none"
-                viewBox="0 0 20 20"
-              >
-                <path
-                  d={chevronDownPath}
-                  fill="currentColor"
-                />
-              </svg>
+                icon={chevronDown}
+              />
             </ButtonIcon>
           </span>
         </div>
