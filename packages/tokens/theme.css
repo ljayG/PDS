@@ -230,6 +230,8 @@
   --color-text-primary: var(--color-primary-60);
   /* Figma color/text/basic-inverse: 달력 선택 원(action-neutral-active) 위 글자. text-inverse-static과 값은 같지만 Figma 변수가 다르다 */
   --color-text-basic-inverse: var(--color-gray-0);
+  /* Figma color/text/bolder-inverse: secondary 탭 선택 pill(action-neutral-active) 위 글자. basic-inverse와 값은 같지만 Figma 변수가 다르다 */
+  --color-text-bolder-inverse: var(--color-gray-0);
   /* Figma color/border/primary-light: 달력 오늘 테두리 */
   --color-border-primary-light: var(--color-primary-20);
   /* Figma color/border/primary: 칩 선택 테두리 */
