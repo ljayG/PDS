@@ -1,15 +1,16 @@
 "use client";
 
+import { createContext, useContext, useEffect, useRef } from "react";
 import {
-  createContext,
-  useCallback,
-  useContext,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-} from "react";
+  noticeMotions,
+  noticeTransition,
+  noticeViewportBase,
+  noticeViewportPositions,
+  useTopLayer,
+} from "./notice-viewport";
+import type { NoticePosition } from "./notice-viewport";
 
-export type ToastPosition = "top" | "bottom";
+export type ToastPosition = NoticePosition;
 export type ToastType = "dark" | "light";
 
 interface ToastViewportContextValue {
@@ -29,47 +30,16 @@ export interface ToastViewportProps {
   children: React.ReactNode;
 }
 
-// 값은 Figma PDS_v2 Toast(11389:81764) 샘플 기준: 화면 끝에서 40, 가로 가운데, 토스트 사이 12.
-// Figma 정의가 없어 정한 것: 좌우 여백 20(긴 문구는 이 안에서 말줄임).
-// top layer(Popover API)에 올려 열린 Modal, BottomSheet 위에도 보인다. 미지원 브라우저는 fixed로만 뜬다.
-// UA의 popover 기본값(inset 0, margin auto, 테두리, 배경, padding, 너비)은 클래스로 덮는다.
-const viewportBase =
-  "pointer-events-none fixed inset-x-0 z-50 m-0 flex w-auto flex-col items-center gap-3 " +
-  "overflow-visible border-0 bg-transparent px-5 py-0";
-
-const viewportPositions: Record<ToastPosition, string> = {
-  top: "top-10 bottom-auto",
-  bottom: "top-auto bottom-10",
-};
-
 /**
  * 토스트를 화면에 띄우는 자리. 화면에 하나 두고 그 안에 `Toast`를 넣는다.
  * 목록(추가, 삭제, 순서, 개수)은 쓰는 쪽이 관리한다.
+ * 위치, 여백, top layer는 notice-viewport.tsx. 토스트 사이 12(gap-3)는 Figma PDS_v2 Toast(11389:81764) 샘플 기준.
  */
 export function ToastViewport({
   position = "bottom",
   children,
 }: ToastViewportProps): React.JSX.Element {
-  const ref = useRef<HTMLDivElement>(null);
-
-  // popover는 React 18 타입에 없어 직접 단다.
-  useLayoutEffect(() => {
-    const viewport = ref.current;
-    if (!viewport || !("showPopover" in viewport)) return;
-    viewport.setAttribute("popover", "manual");
-    viewport.showPopover();
-    return () => {
-      if (viewport.matches(":popover-open")) viewport.hidePopover();
-    };
-  }, []);
-
-  // ref만 쓰므로 한 번 만들어 둔다. Toast의 effect가 이 함수 때문에 다시 돌지 않는다.
-  const raise = useCallback((): void => {
-    const viewport = ref.current;
-    if (!viewport?.matches(":popover-open")) return;
-    viewport.hidePopover();
-    viewport.showPopover();
-  }, []);
+  const { ref, raise } = useTopLayer();
 
   return (
     <ToastViewportContext.Provider value={{ position, raise }}>
@@ -77,7 +47,7 @@ export function ToastViewport({
           role="status"에 polite가 들어 있지만 Figma 가이드대로 aria-live도 명시한다. */}
       <div
         aria-live="polite"
-        className={`${viewportBase} ${viewportPositions[position]}`}
+        className={`${noticeViewportBase} gap-3 ${noticeViewportPositions[position]}`}
         ref={ref}
         role="status"
       >
@@ -104,26 +74,13 @@ export interface ToastProps {
 // 값은 Figma PDS_v2 Toast 기준: 최소 너비 240, 위아래 16, 좌우 24, 아이콘과 문구 사이 12, 알약형, 15px SemiBold 한 줄.
 // dark는 surface-inverse 배경에 그림자 없음, light는 surface-elevated-03 배경에 shadow3.
 // Figma의 dark backdrop-blur(2px)는 배경이 불투명해 보이지 않으므로 넣지 않았다.
-// Figma 정의가 없어 정한 것: 0.2초 동안 투명도와 위치(8px)가 바뀌며 나타나고 사라진다. 기본 노출 3초(가이드 3~5초).
+// Figma 정의가 없어 정한 것: 나타나고 사라지는 전환(notice-viewport.tsx). 기본 노출 3초(가이드 3~5초).
 const toastBase =
-  "pointer-events-auto min-w-60 max-w-full items-center justify-center gap-3 rounded-full px-6 py-4 " +
-  "transition-[opacity,translate,display] transition-discrete duration-200 motion-reduce:transition-none";
+  "pointer-events-auto min-w-60 max-w-full items-center justify-center gap-3 rounded-full px-6 py-4";
 
 const types: Record<ToastType, string> = {
   dark: "bg-surface-inverse text-text-basic-inverse",
   light: "bg-surface-elevated-03 text-text-basic shadow-toast",
-};
-
-// 나타날 때 화면 끝 쪽에서 들어오고 사라질 때 그쪽으로 나간다.
-const motions: Record<ToastPosition, { shown: string; hidden: string }> = {
-  top: {
-    shown: "flex translate-y-0 opacity-100 starting:-translate-y-2 starting:opacity-0",
-    hidden: "hidden -translate-y-2 opacity-0",
-  },
-  bottom: {
-    shown: "flex translate-y-0 opacity-100 starting:translate-y-2 starting:opacity-0",
-    hidden: "hidden translate-y-2 opacity-0",
-  },
 };
 
 /**
@@ -139,7 +96,7 @@ export function Toast({
   children,
 }: ToastProps): React.JSX.Element {
   const viewport = useContext(ToastViewportContext);
-  const motion = motions[viewport?.position ?? "bottom"];
+  const motion = noticeMotions[viewport?.position ?? "bottom"];
   // onClose는 렌더마다 새 함수일 수 있어 ref로 둔다. 타이머는 open, duration이 바뀔 때만 다시 건다.
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -158,7 +115,7 @@ export function Toast({
 
   return (
     <div
-      className={`${toastBase} ${types[type]} ${open ? motion.shown : motion.hidden}`}
+      className={`${toastBase} ${noticeTransition} ${types[type]} ${open ? motion.shown : motion.hidden}`}
     >
       {icon ? (
         <span
