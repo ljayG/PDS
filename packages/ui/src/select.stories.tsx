@@ -25,7 +25,7 @@ const meta: Meta<typeof Select> = {
     disabled: { control: { type: "boolean" } },
     readOnly: { control: { type: "boolean" } },
   },
-  // Figma 샘플 폭(360px). 아래에 목록이 펼쳐질 공간을 둔다.
+  // Figma 샘플 화면 안 폭(350px = 390 - 좌우 20, 11365:40580). 컴포넌트 variant 프레임은 360. 아래에 목록이 펼쳐질 공간을 둔다.
   decorators: [
     (Story) => (
       <div className="h-96 w-87.5">
