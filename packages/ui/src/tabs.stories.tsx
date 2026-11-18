@@ -3,7 +3,7 @@ import { useState } from "react";
 import { Tab, TabList, TabPanel, Tabs } from "./tabs";
 
 const meta: Meta<typeof Tabs> = {
-  title: "Tabs",
+  title: "Navigation/Tabs",
   component: Tabs,
 };
 
