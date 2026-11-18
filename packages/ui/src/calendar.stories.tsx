@@ -8,7 +8,7 @@ import { Calendar, type DateRange } from "./calendar";
 const holidays = ["2025-12-25", "2026-01-01"];
 
 const meta: Meta<typeof Calendar> = {
-  title: "Calendar",
+  title: "Inputs/Calendar",
   component: Calendar,
   args: { defaultMonth: "2025-12", holidays },
   // Figma 너비 390에서 좌우 16(시트 본문 여백)을 뺀 폭.

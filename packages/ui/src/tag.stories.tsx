@@ -6,7 +6,7 @@ import type { TagSize } from "./tag";
 const sizes: TagSize[] = ["large", "medium", "small"];
 
 const meta: Meta<typeof TagSorting> = {
-  title: "Tag",
+  title: "Data Display/Tag",
   component: TagSorting,
 };
 

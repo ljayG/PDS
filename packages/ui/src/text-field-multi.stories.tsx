@@ -6,7 +6,7 @@ const sizes: TextFieldMultiSize[] = ["large", "medium", "small"];
 const card = [4, 4, 4, 4];
 
 const meta: Meta<typeof TextFieldMulti> = {
-  title: "TextFieldMulti",
+  title: "Inputs/TextFieldMulti",
   component: TextFieldMulti,
   args: {
     label: "레이블",

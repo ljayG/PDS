@@ -6,7 +6,7 @@ import { Toast, ToastViewport } from "./toast";
 import type { ToastPosition, ToastType } from "./toast";
 
 const meta: Meta<typeof Toast> = {
-  title: "Toast",
+  title: "Feedback/Toast",
   component: Toast,
 };
 

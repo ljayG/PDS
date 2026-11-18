@@ -20,7 +20,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: "Table",
+  title: "Data Display/Table",
   args: { headerType: "primary", size: "medium", bordered: false },
   argTypes: {
     headerType: { control: { type: "radio" }, options: headerTypes },

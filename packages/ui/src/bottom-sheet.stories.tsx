@@ -49,7 +49,7 @@ function Demo({ buttons, lines, ...props }: DemoProps): React.JSX.Element {
 }
 
 const meta: Meta<typeof Demo> = {
-  title: "BottomSheet",
+  title: "Overlay/BottomSheet",
   component: Demo,
   args: { title: "타이틀", type: "floating", height: "flexible", buttons: 2, lines: 2 },
   argTypes: {

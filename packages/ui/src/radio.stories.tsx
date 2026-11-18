@@ -5,7 +5,7 @@ import type { RadioSize } from "./radio";
 const sizes: RadioSize[] = ["large", "medium"];
 
 const meta: Meta<typeof Radio> = {
-  title: "Radio",
+  title: "Selection/Radio",
   component: Radio,
   args: {
     children: "라디오버튼",

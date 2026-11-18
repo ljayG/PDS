@@ -8,7 +8,7 @@ import { DataCell, DataCellList } from "./data-cell";
 const sizes: CardSize[] = ["xsmall", "small", "medium", "large", "xlarge"];
 
 const meta: Meta<typeof Card> = {
-  title: "Card",
+  title: "Data Display/Card",
   component: Card,
 };
 

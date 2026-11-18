@@ -16,7 +16,7 @@ interface Args {
 }
 
 const meta: Meta<Args> = {
-  title: "Avatar",
+  title: "Data Display/Avatar",
   args: { size: "medium", name: "홍길동", badge: "" },
   argTypes: { size: { control: { type: "radio" }, options: sizes } },
   render: ({ badge, ...args }) => (

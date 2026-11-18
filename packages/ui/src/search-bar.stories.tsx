@@ -5,7 +5,7 @@ import { SearchBar, type SearchBarSize } from "./search-bar";
 const sizes: SearchBarSize[] = ["xlarge", "large", "medium", "small"];
 
 const meta: Meta<typeof SearchBar> = {
-  title: "SearchBar",
+  title: "Inputs/SearchBar",
   component: SearchBar,
   args: { "aria-label": "검색", size: "large" },
   argTypes: {

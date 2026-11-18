@@ -4,7 +4,7 @@ import { TagSorting } from "./tag";
 import { TagList } from "./tag-list";
 
 const meta: Meta<typeof TagList> = {
-  title: "TagList",
+  title: "Data Display/TagList",
   component: TagList,
 };
 

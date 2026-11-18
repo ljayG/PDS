@@ -20,7 +20,7 @@ function OpenNewWindow(): React.JSX.Element {
 }
 
 const meta: Meta<typeof ButtonLink> = {
-  title: "Button/Link",
+  title: "Actions/Button/Link",
   component: ButtonLink,
   args: {
     children: "버튼",

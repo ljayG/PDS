@@ -9,7 +9,7 @@ const sizes: TextFieldSize[] = ["large", "medium", "small"];
 const aligns: TextFieldAlign[] = ["left", "right"];
 
 const meta: Meta<typeof TextField> = {
-  title: "TextField",
+  title: "Inputs/TextField",
   component: TextField,
   args: {
     label: "레이블",

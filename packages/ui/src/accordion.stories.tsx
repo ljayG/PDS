@@ -4,7 +4,7 @@ import { Accordion, AccordionItem } from "./accordion";
 import type { AccordionSize } from "./accordion";
 
 const meta: Meta<typeof Accordion> = {
-  title: "Accordion",
+  title: "Data Display/Accordion",
   component: Accordion,
 };
 
