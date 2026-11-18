@@ -168,6 +168,11 @@
       "types": "./src/tabs.tsx",
       "import": "./dist/tabs.mjs",
       "require": "./dist/tabs.js"
+    },
+    "./top-app-bar": {
+      "types": "./src/top-app-bar.tsx",
+      "import": "./dist/top-app-bar.mjs",
+      "require": "./dist/top-app-bar.js"
     }
   },
   "scripts": {

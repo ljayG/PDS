@@ -272,6 +272,9 @@
   --text-heading-small--line-height: 1.5;
   --text-heading-xsmall: 1.125rem; /* 18px */
   --text-heading-xsmall--line-height: 1.5;
+  /* Figma navigation/title-medium: Top app bar big-title 제목. title-small(18px)은 heading-xsmall과 같아 따로 두지 않는다 */
+  --text-navigation-title-medium: 1.375rem; /* 22px */
+  --text-navigation-title-medium--line-height: 1.5;
   --text-body-xsmall: 0.8125rem; /* 13px */
   --text-body-xsmall--line-height: 1.5;
   --text-body-large: 1.125rem; /* 18px */
