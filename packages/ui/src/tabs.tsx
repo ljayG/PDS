@@ -94,6 +94,8 @@ export function Tabs(props: TabsProps): React.JSX.Element {
 // - 스크롤 버튼은 넘칠 때 그쪽 끝에만 보이고, 누르면 보이는 폭의 80%만큼 넘긴다. 키보드는 화살표 키로 탭을 옮기면
 //   포커스한 탭이 보이게 스크롤되므로, 버튼은 마우스용으로 두고 포커스와 스크린리더에서 뺀다.
 // - 버튼이 보이면 scroll-padding(64px)을 두고, 탭에 포커스가 오면 그 안으로 스크롤해 버튼에 가리지 않게 한다.
+// - 넘치는 탭 줄은 터치, 트랙패드는 기본 스크롤로, 마우스는 끌어서 넘긴다(TagList와 같다).
+//   4px 넘게 끌었으면 손을 뗄 때의 클릭(탭 선택)은 무시한다.
 // - 키보드는 가이드대로 화살표(처음, 끝은 Home, End)로 옮기고 Enter, Space로 선택한다(수동 선택).
 // - 콘텐츠 영역을 밀어 탭을 바꾸는 스와이프는 넣지 않았다(가이드의 선택 사항).
 // - disabled, 아이콘 탭, secondary 아래 구분선은 Figma에 정의가 없어 만들지 않았다.
@@ -124,6 +126,15 @@ const tabTypes: Record<
       "active:bg-action-neutral-pressed active:text-text-subtle",
   },
 };
+
+const dragThreshold = 4;
+
+// 마우스 포인터는 하나라 pointerId는 따로 구분하지 않는다.
+interface DragState {
+  startX: number;
+  startScroll: number;
+  moved: boolean;
+}
 
 // primary 글자 크기만 layout에 따라 다르다. secondary는 base의 16px.
 const primaryText: Record<TabsLayout, string> = {
@@ -213,6 +224,49 @@ export function TabList({
     tabs[next]?.focus();
   };
 
+  // 마우스 끌기. 터치와 펜은 브라우저 기본 스크롤에 맡긴다.
+  const drag = useRef<DragState | null>(null);
+  const suppressClick = useRef(false);
+  const [dragging, setDragging] = useState(false);
+
+  const pointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
+    if (!scrollable || event.pointerType !== "mouse" || event.button !== 0) return;
+    // 넘치지 않으면 끌 것이 없다. 클릭하다 조금 움직였을 때 선택이 무시되지 않게 끌기를 시작하지 않는다.
+    if (event.currentTarget.scrollWidth <= event.currentTarget.clientWidth) return;
+    suppressClick.current = false;
+    drag.current = {
+      startX: event.clientX,
+      startScroll: event.currentTarget.scrollLeft,
+      moved: false,
+    };
+  };
+  const pointerMove = (event: React.PointerEvent<HTMLDivElement>): void => {
+    const state = drag.current;
+    if (!state) return;
+    if (!state.moved) {
+      if (Math.abs(event.clientX - state.startX) < dragThreshold) return;
+      // 누를 때 탭에 포커스가 가며 스크롤이 움직였을 수 있어, 끌기 시작점을 지금으로 다시 잡는다.
+      state.moved = true;
+      state.startX = event.clientX;
+      state.startScroll = event.currentTarget.scrollLeft;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      setDragging(true);
+    }
+    event.currentTarget.scrollLeft = state.startScroll - (event.clientX - state.startX);
+  };
+  const pointerEnd = (): void => {
+    const state = drag.current;
+    if (!state) return;
+    suppressClick.current = state.moved;
+    drag.current = null;
+    setDragging(false);
+  };
+  // 취소되면 뒤따르는 클릭이 없다. 막을 클릭을 남겨 두면 다음 키보드 선택(Enter, Space)이 무시된다.
+  const pointerCancel = (): void => {
+    pointerEnd();
+    suppressClick.current = false;
+  };
+
   const showStart = scrollable && edges.start;
   const showEnd = scrollable && edges.end;
 
@@ -229,9 +283,16 @@ export function TabList({
             : "",
           showStart ? "scroll-pl-16" : "",
           showEnd ? "scroll-pr-16" : "",
+          dragging ? "cursor-grabbing select-none" : "",
         ]
           .filter(Boolean)
           .join(" ")}
+        onClickCapture={(event) => {
+          if (!suppressClick.current) return;
+          suppressClick.current = false;
+          event.preventDefault();
+          event.stopPropagation();
+        }}
         onFocus={(event) => {
           // 탭이 스크롤 영역 안에 있어도 스크롤 버튼에 가려질 수 있다. scroll-padding을 지키도록 다시 보이게 한다.
           if (event.target.getAttribute("role") === "tab") {
@@ -239,6 +300,10 @@ export function TabList({
           }
         }}
         onKeyDown={handleKeyDown}
+        onPointerCancel={pointerCancel}
+        onPointerDown={pointerDown}
+        onPointerMove={pointerMove}
+        onPointerUp={pointerEnd}
         onScroll={measure}
         ref={listRef}
         role="tablist"
