@@ -67,7 +67,7 @@ export const RecentSample: Story = {
   render: function Render() {
     const [keywords, setKeywords] = useState(["카드 발급 조건", "적금 금리", "환율", "연금저축", "ISA"]);
     return (
-      <div className="flex w-90 flex-col gap-4">
+      <div className="flex w-87.5 flex-col gap-4">
         <span className="text-heading-small font-semibold text-text-basic">최근 검색어</span>
         <div className="flex flex-wrap gap-2">
           {keywords.map((keyword) => (

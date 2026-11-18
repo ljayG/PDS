@@ -32,7 +32,7 @@ export default meta;
 
 type Story = StoryObj;
 
-const clipBox = "w-90 border border-border-neutral-light p-4";
+const clipBox = "w-87.5 border border-border-neutral-light p-4";
 
 export const OverflowHidden: Story = {
   render: () => (
@@ -95,7 +95,7 @@ export const CalendarInOverflow: Story = {
 
 export const InAccordion: Story = {
   render: () => (
-    <Accordion className="w-90" defaultValue="a">
+    <Accordion className="w-87.5" defaultValue="a">
       <AccordionItem title="선택 항목" value="a">
         <Select aria-label="Accordion 안 Select" mobileType="dropdown" options={options} />
       </AccordionItem>
@@ -108,7 +108,7 @@ export const InAccordion: Story = {
 
 export const InTable: Story = {
   render: () => (
-    <Table caption="Table 안 Select" className="w-90">
+    <Table caption="Table 안 Select" className="w-87.5">
       <TableHead>
         <TableRow>
           <TableHeaderCell>항목</TableHeaderCell>
@@ -193,7 +193,7 @@ export const InBottomSheet: Story = { render: () => <BottomSheetDemo /> };
 // 화면 아래 끝에 있어 아래 공간이 모자라면 위로 연다.
 export const NearViewportBottom: Story = {
   render: () => (
-    <div className="fixed bottom-4 left-4 w-90">
+    <div className="fixed bottom-4 left-4 w-87.5">
       <Select aria-label="화면 아래 Select" mobileType="dropdown" options={options} />
     </div>
   ),

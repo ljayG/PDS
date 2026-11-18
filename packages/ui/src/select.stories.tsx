@@ -28,7 +28,7 @@ const meta: Meta<typeof Select> = {
   // Figma 샘플 폭(360px). 아래에 목록이 펼쳐질 공간을 둔다.
   decorators: [
     (Story) => (
-      <div className="h-96 w-90">
+      <div className="h-96 w-87.5">
         <Story />
       </div>
     ),
