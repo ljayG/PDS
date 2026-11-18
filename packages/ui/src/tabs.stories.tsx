@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import { Tab, TabList, TabPanel, Tabs } from "./tabs";
+import { Tab, TabLink, TabList, TabNav, TabPanel, Tabs } from "./tabs";
 
 const meta: Meta<typeof Tabs> = {
   title: "Navigation/Tabs",
@@ -137,6 +137,35 @@ export const Controlled: Story = {
           ))}
         </Tabs>
         <p className="text-body-small text-text-subtle">선택: {value}</p>
+      </div>
+    );
+  },
+};
+
+// 링크식(TabNav + TabLink): 탭 모양의 페이지 이동 내비게이션. 현재 페이지는 current로 표시한다.
+// 스토리에서는 실제로 이동하지 않도록 기본 동작을 막고 current만 바꾼다.
+export const Links: Story = {
+  render: function Render() {
+    const [current, setCurrent] = useState("all");
+    return (
+      <div className="flex w-87.5 flex-col gap-10">
+        {(["primary", "secondary"] as const).map((type) => (
+          <TabNav aria-label={`상품 메뉴 (${type})`} key={type} type={type}>
+            {categories.map((item) => (
+              <TabLink
+                current={item.value === current}
+                href={`#${item.value}`}
+                key={item.value}
+                onClick={(event) => {
+                  event.preventDefault();
+                  setCurrent(item.value);
+                }}
+              >
+                {item.label}
+              </TabLink>
+            ))}
+          </TabNav>
+        ))}
       </div>
     );
   },

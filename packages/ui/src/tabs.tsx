@@ -46,6 +46,7 @@ interface TabsBaseProps {
 /**
  * 같은 화면 안에서 콘텐츠 영역을 바꾸는 탭(Figma tab). 페이지 이동이 아니다.
  * `Tabs` 안에 탭 줄 `TabList`(그 안에 `Tab`)와 탭마다 `TabPanel`을 둔다. `Tab`과 `TabPanel`은 value로 짝을 짓는다.
+ * 페이지를 이동하는 탭 모양 내비게이션은 `TabNav`와 `TabLink`를 쓴다.
  */
 export type TabsProps = TabsBaseProps &
   (
@@ -91,12 +92,16 @@ export function Tabs(props: TabsProps): React.JSX.Element {
 // Figma 정의가 없어 정한 것:
 // - 아래 3px 선은 primary 탭 모두에 투명하게 두고 색만 바꾼다. 높이 48 안에 들어가 선택이 바뀌어도 글자가 움직이지 않는다.
 // - hover, pressed 배경은 선택 안 된 탭에만 준다(Figma 상태가 선택과 따로 정의돼 있다).
-// - 스크롤 버튼은 넘칠 때 그쪽 끝에만 보이고, 누르면 보이는 폭의 80%만큼 넘긴다. 키보드는 화살표 키로 탭을 옮기면
+// - 스크롤 버튼은 넘칠 때 그쪽 끝에만 보이고, 누르면 보이는 폭의 80%만큼 넘긴다. 키보드는 탭을 옮기면
 //   포커스한 탭이 보이게 스크롤되므로, 버튼은 마우스용으로 두고 포커스와 스크린리더에서 뺀다.
 // - 버튼이 보이면 scroll-padding(64px)을 두고, 탭에 포커스가 오면 그 안으로 스크롤해 버튼에 가리지 않게 한다.
+// - 넘치는 탭 줄은 터치, 트랙패드는 기본 스크롤로, 마우스는 끌어서 넘긴다(TagList와 같다).
+//   4px 넘게 끌었으면 손을 뗄 때의 클릭(탭 선택, 링크 이동)은 무시한다.
 // - 키보드는 가이드대로 화살표(처음, 끝은 Home, End)로 옮기고 Enter, Space로 선택한다(수동 선택).
 // - 콘텐츠 영역을 밀어 탭을 바꾸는 스와이프는 넣지 않았다(가이드의 선택 사항).
 // - disabled, 아이콘 탭, secondary 아래 구분선은 Figma에 정의가 없어 만들지 않았다.
+// - TabNav, TabLink는 Figma 정의 밖이다(가이드의 탭은 페이지 안 전환). 모양만 같은 페이지 이동 내비게이션으로,
+//   nav 안의 링크로 만들고 현재 페이지는 aria-current로 알린다. 링크라 화살표 이동 없이 Tab 키로 옮긴다.
 const tabBase =
   "flex cursor-pointer items-center justify-center whitespace-nowrap font-semibold";
 
@@ -131,6 +136,35 @@ const primaryText: Record<TabsLayout, string> = {
   fill: "text-label-medium",
 };
 
+// Tab과 TabLink가 같이 쓰는 탭 모양.
+function tabClasses(
+  type: TabsType,
+  layout: TabsLayout,
+  selected: boolean,
+  className: string | undefined,
+): string {
+  const style = tabTypes[type];
+  return [
+    tabBase,
+    style.base,
+    type === "primary" ? primaryText[layout] : "",
+    tabLayouts[layout],
+    selected ? style.selected : style.unselected,
+    className,
+  ]
+    .filter(Boolean)
+    .join(" ");
+}
+
+const dragThreshold = 4;
+
+// 마우스 포인터는 하나라 pointerId는 따로 구분하지 않는다.
+interface DragState {
+  startX: number;
+  startScroll: number;
+  moved: boolean;
+}
+
 export interface TabListProps {
   /** Tab들. */
   children: React.ReactNode;
@@ -149,6 +183,102 @@ export function TabList({
   className,
 }: TabListProps): React.JSX.Element {
   const { layout } = useTabs();
+
+  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
+    const tabs = Array.from(
+      event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'),
+    );
+    const current = tabs.indexOf(event.target as HTMLElement);
+    if (current < 0) return;
+    const last = tabs.length - 1;
+    const next = {
+      ArrowRight: current === last ? 0 : current + 1,
+      ArrowLeft: current === 0 ? last : current - 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (next === undefined) return;
+    event.preventDefault();
+    tabs[next]?.focus();
+  };
+
+  return (
+    <TabRow
+      className={className}
+      layout={layout}
+      // 포커스는 안의 탭이 받고, 키 입력은 탭에서 올라온 것을 탭 줄에서 처리한다.
+      listProps={{
+        role: "tablist",
+        "aria-label": ariaLabel,
+        "aria-labelledby": ariaLabelledby,
+        onKeyDown: handleKeyDown,
+      }}
+    >
+      {children}
+    </TabRow>
+  );
+}
+
+interface TabNavContextValue {
+  type: TabsType;
+  layout: TabsLayout;
+}
+
+const TabNavContext = createContext<TabNavContextValue | null>(null);
+
+export interface TabNavProps {
+  /** TabLink들. */
+  children: React.ReactNode;
+  type?: TabsType;
+  layout?: TabsLayout;
+  /** 내비게이션의 이름(예: "계좌 메뉴"). 화면에 제목이 있으면 대신 aria-labelledby를 쓴다. */
+  "aria-label"?: string;
+  "aria-labelledby"?: string;
+  /** 여백, 너비 같은 레이아웃용이다. */
+  className?: string;
+}
+
+/**
+ * 탭 모양의 페이지 이동 내비게이션. 모양과 스크롤 동작은 탭과 같고, 누르면 링크로 이동한다.
+ * 같은 화면 안에서 콘텐츠만 바꾸려면 `Tabs`를 쓴다.
+ */
+export function TabNav({
+  children,
+  type = "primary",
+  layout = "scroll",
+  "aria-label": ariaLabel,
+  "aria-labelledby": ariaLabelledby,
+  className,
+}: TabNavProps): React.JSX.Element {
+  return (
+    <TabNavContext.Provider value={{ type, layout }}>
+      <nav
+        aria-label={ariaLabel}
+        aria-labelledby={ariaLabelledby}
+        className={className}
+      >
+        <TabRow layout={layout}>{children}</TabRow>
+      </nav>
+    </TabNavContext.Provider>
+  );
+}
+
+// 탭 줄 공통: 넘침 측정, 스크롤 버튼, 마우스 끌기, 포커스한 탭 보이기. TabList와 TabNav가 쓴다.
+function TabRow({
+  layout,
+  className,
+  listProps,
+  children,
+}: {
+  layout: TabsLayout;
+  className?: string;
+  // 줄 안의 핸들러(포커스, 끌기, 스크롤)와 겹치지 않는 것만 받는다.
+  listProps?: Pick<
+    React.HTMLAttributes<HTMLDivElement>,
+    "role" | "aria-label" | "aria-labelledby" | "onKeyDown"
+  >;
+  children: React.ReactNode;
+}): React.JSX.Element {
   const listRef = useRef<HTMLDivElement>(null);
   const [edges, setEdges] = useState({ start: false, end: false });
   const scrollable = layout === "scroll";
@@ -195,22 +325,47 @@ export function TabList({
     });
   };
 
-  const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
-    const tabs = Array.from(
-      event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'),
-    );
-    const current = tabs.indexOf(event.target as HTMLElement);
-    if (current < 0) return;
-    const last = tabs.length - 1;
-    const next = {
-      ArrowRight: current === last ? 0 : current + 1,
-      ArrowLeft: current === 0 ? last : current - 1,
-      Home: 0,
-      End: last,
-    }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    tabs[next]?.focus();
+  // 마우스 끌기. 터치와 펜은 브라우저 기본 스크롤에 맡긴다.
+  const drag = useRef<DragState | null>(null);
+  const suppressClick = useRef(false);
+  const [dragging, setDragging] = useState(false);
+
+  const pointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
+    if (!scrollable || event.pointerType !== "mouse" || event.button !== 0) return;
+    // 넘치지 않으면 끌 것이 없다. 클릭하다 조금 움직였을 때 선택이 무시되지 않게 끌기를 시작하지 않는다.
+    if (event.currentTarget.scrollWidth <= event.currentTarget.clientWidth) return;
+    suppressClick.current = false;
+    drag.current = {
+      startX: event.clientX,
+      startScroll: event.currentTarget.scrollLeft,
+      moved: false,
+    };
+  };
+  const pointerMove = (event: React.PointerEvent<HTMLDivElement>): void => {
+    const state = drag.current;
+    if (!state) return;
+    if (!state.moved) {
+      if (Math.abs(event.clientX - state.startX) < dragThreshold) return;
+      // 누를 때 탭에 포커스가 가며 스크롤이 움직였을 수 있어, 끌기 시작점을 지금으로 다시 잡는다.
+      state.moved = true;
+      state.startX = event.clientX;
+      state.startScroll = event.currentTarget.scrollLeft;
+      event.currentTarget.setPointerCapture(event.pointerId);
+      setDragging(true);
+    }
+    event.currentTarget.scrollLeft = state.startScroll - (event.clientX - state.startX);
+  };
+  const pointerEnd = (): void => {
+    const state = drag.current;
+    if (!state) return;
+    suppressClick.current = state.moved;
+    drag.current = null;
+    setDragging(false);
+  };
+  // 취소되면 뒤따르는 클릭이 없다. 막을 클릭을 남겨 두면 다음 키보드 선택(Enter, Space)이 무시된다.
+  const pointerCancel = (): void => {
+    pointerEnd();
+    suppressClick.current = false;
   };
 
   const showStart = scrollable && edges.start;
@@ -218,10 +373,8 @@ export function TabList({
 
   return (
     <div className={["relative", className].filter(Boolean).join(" ")}>
-      {/* eslint-disable-next-line jsx-a11y/interactive-supports-focus -- 포커스는 안의 탭이 받고, 키 입력은 탭에서 올라온 것을 여기서 처리한다 */}
       <div
-        aria-label={ariaLabel}
-        aria-labelledby={ariaLabelledby}
+        {...listProps}
         className={[
           "flex gap-1",
           scrollable
@@ -229,19 +382,29 @@ export function TabList({
             : "",
           showStart ? "scroll-pl-16" : "",
           showEnd ? "scroll-pr-16" : "",
+          dragging ? "cursor-grabbing select-none" : "",
         ]
           .filter(Boolean)
           .join(" ")}
+        onClickCapture={(event) => {
+          if (!suppressClick.current) return;
+          suppressClick.current = false;
+          event.preventDefault();
+          event.stopPropagation();
+        }}
         onFocus={(event) => {
           // 탭이 스크롤 영역 안에 있어도 스크롤 버튼에 가려질 수 있다. scroll-padding을 지키도록 다시 보이게 한다.
-          if (event.target.getAttribute("role") === "tab") {
+          // 줄 안에서 포커스를 받는 것은 탭(링크)뿐이다. 탭을 다른 요소로 감싸도 되게 깊이는 따지지 않는다.
+          if (event.target !== event.currentTarget) {
             event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
           }
         }}
-        onKeyDown={handleKeyDown}
+        onPointerCancel={pointerCancel}
+        onPointerDown={pointerDown}
+        onPointerMove={pointerMove}
+        onPointerUp={pointerEnd}
         onScroll={measure}
         ref={listRef}
-        role="tablist"
       >
         {children}
       </div>
@@ -265,7 +428,7 @@ export function TabList({
   );
 }
 
-// 마우스용 스크롤 버튼(Figma swiper). 키보드는 화살표 키로 탭을 옮기면 되므로 포커스와 스크린리더에서 뺀다.
+// 마우스용 스크롤 버튼(Figma swiper). 키보드는 탭을 옮기면 되므로 포커스와 스크린리더에서 뺀다.
 // 높이는 탭 줄(바깥 relative 안에서 흐름에 있는 유일한 요소)에 맞춘다.
 function ScrollButton({
   side,
@@ -333,22 +496,12 @@ export interface TabProps {
 export function Tab({ value, children, className }: TabProps): React.JSX.Element {
   const { type, layout, selected, select, baseId } = useTabs();
   const isSelected = value === selected;
-  const style = tabTypes[type];
 
   return (
     <button
       aria-controls={`${baseId}-panel-${idPart(value)}`}
       aria-selected={isSelected}
-      className={[
-        tabBase,
-        style.base,
-        type === "primary" ? primaryText[layout] : "",
-        tabLayouts[layout],
-        isSelected ? style.selected : style.unselected,
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={tabClasses(type, layout, isSelected, className)}
       id={`${baseId}-tab-${idPart(value)}`}
       onClick={() => {
         select(value);
@@ -359,6 +512,44 @@ export function Tab({ value, children, className }: TabProps): React.JSX.Element
     >
       {children}
     </button>
+  );
+}
+
+export interface TabLinkProps {
+  /** 이동할 주소. */
+  href: string;
+  /** 지금 보고 있는 페이지면 true. 선택된 탭 모양이 되고 aria-current="page"로 알린다. */
+  current?: boolean;
+  /** 앱의 라우터로 이동하려면 여기서 기본 동작을 막고 이동한다(예: Next.js `router.push`). */
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+  /** 탭 글자. */
+  children: React.ReactNode;
+  /** 여백 같은 레이아웃용이다. */
+  className?: string;
+}
+
+/** TabNav 안의 링크 하나. */
+export function TabLink({
+  href,
+  current = false,
+  onClick,
+  children,
+  className,
+}: TabLinkProps): React.JSX.Element {
+  const context = useContext(TabNavContext);
+  if (!context) throw new Error("TabLink는 TabNav 안에서 써야 한다.");
+
+  return (
+    <a
+      aria-current={current ? "page" : undefined}
+      className={tabClasses(context.type, context.layout, current, className)}
+      // 링크를 끌면 브라우저의 링크 끌어 놓기가 시작돼 탭 줄 끌기가 끊긴다.
+      draggable={false}
+      href={href}
+      onClick={onClick}
+    >
+      {children}
+    </a>
   );
 }
 
