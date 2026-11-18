@@ -17,8 +17,10 @@ export interface SelectOption {
 
 export type SelectMobileType = "bottomSheet" | "dropdown";
 
-// 값은 Figma PDS_v2 Select_box 기준. 목록은 그림자 shadow2(= shadow-floating)이고 트리거와 2px 겹친다.
+// 값은 Figma PDS_v2 Select_box 기준. 목록은 그림자 shadow2(= shadow-floating)이고 Figma에서는 트리거와 2px 겹친다.
 // 선택 항목은 보라색 굵은 글자와 오른쪽 체크.
+// 겹침은 absolute 경로(SearchBar, 이메일 자동완성, Popover API 미지원 폴백)에만 남긴다. Select, TextFieldSelect,
+// Calendar의 Popover 경로는 overflow 대응 작업에서 겹침 없이 바로 아래(또는 위)에 열기로 정해 Figma와 다르다.
 // Figma 정의가 없어 정한 것:
 // - 목록은 항목 5개 높이까지 보이고 넘치면 스크롤된다(max-h = 항목 x 5 + padding 16 + 테두리 2).
 // - 바텀시트 항목은 터치 영역을 위해 크기와 관계없이 large를 쓴다. 항목을 누르면 바로 적용하고 닫는다.
@@ -81,6 +83,60 @@ export function useListPlacement(
   return placement;
 }
 
+/**
+ * Select, TextFieldSelect, Calendar 년·월의 드롭다운 목록을 `popover="manual"`로 top layer에 올린다.
+ * overflow가 막힌 부모(Modal 패널, 시트 본문, Accordion, Table 등)나 transform 조상에 잘리지 않고 Modal 위에도 그려진다.
+ * 위치와 너비는 `anchorRef` 박스 기준 fixed 좌표다. 겹침 없이 바로 아래에 열고, 아래 공간이 모자라고 위가 더 넓으면 위에 연다.
+ * 열린 동안 목록 바깥이 스크롤되거나 창 크기가 바뀌면 좌표가 어긋나므로 닫는다(목록 안 스크롤은 그대로).
+ * Popover API가 없는 브라우저에서는 아무것도 하지 않아 기존 absolute 배치(listPlacement)로 열린다. 이때는 overflow 부모 안에서 잘린다.
+ * popover 속성은 여기서 붙인다. React 18 타입에 없고, 미지원 브라우저에서 붙이지 않기 위해서다.
+ */
+function useTopLayerList(
+  open: boolean,
+  listRef: React.RefObject<HTMLElement>,
+  anchorRef: React.RefObject<HTMLElement>,
+  itemCount: number,
+  onDismiss: () => void,
+): void {
+  const dismissRef = useRef(onDismiss);
+  dismissRef.current = onDismiss;
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    const anchor = anchorRef.current;
+    if (!open || !list || !anchor || !("showPopover" in list)) return;
+    list.setAttribute("popover", "manual");
+    if (!list.matches(":popover-open")) list.showPopover();
+    // UA의 popover 기본값(inset 0, margin auto)을 덮는다. border, padding, 배경은 listBase 클래스가 정한다.
+    const box = anchor.getBoundingClientRect();
+    Object.assign(list.style, {
+      position: "fixed",
+      margin: "0",
+      left: `${box.left}px`,
+      right: "auto",
+      width: `${box.width}px`,
+    });
+    const viewHeight = document.documentElement.clientHeight;
+    const below = viewHeight - box.bottom;
+    const above = list.offsetHeight > below && box.top > below;
+    list.style.top = above ? "auto" : `${box.bottom}px`;
+    list.style.bottom = above ? `${viewHeight - box.top}px` : "auto";
+
+    const onScroll = (event: Event): void => {
+      if (!list.contains(event.target as Node)) dismissRef.current();
+    };
+    const onResize = (): void => {
+      dismissRef.current();
+    };
+    document.addEventListener("scroll", onScroll, { capture: true, passive: true });
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.removeEventListener("scroll", onScroll, { capture: true });
+      window.removeEventListener("resize", onResize);
+      if (list.matches(":popover-open")) list.hidePopover();
+    };
+  }, [open, listRef, anchorRef, itemCount]);
+}
+
 export const optionBase =
   "flex shrink-0 cursor-pointer items-center gap-2 active:bg-action-neutral-pressed";
 
@@ -104,12 +160,15 @@ interface SelectPopupOptions {
   /** 목록(listbox)의 접근 가능한 이름. */
   listName: { "aria-label"?: string; "aria-labelledby"?: string };
   sheetTitle: React.ReactNode;
+  /** 드롭다운의 위치와 너비 기준 박스. `dropdown`을 넣는 `position: relative` 부모와 같은 요소를 준다. */
+  anchorRef: React.RefObject<HTMLElement>;
 }
 
 /**
  * 선택값 상태와 트리거 버튼에 펼칠 props, 목록 요소를 돌려준다.
  * 트리거에는 `role="combobox"`, `type="button"`, `expanded`, `controls`를 직접 적는다(린트가 spread를 읽지 못함).
- * 드롭다운은 `position: relative`인 부모 아래에 absolute로 붙으므로 `dropdown`은 그 부모 안에, `sheet`는 아무 곳에나 둔다.
+ * 드롭다운은 top layer에 `anchorRef` 기준으로 열린다(useTopLayerList). Popover API가 없으면 `position: relative`인
+ * 부모 아래에 absolute로 붙으므로 `dropdown`은 그 부모(anchorRef) 안에, `sheet`는 아무 곳에나 둔다.
  * `wrapperRef` 바깥을 누르면 드롭다운이 닫힌다.
  */
 export function useSelectPopup({
@@ -123,6 +182,7 @@ export function useSelectPopup({
   size,
   listName,
   sheetTitle,
+  anchorRef,
 }: SelectPopupOptions): {
   selectedOption: SelectOption | undefined;
   wrapperRef: React.RefObject<HTMLDivElement>;
@@ -182,6 +242,7 @@ export function useSelectPopup({
   }, [mode]);
 
   const placement = useListPlacement(mode === "dropdown", listRef, options.length);
+  useTopLayerList(mode === "dropdown", listRef, anchorRef, options.length, close);
 
   useEffect(() => {
     if (!activeId || !scrollToActive.current) return;

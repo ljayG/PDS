@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useId } from "react";
+import { forwardRef, useId, useRef } from "react";
 import { fieldSizes } from "./field-input";
 import {
   FieldMessage,
@@ -52,8 +52,9 @@ interface SelectBaseProps {
  * 라벨(`label`)과 함께 쓰거나, 라벨 없이 쓸 수 있다.
  * 라벨이 없으면 스크린리더가 읽을 이름이 필요하므로 `aria-label` 또는 `aria-labelledby`가 필수다.
  *
- * 드롭다운 목록은 트리거 아래에 absolute로 붙는다. overflow가 막힌 부모(Modal 패널 등) 안에서는
- * 목록이 잘리거나 부모에 스크롤이 생길 수 있고, 아래 공간이 부족해도 위로 뒤집지 않는다.
+ * 드롭다운 목록은 top layer(Popover API)에 트리거 박스 기준으로 열려 overflow가 막힌 부모(Modal 패널 등) 안에서도
+ * 잘리지 않는다. 열린 동안 바깥이 스크롤되거나 창 크기가 바뀌면 닫힌다. Popover API가 없는 브라우저에서는
+ * 트리거 아래에 absolute로 붙어 overflow가 막힌 부모 안에서 잘리거나 부모에 스크롤이 생길 수 있다.
  */
 export type SelectProps = SelectBaseProps &
   (
@@ -95,6 +96,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   const messageId = `${buttonId}-message`;
 
   const locked = Boolean(disabled || readOnly);
+  const anchorRef = useRef<HTMLDivElement>(null);
 
   const message = pickMessage(hint, error, success);
   const ariaLabelledBy = "aria-labelledby" in aria ? aria["aria-labelledby"] : undefined;
@@ -114,6 +116,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     size,
     listName: nameProps,
     sheetTitle: label ?? nameProps["aria-label"] ?? placeholder,
+    anchorRef,
   });
 
   const textStyle = triggerTextStyle(disabled, readOnly, Boolean(popup.selectedOption));
@@ -135,13 +138,14 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
           {label}
         </label>
       ) : null}
-      <div className="relative">
+      <div className="relative" ref={anchorRef}>
         <div
           className={[
             "flex overflow-hidden border",
             style.box,
             fieldBox(locked, Boolean(error), fieldBoxFocusWithin),
-            // 열린 목록이 트리거 아래로 2px 겹칠 때 트리거 테두리가 위에 보이게 한다.
+            // Popover API 미지원 폴백(absolute)에서 목록이 트리거 아래로 2px 겹칠 때 트리거 테두리가 위에 보이게 한다.
+            // Popover 경로는 목록이 top layer에 겹침 없이 열려 이 값이 쓰이지 않는다.
             popup.dropdownOpen ? "relative z-20" : "",
           ].join(" ")}
         >

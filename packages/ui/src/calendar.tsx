@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import {
   monthDays,
   pad,
@@ -79,6 +79,8 @@ const monthOptions: SelectOption[] = Array.from({ length: 12 }, (_, i) => ({
 export function Calendar(props: CalendarProps): React.JSX.Element {
   const { className, min, max, holidays, events, defaultMonth } = props;
   const baseId = useId();
+  // 년·월 목록의 위치와 너비 기준(헤더 전체 폭).
+  const headerRef = useRef<HTMLDivElement>(null);
 
   // day 값도 start=end인 기간으로 바꿔 같은 규칙으로 그린다.
   const [inner, setInner] = useState<string | DateRange | undefined>(props.defaultValue);
@@ -190,7 +192,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
 
   return (
     <div className={["flex flex-col pb-3", className].filter(Boolean).join(" ")}>
-      <div className="relative flex items-center gap-4 py-2">
+      <div className="relative flex items-center gap-4 py-2" ref={headerRef}>
         <button
           aria-label="이전 달"
           className={navButton}
@@ -204,6 +206,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
         </button>
         <div className="flex flex-1 items-center justify-center">
           <HeaderSelect
+            anchorRef={headerRef}
             id={`${baseId}-year`}
             name="연도"
             onChange={(year) => {
@@ -214,6 +217,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
             value={view.year}
           />
           <HeaderSelect
+            anchorRef={headerRef}
             id={`${baseId}-month`}
             name="월"
             onChange={(month) => {
@@ -259,6 +263,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
 
 /** 헤더의 년·월 버튼과 드롭다운. 훅을 버튼마다 한 번씩 쓰도록 컴포넌트로 나눴다. */
 function HeaderSelect({
+  anchorRef,
   id,
   name,
   options,
@@ -266,6 +271,8 @@ function HeaderSelect({
   text,
   onChange,
 }: {
+  /** 목록 위치와 너비 기준인 헤더. wrapper는 display: contents라 크기가 없어 기준이 될 수 없다. */
+  anchorRef: React.RefObject<HTMLDivElement>;
   id: string;
   name: string;
   options: SelectOption[];
@@ -286,6 +293,7 @@ function HeaderSelect({
     size: "medium",
     listName: { "aria-label": name },
     sheetTitle: name,
+    anchorRef,
   });
   return (
     // display: contents로 레이아웃에는 끼지 않고, 바깥 클릭 판정(wrapperRef)에만 쓴다.
