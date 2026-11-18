@@ -4,14 +4,14 @@
 > 접속 정보·토큰·고객사 내부 정보는 적지 않습니다. (위치만 표기: "별도 관리")
 
 ## 1. 한 줄 요약
-Node 26 전환, Toast, Accordion 간격 수정, Snackbar를 모두 main(`4deb962`)에 merge했고 Vercel Production 배포도 정상화됐다. 작업 폴더를 원본 `D:/workspace/playground/PDS`로 옮겨 최신화·설치·빌드까지 마쳤고, 다음 컴포넌트를 받을 차례다.
+Node 26 전환, Toast, Accordion 간격 수정, Snackbar를 모두 main에 merge했다(PR #1~#4, 기준 `4deb962`). 이 문서는 PR #5로 merge돼 현재 main은 `6fd48b6`이다. Vercel Production 정상화는 이전 세션에서 확인했다고 전달받은 이력이다. 작업 폴더를 원본 `D:/workspace/playground/PDS`로 옮겨 최신화·설치·빌드까지 마쳤고, 다음 컴포넌트를 받을 차례다.
 
 ## 2. 현재 상태
 - 작업 폴더: `D:/workspace/playground/PDS` (Claude 앱 단독 작업)
-- 브랜치: `main` = `origin/main`, 진행 중인 기능 브랜치 없음
-- 마지막 커밋: `4deb962` (Merge PR #4, Snackbar)
-- 빌드/테스트: 통과. 원본 폴더에서 Node 26.13.1·pnpm 9.9.0으로 `install --frozen-lockfile`, `@acme/ui` tsc, `turbo run lint build --filter=web --filter=docs` 확인. 원격 CI(lint, build)도 main에서 통과
-- 배포: Vercel `pds`(Root `apps/web`)와 `pds-docs`(Root `apps/docs`, 도메인 `pds-docs-beta.vercel.app`) Production 배포 완료. 예전 "Deployment was blocked"는 커밋 작성자 계정 연결 문제로 추정되며 11-13부터 해소. `pds-bxmx`는 삭제됨
+- 브랜치: `main` = `origin/main`. 진행 중인 기능 브랜치는 없음. 인수인계 문서용 병합 완료 브랜치 `docs/handoff-2026-11-18`(`925b8f8`)이 로컬·원격에 남아 있음(삭제 미승인)
+- 마지막 커밋: `6fd48b6` (Merge PR #5, 이 인수인계 문서). 컴포넌트 작업의 기준 커밋은 `4deb962`(Merge PR #4)
+- 빌드/테스트: 통과. 원본 폴더에서 Node 26.13.1·pnpm 9.9.0으로 `install --frozen-lockfile`, `@acme/ui` tsc, `turbo run lint build --filter=web --filter=docs` 확인. 원격 CI(lint, build)도 main에서 통과. 최신 CI는 `6fd48b6` main push에서 성공
+- 배포(이전 세션에서 확인했다고 전달받은 이력이며, 이번 세션에서 대시보드는 확인하지 않음): Vercel `pds`(Root `apps/web`)와 `pds-docs`(Root `apps/docs`, 도메인 `pds-docs-beta.vercel.app`) Production 배포 완료. 예전 "Deployment was blocked"는 커밋 작성자 계정 연결 문제로 추정되며 11-13부터 해소. `pds-bxmx`는 삭제됨
 - 완료한 것 (모두 merge commit 방식):
   - [x] PR #1: Node 26 기준 전환(`.nvmrc`, `.gitattributes`), Select 계열 드롭다운 top layer(overflow 부모에서 안 잘림)
   - [x] PR #2: Toast(`ToastViewport` + `Toast`)
@@ -19,7 +19,7 @@ Node 26 전환, Toast, Accordion 간격 수정, Snackbar를 모두 main(`4deb962
   - [x] PR #4: Snackbar(`SnackbarViewport` + `Snackbar`), Toast·Snackbar 공용 내부 조각 `notice-viewport.tsx`, `icon-paths.ts`에 `arrowRightPath`, Select 스토리 폭 주석 정정
   - [x] 사용한 브랜치(`test/node26-check`, `feat/toast`, `fix/accordion-spacing`, `feat/snackbar`) 원격·로컬 삭제
 - 진행 중인 것: 없음
-- 남은 로컬 브랜치: `test/orca-pds`(`60cbcb4`, PR 없음, 내용은 main에 포함). 브랜치 규칙상 삭제 대상이 아니라 보존 중
+- 남은 로컬 브랜치: `test/orca-pds`(`60cbcb4`, PR 없음, 내용은 main에 포함). 브랜치 규칙상 삭제 대상이 아니라 보존 중. `docs/handoff-2026-11-18`은 위 브랜치 항목 참고
 
 ## 3. 다음에 할 일 (우선순위 순)
 1. 다음 컴포넌트와 Figma 노드 링크를 받는다. 디자인과 기존 구현을 확인한 뒤 범위와 브랜치 이름을 제안하고, 승인 후 main 기준 `feat/<이름>`으로 시작한다.
@@ -68,12 +68,16 @@ Node 26 전환, Toast, Accordion 간격 수정, Snackbar를 모두 main(`4deb962
   - Windows 작업 복사본은 CRLF(`core.autocrlf=true`)라 `prettier --check`가 거짓 경고를 낼 수 있다. LF로 바꾼 내용으로 확인한다. `select.stories.tsx`에는 원래부터 Prettier 줄 길이 위반이 있다(범위 밖).
   - 로컬은 Windows, CI는 Linux. 파일명 대소문자를 맞춘다. 이 PC에는 `python`이 없다.
   - ego lite: 숫자 측정 우선, 스크린샷은 시간 초과될 수 있다. CSS 전환이 멈춰 있으므로 위치는 transform 영향 없는 상자·offset으로, 열림 상태는 클래스로 판정한다. 사용자 TaskSpace는 건드리지 않고 별도 TaskSpace를 쓴 뒤 닫는다.
+  - Storybook 포트는 고정 제한이 없다. 띄우기 전에 포트 사용 여부와 그 서버의 실행 경로를 확인하고, 기존 서버는 임의로 종료하거나 재사용하지 않는다. 사용 중이면 비어 있는 다른 포트로 띄운다. `.claude/launch.json`은 바꾸지 않는다.
   - 긴 경로(`node_modules`)가 있는 폴더는 `git worktree remove`가 `Filename too long`으로 중간 실패할 수 있다.
 - 작업 규칙(세션 합의, 새 세션에서 다시 확인):
   - 커밋·push·PR·merge·브랜치 삭제·Vercel·설정 변경은 매번 별도 승인. 지정한 커밋 메시지에 본문·trailer를 덧붙이지 않음.
   - 코드 커밋 전에는 `pre-commit-simplify`(Opus 1개) 검토.
   - 판단이 갈리는 동작·API는 구현 전에 묻는다. Figma 확인은 figma-inspector(Sonnet) 에이전트로 한다.
   - 미확인 항목은 통과로 쓰지 않는다. 구현자가 수집한 증거는 그렇다고 명시한다.
+  - 시각 검수: 수치·토큰·간격은 코드와 DOM 측정으로 먼저 확인하고, 실제 화면·아이콘·줄바꿈·겹침은 필요한 범위의 스크린샷과 직접 화면 확인으로 검증한다. 전환·타이머·포커스·클릭은 실제 상호작용으로 확인한다. 반복 캡처만 줄이며, 도구나 Figma 접근이 없어 못 한 것은 미확인으로 남긴다.
+  - Argon 검수와 Orca 오케스트레이션은 사용자가 명시적으로 요청할 때만 쓴다.
+  - Vercel 프로젝트를 작업할 때는 프로젝트 식별 정보와 현재 설정을 먼저 다시 확인한다.
 - 참고: `D:/orca/workspace/PDS/orc-PDS`는 같은 저장소의 다른 worktree(detached `4deb962`)로 남아 있다. 이 폴더에서는 작업하지 않는다. 정리(worktree 삭제)는 별도 승인.
 
 ## 7. 실행 방법
