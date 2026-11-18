@@ -33,6 +33,7 @@ export default defineConfig((options) => ({
     "src/card.tsx",
     "src/accordion.tsx",
     "src/toast.tsx",
+    "src/snackbar.tsx",
   ],
   format: ["cjs", "esm"],
   dts: true,

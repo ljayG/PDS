@@ -158,6 +158,11 @@
       "types": "./src/toast.tsx",
       "import": "./dist/toast.mjs",
       "require": "./dist/toast.js"
+    },
+    "./snackbar": {
+      "types": "./src/snackbar.tsx",
+      "import": "./dist/snackbar.mjs",
+      "require": "./dist/snackbar.js"
     }
   },
   "scripts": {
