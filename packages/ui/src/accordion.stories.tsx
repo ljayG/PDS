@@ -85,6 +85,64 @@ export const Multiple: Story = {
   ),
 };
 
+// 스토리용 아이콘. Figma 샘플은 자리표시자(icon/blank)라 실제 아이콘은 쓰는 쪽이 넣는다.
+function QuestionIcon(): React.JSX.Element {
+  return (
+    <svg
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeWidth={1.5}
+      viewBox="0 0 24 24"
+    >
+      <circle cx="12" cy="12" r="9" />
+      <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01" />
+    </svg>
+  );
+}
+
+// 제목 앞 아이콘(Figma medium 샘플). 24px, 제목과 간격 8.
+export const WithIcon: Story = {
+  render: () => (
+    <Accordion className="w-87.5" defaultValue="limit" size="medium">
+      {faqs.map((faq) => (
+        <AccordionItem
+          icon={<QuestionIcon />}
+          key={faq.value}
+          title={faq.title}
+          value={faq.value}
+        >
+          <Body>{faq.body}</Body>
+        </AccordionItem>
+      ))}
+    </Accordion>
+  ),
+};
+
+// 본문 좌우 여백. 기본(true)은 제목과 시작 위치를 맞추고, false는 Figma 시안처럼 왼쪽 끝에서 시작한다(medium만 차이).
+export const ContentInset: Story = {
+  render: () => (
+    <div className="flex flex-col gap-10">
+      {[true, false].map((inset) => (
+        <div className="flex w-87.5 flex-col gap-2" key={String(inset)}>
+          <p className="text-body-small text-text-subtle">{`contentInset={${String(inset)}}`}</p>
+          <Accordion contentInset={inset} defaultValue="limit" size="medium">
+            {faqs.slice(0, 2).map((faq) => (
+              <AccordionItem
+                key={faq.value}
+                title={faq.title}
+                value={faq.value}
+              >
+                <Body>{faq.body}</Body>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      ))}
+    </div>
+  ),
+};
+
 // 제어 컴포넌트: 열린 항목을 바깥에서 관리한다.
 export const Controlled: Story = {
   render: function Render() {

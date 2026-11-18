@@ -17,7 +17,7 @@ const meta: Meta<typeof Textarea> = {
   },
   decorators: [
     (Story) => (
-      <div className="w-90">
+      <div className="w-87.5">
         <Story />
       </div>
     ),

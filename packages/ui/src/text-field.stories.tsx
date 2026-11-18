@@ -26,7 +26,7 @@ const meta: Meta<typeof TextField> = {
   },
   decorators: [
     (Story) => (
-      <div className="w-90">
+      <div className="w-87.5">
         <Story />
       </div>
     ),
@@ -170,7 +170,7 @@ const domains = [
 // 아래에 목록이 펼쳐질 공간을 둔다.
 const selectSpace = [
   (Story: () => React.JSX.Element) => (
-    <div className="h-96 w-90">
+    <div className="h-96 w-87.5">
       <Story />
     </div>
   ),
@@ -382,7 +382,7 @@ export const FullMatrix: Story = {
 export const EmailDomains: Story = {
   decorators: [
     (Story) => (
-      <div className="h-96 w-90">
+      <div className="h-96 w-87.5">
         <Story />
       </div>
     ),

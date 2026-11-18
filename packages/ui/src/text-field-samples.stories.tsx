@@ -12,7 +12,7 @@ const meta: Meta = {
   title: "Samples/TextField",
   decorators: [
     (Story) => (
-      <div className="w-90">
+      <div className="w-87.5">
         <Story />
       </div>
     ),
