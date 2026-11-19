@@ -10,6 +10,7 @@ import {
 } from "react";
 import { arrowRight } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
+import { useDragScroll } from "./drag-scroll";
 import { Icon } from "./icon";
 
 export type TabsType = "primary" | "secondary";
@@ -32,8 +33,10 @@ function useTabs(): TabsContextValue {
   return context;
 }
 
-// value에 공백 같은 글자가 있어도 id(aria-controls, aria-labelledby)로 쓸 수 있게 바꾼다.
-const idPart = (value: string): string => value.replace(/[^\w-]/g, "_");
+// value에 공백, 한글 같은 글자가 있어도 id(aria-controls, aria-labelledby)로 쓸 수 있게 바꾼다.
+// 영문, 숫자, - 밖의 글자는 `_코드_`로 바꿔 서로 다른 value가 같은 id가 되지 않게 한다(예: 홈 -> _d648_).
+const idPart = (value: string): string =>
+  value.replace(/[^a-zA-Z0-9-]/g, (char) => `_${char.charCodeAt(0).toString(16)}_`);
 
 interface TabsBaseProps {
   /** TabList와 TabPanel들. */
@@ -155,15 +158,6 @@ function tabClasses(
   ]
     .filter(Boolean)
     .join(" ");
-}
-
-const dragThreshold = 4;
-
-// 마우스 포인터는 하나라 pointerId는 따로 구분하지 않는다.
-interface DragState {
-  startX: number;
-  startScroll: number;
-  moved: boolean;
 }
 
 export interface TabListProps {
@@ -326,48 +320,8 @@ function TabRow({
     });
   };
 
-  // 마우스 끌기. 터치와 펜은 브라우저 기본 스크롤에 맡긴다.
-  const drag = useRef<DragState | null>(null);
-  const suppressClick = useRef(false);
-  const [dragging, setDragging] = useState(false);
-
-  const pointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
-    if (!scrollable || event.pointerType !== "mouse" || event.button !== 0) return;
-    // 넘치지 않으면 끌 것이 없다. 클릭하다 조금 움직였을 때 선택이 무시되지 않게 끌기를 시작하지 않는다.
-    if (event.currentTarget.scrollWidth <= event.currentTarget.clientWidth) return;
-    suppressClick.current = false;
-    drag.current = {
-      startX: event.clientX,
-      startScroll: event.currentTarget.scrollLeft,
-      moved: false,
-    };
-  };
-  const pointerMove = (event: React.PointerEvent<HTMLDivElement>): void => {
-    const state = drag.current;
-    if (!state) return;
-    if (!state.moved) {
-      if (Math.abs(event.clientX - state.startX) < dragThreshold) return;
-      // 누를 때 탭에 포커스가 가며 스크롤이 움직였을 수 있어, 끌기 시작점을 지금으로 다시 잡는다.
-      state.moved = true;
-      state.startX = event.clientX;
-      state.startScroll = event.currentTarget.scrollLeft;
-      event.currentTarget.setPointerCapture(event.pointerId);
-      setDragging(true);
-    }
-    event.currentTarget.scrollLeft = state.startScroll - (event.clientX - state.startX);
-  };
-  const pointerEnd = (): void => {
-    const state = drag.current;
-    if (!state) return;
-    suppressClick.current = state.moved;
-    drag.current = null;
-    setDragging(false);
-  };
-  // 취소되면 뒤따르는 클릭이 없다. 막을 클릭을 남겨 두면 다음 키보드 선택(Enter, Space)이 무시된다.
-  const pointerCancel = (): void => {
-    pointerEnd();
-    suppressClick.current = false;
-  };
+  // 마우스 끌기(drag-scroll.ts).
+  const { className: dragClass, handlers: dragHandlers } = useDragScroll(scrollable);
 
   const showStart = scrollable && edges.start;
   const showEnd = scrollable && edges.end;
@@ -376,6 +330,7 @@ function TabRow({
     <div className={["relative", className].filter(Boolean).join(" ")}>
       <div
         {...listProps}
+        {...dragHandlers}
         className={[
           "flex gap-1",
           scrollable
@@ -383,16 +338,10 @@ function TabRow({
             : "",
           showStart ? "scroll-pl-16" : "",
           showEnd ? "scroll-pr-16" : "",
-          dragging ? "cursor-grabbing select-none" : "",
+          dragClass,
         ]
           .filter(Boolean)
           .join(" ")}
-        onClickCapture={(event) => {
-          if (!suppressClick.current) return;
-          suppressClick.current = false;
-          event.preventDefault();
-          event.stopPropagation();
-        }}
         onFocus={(event) => {
           // 탭이 스크롤 영역 안에 있어도 스크롤 버튼에 가려질 수 있다. scroll-padding을 지키도록 다시 보이게 한다.
           // 줄 안에서 포커스를 받는 것은 탭(링크)뿐이다. 탭을 다른 요소로 감싸도 되게 깊이는 따지지 않는다.
@@ -400,10 +349,6 @@ function TabRow({
             event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
           }
         }}
-        onPointerCancel={pointerCancel}
-        onPointerDown={pointerDown}
-        onPointerMove={pointerMove}
-        onPointerUp={pointerEnd}
         onScroll={measure}
         ref={listRef}
       >

@@ -1,7 +1,7 @@
 "use client";
 
-import { forwardRef, useId, useImperativeHandle, useMemo, useRef, useState } from "react";
-import { ClearButton, fieldSizes, type FieldSize } from "./field-input";
+import { forwardRef, useId, useMemo, useRef, useState } from "react";
+import { assignRef, ClearButton, fieldSizes, type FieldSize } from "./field-input";
 import {
   FieldMessage,
   fieldBox,
@@ -85,18 +85,17 @@ export const TextFieldMulti = forwardRef<HTMLInputElement, TextFieldMultiProps>(
     const messageId = `${inputId}-message`;
     const locked = Boolean(disabled || readOnly);
     const inputs = useRef<(HTMLInputElement | null)[]>([]);
-    // 칸별 ref 콜백은 칸 수가 바뀔 때만 새로 만든다(렌더마다 ref가 null→node로 다시 붙지 않게).
+    // 칸별 ref 콜백은 칸 수나 소비자 ref가 바뀔 때만 새로 만든다(렌더마다 ref가 null→node로 다시 붙지 않게).
+    // 소비자 ref는 첫 칸을 가리킨다.
     const segmentCount = segments.length;
     const setInputs = useMemo(
       () =>
         Array.from({ length: segmentCount }, (_, index) => (node: HTMLInputElement | null) => {
           inputs.current[index] = node;
+          if (index === 0) assignRef(ref, node);
         }),
-      [segmentCount],
+      [segmentCount, ref],
     );
-    // 소비자 ref는 첫 칸을 가리킨다. 칸은 마운트 때 채워지므로 이 시점에는 비어 있지 않다.
-    // eslint-disable-next-line @typescript-eslint/no-non-null-assertion -- 위 설명 참고
-    useImperativeHandle(ref, () => inputs.current[0]!, []);
 
     const empty = segments.map(() => "");
     const [inner, setInner] = useState<string[]>(props.defaultValue ?? empty);
@@ -117,7 +116,8 @@ export const TextFieldMulti = forwardRef<HTMLInputElement, TextFieldMultiProps>(
     const change = (index: number, raw: string): void => {
       // 바뀐 칸부터 끝까지를 이어진 숫자로 보고 다시 나눈다. 넘친 숫자는 다음 칸 앞으로 밀려 들어간다.
       const digits = raw.replace(/\D/g, "");
-      const next = [...values];
+      // 받은 값이 칸 수보다 짧아도 onChange에는 항상 칸 수만큼 넘긴다.
+      const next = segments.map((_, i) => values[i] ?? "");
       let carry = digits;
       for (let i = index; i < segments.length && (i === index || carry); i += 1) {
         const combined = i === index ? carry : carry + (values[i] ?? "");

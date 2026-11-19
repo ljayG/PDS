@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useRef, useState } from "react";
+import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { arrowDropDown, arrowLeft, arrowRight } from "@acme/icons";
 import {
   monthDays,
@@ -79,6 +79,11 @@ const monthOptions: SelectOption[] = Array.from({ length: 12 }, (_, i) => ({
   label: `${i + 1}월`,
 }));
 
+const subscribeNothing = (): (() => void) => () => undefined;
+const getToday = (): string => toDateString(new Date());
+const getNoToday = (): undefined => undefined;
+const placeholderMonth = { year: 2000, month: 1 };
+
 export function Calendar(props: CalendarProps): React.JSX.Element {
   const { className, min, max, holidays, events, defaultMonth } = props;
   const baseId = useId();
@@ -91,13 +96,19 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
   const range: DateRange =
     typeof current === "string" ? { start: current, end: current } : current ?? {};
 
-  const today = toDateString(new Date());
-  const [view, setView] = useState(() =>
-    parseMonth(defaultMonth ? `${defaultMonth}-01` : range.start || today),
-  );
+  // 오늘은 브라우저 시간으로 정한다. 서버 렌더와 하이드레이션 동안에는 비워 두어(getServerSnapshot)
+  // 서버(UTC)와 브라우저의 날짜가 달라도 하이드레이션이 어긋나지 않고, 마운트 직후 다시 그린다.
+  const today = useSyncExternalStore(subscribeNothing, getToday, getNoToday);
+  const [pickedView, setPickedView] = useState(() => {
+    const start = defaultMonth ? `${defaultMonth}-01` : range.start;
+    return start ? parseMonth(start) : undefined;
+  });
+  // 값과 defaultMonth가 없으면 오늘이 정해질 때까지 달력을 숨긴다. 그동안 placeholderMonth로 자리만 잡는다.
+  const view = pickedView ?? (today ? parseMonth(today) : placeholderMonth);
+  const hidden = !pickedView && !today;
   const shiftMonth = (offset: number): void => {
     const date = new Date(view.year, view.month - 1 + offset, 1);
-    setView({ year: date.getFullYear(), month: date.getMonth() + 1 });
+    setPickedView({ year: date.getFullYear(), month: date.getMonth() + 1 });
   };
   const viewKey = `${view.year}-${pad(view.month)}`;
 
@@ -113,7 +124,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
     }
   };
 
-  const todayYear = Number(today.slice(0, 4));
+  const todayYear = today ? Number(today.slice(0, 4)) : view.year;
   const firstYear = Math.min(min ? parseMonth(min).year : todayYear - 100, view.year);
   const lastYear = Math.max(max ? parseMonth(max).year : todayYear + 10, view.year);
   const yearOptions: SelectOption[] = Array.from({ length: lastYear - firstYear + 1 }, (_, i) => ({
@@ -194,7 +205,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
   };
 
   return (
-    <div className={["flex flex-col pb-3", className].filter(Boolean).join(" ")}>
+    <div className={["flex flex-col pb-3", hidden ? "invisible" : "", className].filter(Boolean).join(" ")}>
       <div className="relative flex items-center gap-4 py-2" ref={headerRef}>
         <button
           aria-label="이전 달"
@@ -213,7 +224,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
             id={`${baseId}-year`}
             name="연도"
             onChange={(year) => {
-              setView({ ...view, year });
+              setPickedView({ ...view, year });
             }}
             options={yearOptions}
             text={`${view.year}년`}
@@ -224,7 +235,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
             id={`${baseId}-month`}
             name="월"
             onChange={(month) => {
-              setView({ ...view, month });
+              setPickedView({ ...view, month });
             }}
             options={monthOptions}
             text={`${view.month}월`}

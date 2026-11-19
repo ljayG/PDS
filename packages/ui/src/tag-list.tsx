@@ -3,6 +3,7 @@
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { chevronDown } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
+import { useDragScroll } from "./drag-scroll";
 import { Icon } from "./icon";
 
 export interface TagListProps {
@@ -27,7 +28,6 @@ export interface TagListProps {
 // - 포커스가 있던 태그가 지워지면(x로 삭제) 같은 자리의 태그(마지막이면 앞 태그)의 같은 버튼으로 포커스를 옮긴다.
 //   포커스가 페이지 처음으로 돌아가 키보드 사용자가 위치를 잃지 않게 하려는 것이다.
 // - 마우스로 4px 넘게 끌었으면 손을 뗄 때의 클릭(다시 검색, 삭제)은 무시한다.
-const dragThreshold = 4;
 
 // 태그 안에서 포커스를 받는 요소는 버튼(글자, x)뿐이다.
 const focusableSelector = "button";
@@ -39,13 +39,6 @@ interface FocusSpot {
   slot: number;
 }
 
-// 마우스 포인터는 하나라 pointerId는 따로 구분하지 않는다.
-interface DragState {
-  startX: number;
-  startScroll: number;
-  moved: boolean;
-}
-
 export function TagList({
   children,
   defaultExpanded = false,
@@ -55,9 +48,6 @@ export function TagList({
   const [overflowing, setOverflowing] = useState(false);
   const listRef = useRef<HTMLDivElement>(null);
   const listId = useId();
-  const drag = useRef<DragState | null>(null);
-  const suppressClick = useRef(false);
-  const [dragging, setDragging] = useState(false);
   const focusSpot = useRef<FocusSpot | null>(null);
 
   // 태그가 바뀐 뒤, 포커스가 있던 요소가 지워져 포커스가 사라졌으면 같은 자리로 옮긴다.
@@ -107,35 +97,8 @@ export function TagList({
 
   const showToggle = expanded || overflowing;
 
-  // 마우스 끌기. 터치와 펜은 브라우저 기본 스크롤에 맡긴다.
-  const pointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
-    if (expanded || event.pointerType !== "mouse" || event.button !== 0) return;
-    suppressClick.current = false;
-    drag.current = {
-      startX: event.clientX,
-      startScroll: event.currentTarget.scrollLeft,
-      moved: false,
-    };
-  };
-  const pointerMove = (event: React.PointerEvent<HTMLDivElement>): void => {
-    const state = drag.current;
-    if (!state) return;
-    const distance = event.clientX - state.startX;
-    if (!state.moved) {
-      if (Math.abs(distance) < dragThreshold) return;
-      state.moved = true;
-      event.currentTarget.setPointerCapture(event.pointerId);
-      setDragging(true);
-    }
-    event.currentTarget.scrollLeft = state.startScroll - distance;
-  };
-  const pointerEnd = (): void => {
-    const state = drag.current;
-    if (!state) return;
-    suppressClick.current = state.moved;
-    drag.current = null;
-    setDragging(false);
-  };
+  // 마우스 끌기(drag-scroll.ts). 펼치면 줄바꿈이라 끌 것이 없다.
+  const { className: dragClass, handlers: dragHandlers } = useDragScroll(!expanded);
 
   return (
     <div
@@ -148,10 +111,11 @@ export function TagList({
             ? "flex-wrap"
             : "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
           !expanded && showToggle ? "scroll-pr-16 pr-16" : "",
-          dragging ? "cursor-grabbing select-none" : "",
+          dragClass,
         ]
           .filter(Boolean)
           .join(" ")}
+        {...dragHandlers}
         id={listId}
         onBlur={(event) => {
           // 진짜로 포커스가 떠난 경우(요소가 아직 문서에 있음)는 기억을 지운다. 지워져서 사라진 경우만 남긴다.
@@ -161,12 +125,6 @@ export function TagList({
           queueMicrotask(() => {
             if (target.isConnected && focusSpot.current === spot) focusSpot.current = null;
           });
-        }}
-        onClickCapture={(event) => {
-          if (!suppressClick.current) return;
-          suppressClick.current = false;
-          event.preventDefault();
-          event.stopPropagation();
         }}
         onFocus={(event) => {
           const list = event.currentTarget;
@@ -178,10 +136,6 @@ export function TagList({
           );
           focusSpot.current = { tag, slot };
         }}
-        onPointerCancel={pointerEnd}
-        onPointerDown={pointerDown}
-        onPointerMove={pointerMove}
-        onPointerUp={pointerEnd}
         ref={listRef}
       >
         {children}

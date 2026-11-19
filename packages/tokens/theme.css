@@ -331,7 +331,8 @@
 
 /*
  * 그리드: Figma PDS 그리드 표. 모드별로 값이 달라져 CSS 변수로 두고 md/lg 구간에서 덮어쓴다.
- * 사용 예) px-(--grid-margin), gap-(--grid-gutter), grid-cols-(--grid-columns)
+ * 사용 예) px-(--grid-margin), gap-(--grid-gutter), grid-cols-[repeat(var(--grid-columns),minmax(0,1fr))]
+ * (--grid-columns는 열 개수 숫자라 grid-cols-(--grid-columns)로 쓰면 grid-template-columns: 6이 되어 무시된다)
  */
 :root {
   --grid-columns: 6;

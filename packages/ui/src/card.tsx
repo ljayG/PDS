@@ -31,14 +31,21 @@ interface CardBaseProps {
  * `href`나 `onClick`을 주면 카드 전체를 누를 수 있다(가이드: 카드 전체를 눌러 상세로 이동).
  * - `href`: 카드 전체가 링크(a)다.
  * - `onClick`: 버튼 안에는 제목·문단 같은 블록 요소를 넣을 수 없어, 카드 위에 투명 버튼을 겹치고 제목을 버튼 이름으로 쓴다. 그래서 `title`이 필수다.
- * 두 경우 모두 안에 누르는 요소(action, footer의 버튼, 링크 행 등)를 넣지 않는다.
+ * 두 경우 모두 안에 누르는 요소(action, footer의 버튼, 링크 행 등)를 넣지 않는다. action, footer는 타입으로 막는다.
  */
 export type CardProps = CardBaseProps &
   (
-    | { href: string; onClick?: React.MouseEventHandler<HTMLAnchorElement> }
+    | {
+        href: string;
+        onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+        action?: never;
+        footer?: never;
+      }
     | {
         href?: never;
         onClick: React.MouseEventHandler<HTMLButtonElement>;
+        action?: never;
+        footer?: never;
         // 투명 버튼의 이름이 되므로 비울 수 없다.
         title: NonNullable<React.ReactNode>;
       }
