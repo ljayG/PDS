@@ -1,31 +1,18 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { search } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
+import { Icon } from "./icon";
 import type { ButtonIconSize, ButtonIconVariant } from "./button-icon";
 
 const variants: ButtonIconVariant[] = ["ghost", "outlined"];
 const sizes: ButtonIconSize[] = ["large", "medium", "small"];
-
-function Search(): React.JSX.Element {
-  return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-    >
-      <circle cx="11" cy="11" r="7" />
-      <path d="m20 20-4-4" />
-    </svg>
-  );
-}
 
 const meta: Meta<typeof ButtonIcon> = {
   title: "Actions/Button/Icon",
   component: ButtonIcon,
   args: {
     "aria-label": "검색",
-    children: <Search />,
+    children: <Icon icon={search} />,
     variant: "ghost",
     size: "large",
   },
@@ -56,7 +43,7 @@ export const Matrix: Story = {
               size={size}
               variant={variant}
             >
-              <Search />
+              <Icon icon={search} />
             </ButtonIcon>
           ))}
         </div>

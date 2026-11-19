@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useRef, useState } from "react";
+import { bell } from "@acme/icons";
 import { Button } from "./button";
+import { Icon } from "./icon";
 import { Modal } from "./modal";
 import { Toast, ToastViewport } from "./toast";
 import type { ToastPosition, ToastType } from "./toast";
@@ -14,12 +16,8 @@ export default meta;
 
 type Story = StoryObj<typeof Toast>;
 
-// Figma의 image 슬롯은 아이콘이 정해지지 않아 임시 원 아이콘을 쓴다.
-const sampleIcon = (
-  <svg fill="none" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="9" stroke="currentColor" strokeWidth="2" />
-  </svg>
-);
+// Figma의 image 슬롯은 아이콘이 정해지지 않아 예시로 icon/bell을 쓴다.
+const sampleIcon = <Icon icon={bell} />;
 
 const noop = (): void => undefined;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useId, useState } from "react";
+import { calendar as calendarIcon } from "@acme/icons";
 import { BottomSheet } from "./bottom-sheet";
 import { Button } from "./button";
 import { Calendar } from "./calendar";
@@ -13,6 +14,7 @@ import {
   fieldControlText,
   pickMessage,
 } from "./field-message";
+import { Icon } from "./icon";
 
 export type { DateRange } from "./date-utils";
 export type DatePickerSize = FieldSize;
@@ -297,7 +299,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
           onClick={openSheet}
           type="button"
         >
-          <CalendarIcon className={`${style.clearIcon} ${locked ? "text-icon-disabled-on" : "text-icon-gray"}`} />
+          <Icon className={`shrink-0 ${style.clearIcon} ${locked ? "text-icon-disabled-on" : "text-icon-gray"}`} icon={calendarIcon} />
         </button>
       </div>
       {message ? (
@@ -327,18 +329,3 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
 });
 
 DatePicker.displayName = "DatePicker";
-
-// Figma PDS_asset icon/calendar(24px, 선 1.6). 테두리는 같은 모양의 stroke 사각형으로 옮겼다.
-function CalendarIcon({ className }: { className: string }): React.JSX.Element {
-  return (
-    <svg aria-hidden="true" className={`shrink-0 ${className}`} fill="none" viewBox="0 0 24 24">
-      <rect height="14.4" rx="1" stroke="currentColor" strokeWidth="1.6" width="16.4" x="3.8" y="5.8" />
-      <rect fill="currentColor" height="4.6" rx="0.8" width="1.6" x="7" y="2" />
-      <rect fill="currentColor" height="4.6" rx="0.8" width="1.6" x="15.4" y="2" />
-      <rect fill="currentColor" height="1.6" rx="0.8" width="17.6" x="3.2" y="9.2" />
-      <circle cx="7.6" cy="15" fill="currentColor" r="1" />
-      <circle cx="12" cy="15" fill="currentColor" r="1" />
-      <circle cx="16.4" cy="15" fill="currentColor" r="1" />
-    </svg>
-  );
-}

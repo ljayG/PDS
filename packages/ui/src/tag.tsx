@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import { close } from "@acme/icons";
+import { IconPaths } from "./icon-paths";
 
 export type TagSize = "large" | "medium" | "small";
 
@@ -36,15 +37,7 @@ const deletePaths = close[24]?.paths ?? [];
 function DeleteIcon({ className }: { className: string }): React.JSX.Element {
   return (
     <svg aria-hidden="true" className={className} fill="none" viewBox="-6 -6 36 36">
-      {deletePaths.map((path) => (
-        <path
-          clipRule={path.evenodd ? "evenodd" : undefined}
-          d={path.d}
-          fill="currentColor"
-          fillRule={path.evenodd ? "evenodd" : undefined}
-          key={path.d}
-        />
-      ))}
+      <IconPaths paths={deletePaths} />
     </svg>
   );
 }

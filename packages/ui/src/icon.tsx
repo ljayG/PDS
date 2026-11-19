@@ -1,4 +1,5 @@
 import type { IconData, IconShape, IconSize } from "@acme/icons";
+import { IconPaths } from "./icon-paths";
 
 export type { IconSize } from "@acme/icons";
 
@@ -55,15 +56,7 @@ export function Icon({ icon, size, label, className }: IconProps): React.JSX.Ele
       role={label ? "img" : undefined}
       viewBox={shape.viewBox}
     >
-      {shape.paths.map((path) => (
-        <path
-          clipRule={path.evenodd ? "evenodd" : undefined}
-          d={path.d}
-          fill="currentColor"
-          fillRule={path.evenodd ? "evenodd" : undefined}
-          key={path.d}
-        />
-      ))}
+      <IconPaths paths={shape.paths} />
     </svg>
   );
 }
