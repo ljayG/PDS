@@ -15,7 +15,7 @@ import { HighlightMatch, listBase, listPlacement, listSizes, optionBase } from "
 
 export type SearchBarSize = "xlarge" | "large" | "medium" | "small";
 
-interface SearchBarProps
+export interface SearchBarProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
   /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
   className?: string;

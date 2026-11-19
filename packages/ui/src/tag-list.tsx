@@ -108,9 +108,12 @@ export function TagList({
   const showToggle = expanded || overflowing;
 
   // 마우스 끌기. 터치와 펜은 브라우저 기본 스크롤에 맡긴다.
+  // 막을 클릭은 끌기 직후의 클릭 하나뿐이다. 클릭 없이 끝났으면(바깥에서 뗌 등) 다음 누름에서 지운다.
   const pointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
-    if (expanded || event.pointerType !== "mouse" || event.button !== 0) return;
     suppressClick.current = false;
+    if (expanded || event.pointerType !== "mouse" || event.button !== 0) return;
+    // 넘치지 않으면 끌 것이 없다. 클릭하다 조금 움직였을 때 클릭이 무시되지 않게 끌기를 시작하지 않는다.
+    if (event.currentTarget.scrollWidth <= event.currentTarget.clientWidth) return;
     drag.current = {
       startX: event.clientX,
       startScroll: event.currentTarget.scrollLeft,
@@ -163,7 +166,8 @@ export function TagList({
           });
         }}
         onClickCapture={(event) => {
-          if (!suppressClick.current) return;
+          // 마우스 클릭(detail 1 이상)만 막는다. 키보드, 스크린리더, 코드 클릭(detail 0)은 끌기와 무관하다.
+          if (!suppressClick.current || event.detail === 0) return;
           suppressClick.current = false;
           event.preventDefault();
           event.stopPropagation();

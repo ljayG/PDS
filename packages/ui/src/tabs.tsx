@@ -32,8 +32,10 @@ function useTabs(): TabsContextValue {
   return context;
 }
 
-// value에 공백 같은 글자가 있어도 id(aria-controls, aria-labelledby)로 쓸 수 있게 바꾼다.
-const idPart = (value: string): string => value.replace(/[^\w-]/g, "_");
+// value에 공백, 한글 같은 글자가 있어도 id(aria-controls, aria-labelledby)로 쓸 수 있게 바꾼다.
+// 영문, 숫자, - 밖의 글자는 `_코드_`로 바꿔 서로 다른 value가 같은 id가 되지 않게 한다(예: 홈 -> _d648_).
+const idPart = (value: string): string =>
+  value.replace(/[^a-zA-Z0-9-]/g, (char) => `_${char.charCodeAt(0).toString(16)}_`);
 
 interface TabsBaseProps {
   /** TabList와 TabPanel들. */
@@ -331,11 +333,12 @@ function TabRow({
   const suppressClick = useRef(false);
   const [dragging, setDragging] = useState(false);
 
+  // 막을 클릭은 끌기 직후의 클릭 하나뿐이다. 클릭 없이 끝났으면(바깥에서 뗌 등) 다음 누름에서 지운다.
   const pointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {
+    suppressClick.current = false;
     if (!scrollable || event.pointerType !== "mouse" || event.button !== 0) return;
     // 넘치지 않으면 끌 것이 없다. 클릭하다 조금 움직였을 때 선택이 무시되지 않게 끌기를 시작하지 않는다.
     if (event.currentTarget.scrollWidth <= event.currentTarget.clientWidth) return;
-    suppressClick.current = false;
     drag.current = {
       startX: event.clientX,
       startScroll: event.currentTarget.scrollLeft,
@@ -363,11 +366,6 @@ function TabRow({
     drag.current = null;
     setDragging(false);
   };
-  // 취소되면 뒤따르는 클릭이 없다. 막을 클릭을 남겨 두면 다음 키보드 선택(Enter, Space)이 무시된다.
-  const pointerCancel = (): void => {
-    pointerEnd();
-    suppressClick.current = false;
-  };
 
   const showStart = scrollable && edges.start;
   const showEnd = scrollable && edges.end;
@@ -388,7 +386,8 @@ function TabRow({
           .filter(Boolean)
           .join(" ")}
         onClickCapture={(event) => {
-          if (!suppressClick.current) return;
+          // 마우스 클릭(detail 1 이상)만 막는다. 키보드, 스크린리더, 코드 클릭(detail 0)은 끌기와 무관하다.
+          if (!suppressClick.current || event.detail === 0) return;
           suppressClick.current = false;
           event.preventDefault();
           event.stopPropagation();
@@ -400,7 +399,7 @@ function TabRow({
             event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
           }
         }}
-        onPointerCancel={pointerCancel}
+        onPointerCancel={pointerEnd}
         onPointerDown={pointerDown}
         onPointerMove={pointerMove}
         onPointerUp={pointerEnd}
