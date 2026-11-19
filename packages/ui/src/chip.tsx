@@ -17,6 +17,8 @@ interface ChipGroupBaseProps {
   indicator?: ChipIndicator;
   /** 그룹 안의 칩을 모두 비활성으로 만든다. */
   disabled?: boolean;
+  /** 네이티브 input(radio, checkbox)의 name. 생략하면 자동으로 만든다. form으로 보낼 때 준다. */
+  name?: string;
 }
 
 type ChipGroupSelection =
@@ -72,7 +74,8 @@ const toArray = (value: string | string[] | undefined): string[] => {
 export function ChipGroup(props: ChipGroupProps): React.JSX.Element {
   const { children, className, size = "large", indicator = "border", disabled = false } = props;
   const multi = props.type === "multi";
-  const name = useId();
+  const generatedName = useId();
+  const name = props.name ?? generatedName;
   const [inner, setInner] = useState<string[]>(() => toArray(props.defaultValue));
   const selected = props.value === undefined ? inner : toArray(props.value);
 
