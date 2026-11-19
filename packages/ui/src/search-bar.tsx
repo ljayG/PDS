@@ -5,8 +5,7 @@ import { search as searchIcon, type IconSize } from "@acme/icons";
 import { assignRef, FieldInput, fieldSizes, setInputValue, type FieldSize } from "./field-input";
 import {
   FieldMessage,
-  fieldBox,
-  fieldBoxFocusWithin,
+  fieldBoxWithin,
   keepFocus,
   pickMessage,
 } from "./field-message";
@@ -14,6 +13,8 @@ import { Icon } from "./icon";
 import { HighlightMatch, listBase, listPlacement, listSizes, optionBase } from "./select-popup";
 
 export type SearchBarSize = "xlarge" | "large" | "medium" | "small";
+/** `line`은 흰 배경 + 테두리, `fill`은 평소 회색 배경에 테두리가 없는 박스(포커스·오류는 line과 같다). */
+export type SearchBarAppearance = "line" | "fill";
 
 export interface SearchBarProps
   extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
@@ -21,6 +22,8 @@ export interface SearchBarProps
   className?: string;
   /** xlarge는 박스 없이 밑줄만 있는 형태로, 화면 상단(앱바 자리)에 쓴다. */
   size?: SearchBarSize;
+  /** 박스 모양. 기본 `line`. Top app bar 안 검색창은 `fill`(medium). xlarge(밑줄형)에는 적용되지 않는다. */
+  appearance?: SearchBarAppearance;
   /** 라벨이 없으므로 스크린리더가 읽을 이름이 필수다(예: "상품 검색"). */
   "aria-label": string;
   /** 검색 버튼(돋보기), Enter, 제안 항목 선택에서 검색어와 함께 호출된다. */
@@ -69,6 +72,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
   {
     className,
     size = "large",
+    appearance = "line",
     onSearch,
     suggestions,
     info,
@@ -165,6 +169,8 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
   };
 
   const message = pickMessage(info, error, success, "info");
+  // 박스 상태(밑줄형 제외). fill은 TextField full Type=fill과 같은 모양이다.
+  const boxState = fieldBoxWithin(locked, Boolean(error), appearance === "fill");
 
   return (
     <div
@@ -179,7 +185,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
             "group/box flex items-center gap-2 px-4",
             underline ? "border-b" : "border",
             underline ? "h-16" : fieldSizes[fieldSize].box,
-            underline ? underlineBox(locked, Boolean(error)) : fieldBox(locked, Boolean(error), fieldBoxFocusWithin),
+            underline ? underlineBox(locked, Boolean(error)) : boxState,
             // 열린 목록이 박스 아래로 2px 겹칠 때 박스 테두리가 위에 보이게 한다.
             open ? "relative z-20" : "",
           ]

@@ -10,6 +10,7 @@ const meta: Meta<typeof SearchBar> = {
   args: { "aria-label": "검색", size: "large" },
   argTypes: {
     size: { control: { type: "radio" }, options: sizes },
+    appearance: { control: { type: "radio" }, options: ["line", "fill"] },
     disabled: { control: { type: "boolean" } },
   },
   // Figma 샘플 폭(350). 아래에 제안 목록이 펼쳐질 공간을 둔다.
@@ -31,6 +32,9 @@ export const Default: Story = {};
 
 // 밑줄형. 화면 상단(앱바 자리)에 전폭으로 쓴다.
 export const XLarge: Story = { args: { size: "xlarge" } };
+
+// 채운 박스(Figma Top app bar 검색창). 평소 회색 배경에 테두리가 없고, 포커스·오류는 line과 같다.
+export const Fill: Story = { args: { appearance: "fill", size: "medium" } };
 
 export const Info: Story = { args: { info: "메시지를 입력해 주세요" } };
 
