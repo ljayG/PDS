@@ -84,6 +84,11 @@
       "import": "./dist/bottom-sheet.mjs",
       "require": "./dist/bottom-sheet.js"
     },
+    "./segmented-control": {
+      "types": "./src/segmented-control.tsx",
+      "import": "./dist/segmented-control.mjs",
+      "require": "./dist/segmented-control.js"
+    },
     "./select": {
       "types": "./src/select.tsx",
       "import": "./dist/select.mjs",
