@@ -6,8 +6,7 @@ import { defaultEmailDomains, useEmailAutocomplete } from "./email-autocomplete"
 import { FieldInput, fieldSizes, type FieldSize } from "./field-input";
 import {
   FieldMessage,
-  fieldBox,
-  fieldBoxFocusWithin,
+  fieldBoxWithin,
   pickMessage,
 } from "./field-message";
 import { Icon } from "./icon";
@@ -66,14 +65,6 @@ export type TextFieldProps = TextFieldBaseProps &
 // Tailwind는 완성된 클래스 문자열만 감지하므로 조립하지 않고 그대로 적는다.
 const boxBase = "group/box flex items-center gap-2 border px-4";
 
-// Text_field__full Type=fill. 평소(default, completed)는 회색 배경에 테두리가 없고, 포커스·오류는 line과 같다.
-// 테두리는 투명 1px로 남겨 상태가 바뀌어도 입력 위치가 움직이지 않게 한다.
-const fillNormal =
-  "border-transparent bg-input-surface-gray " +
-  "focus-within:border-input-border-active focus-within:bg-input-surface " +
-  "focus-within:shadow-[inset_0_0_0_1px_var(--color-input-border-active)]";
-const fillLocked = "border-transparent bg-input-surface-disabled";
-
 // 값은 Figma PDS_v2 Text field(11359:89991) 기준.
 // - row: 박스 안 왼쪽 라벨 열(최소 64px, 크기와 관계없이 15px subtle), 값, 지우기, 단위, 자물쇠 순.
 // - full: 높이 80, 박스 안 위 라벨 15px, 아래 값 18px. 라벨은 비었을 때 basic, 값이 있거나 포커스면 subtler, 잠금이면 subtle.
@@ -130,8 +121,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
 
     const message = pickMessage(hint, error, success);
     const fill = isFull && appearance === "fill";
-    const boxState =
-      fill && locked ? fillLocked : fieldBox(locked, Boolean(error), fill ? fillNormal : fieldBoxFocusWithin);
+    const boxState = fieldBoxWithin(locked, Boolean(error), fill);
     const boxSize = isFull ? "h-20 rounded-xlarge" : style.box;
 
     const labelElement = (extra: string): React.ReactNode =>

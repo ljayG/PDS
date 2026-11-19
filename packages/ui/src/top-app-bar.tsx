@@ -15,7 +15,7 @@ export interface TopAppBarProps {
   title?: React.ReactNode;
   /** 로고(logo). 예: img, svg. */
   logo?: React.ReactNode;
-  /** 검색창(search). 예: SearchBar. */
+  /** 검색창(search). Figma 모양은 `<SearchBar size="medium" appearance="fill" />`이다. */
   search?: React.ReactNode;
   /** 오른쪽 액션(logo, basic, big-title). ButtonIcon(ghost large)이나 ButtonText를 넣는다. 가이드는 아이콘 최대 2개를 권고하고, 더 많으면 더보기로 묶는다. */
   actions?: React.ReactNode;
@@ -34,7 +34,9 @@ export interface TopAppBarProps {
 // 값은 Figma PDS_v2 top_app_bar(1402:69675) 기준. 폭 100%, 배경 surface-elevated-01, 구분선·그림자 없음, 좌우 여백 4.
 // 높이 64(big-title은 위아래 8 + 48 + 간격 4 + 48 = 116). 아이콘 버튼은 ButtonIcon ghost large(48, 아이콘 24, icon-gray).
 // logo: 로고 영역 폭 160, 좌우 12. basic: 제목 18px SemiBold text-bolder, 오른쪽 8. search: 오른쪽 여백 16, 검색창 최소 폭 240.
-// big-title: 제목 22px SemiBold(navigation/title-medium), 왼쪽 12, 오른쪽 8. popup: 제목 18px 가운데, 닫기 1개.
+// big-title: 윗줄 뒤로가기와 액션 사이 4, 제목 22px SemiBold(navigation/title-medium), 왼쪽 12, 오른쪽 8.
+// popup: 제목 18px 가운데, 닫기 1개.
+// search 슬롯의 Figma 검색창은 SearchBar medium + appearance="fill"(높이 48, 회색 배경, 테두리 없음)이다.
 // Figma 정의가 없어 정한 것:
 // - 위치는 고정하지 않는다. 화면 위에 붙이려면 className으로 sticky top-0 등을 준다. status bar는 포함하지 않는다.
 // - 제목은 한 줄로 두고 넘치면 말줄임한다.
@@ -95,7 +97,7 @@ export function TopAppBar({
   if (type === "big-title") {
     return (
       <header className={classes("flex-col gap-1 px-1 py-2")}>
-        <div className="flex h-12 items-center">
+        <div className="flex h-12 items-center gap-1">
           {back}
           {actionGroup}
         </div>

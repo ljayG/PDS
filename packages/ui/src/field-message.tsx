@@ -1,4 +1,4 @@
-// TextField, Textarea, Select, TextFieldSelect가 함께 쓰는 입력 필드 공용 조각. exports에 등록하지 않는 내부 모듈이다.
+// TextField, Textarea, Select, TextFieldSelect, SearchBar가 함께 쓰는 입력 필드 공용 조각. exports에 등록하지 않는 내부 모듈이다.
 
 /** mousedown 기본 동작을 막아 지금 포커스(입력, 셀렉트 트리거)를 유지한다. 누른 요소 때문에 blur가 생기지 않게 할 때 쓴다. */
 export const keepFocus = (event: React.MouseEvent): void => {
@@ -12,11 +12,22 @@ const fieldBoxError =
   "shadow-[inset_0_0_0_1px_var(--color-input-border-error)]";
 const fieldBoxLocked = "border-input-border-disabled bg-input-surface-disabled";
 
-/** 박스 안 요소(input, button)에 포커스가 있으면 보라색 2px로 보이는 기본 박스. TextField, Select, TextFieldSelect가 쓴다. */
+/** 박스 안 요소(input, button)에 포커스가 있으면 보라색 2px로 보이는 기본 박스. TextField, Select, TextFieldSelect, SearchBar가 쓴다. */
 export const fieldBoxFocusWithin =
   "border-input-border bg-input-surface " +
   "focus-within:border-input-border-active " +
   "focus-within:shadow-[inset_0_0_0_1px_var(--color-input-border-active)]";
+
+/**
+ * 채운 박스(Figma Text_field__full Type=fill, Top app bar 검색창). 평소는 회색 배경에 테두리가 없고, 포커스는 기본 박스와 같다.
+ * 테두리는 투명 1px로 남겨 상태가 바뀌어도 입력 위치가 움직이지 않게 한다. TextField(full), SearchBar가 쓴다.
+ */
+const fieldBoxFill =
+  "border-transparent bg-input-surface-gray " +
+  "focus-within:border-input-border-active focus-within:bg-input-surface " +
+  "focus-within:shadow-[inset_0_0_0_1px_var(--color-input-border-active)]";
+// 채운 박스의 잠금 상태. 테두리 없이 비활성 배경만 둔다.
+const fieldBoxFillLocked = "border-transparent bg-input-surface-disabled";
 
 /** 박스 상태 클래스. 잠금, 오류, 기본(포커스 포함, 컴포넌트가 넘김) 순으로 우선한다. */
 export function fieldBox(
@@ -27,6 +38,12 @@ export function fieldBox(
   if (locked) return fieldBoxLocked;
   if (invalid) return fieldBoxError;
   return normal;
+}
+
+/** focus-within 박스(line) 또는 채운 박스(fill)의 상태 클래스. TextField, SearchBar가 쓴다. fill 잠금은 fill용 잠금 모양이다. */
+export function fieldBoxWithin(locked: boolean, invalid: boolean, fill: boolean): string {
+  if (fill && locked) return fieldBoxFillLocked;
+  return fieldBox(locked, invalid, fill ? fieldBoxFill : fieldBoxFocusWithin);
 }
 
 // 입력 글자 색. 오류여도 글자 색은 그대로이고 테두리와 메시지로만 표시한다.
