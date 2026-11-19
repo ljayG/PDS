@@ -39,6 +39,11 @@
       "import": "./dist/checkbox.mjs",
       "require": "./dist/checkbox.js"
     },
+    "./pagination": {
+      "types": "./src/pagination.tsx",
+      "import": "./dist/pagination.mjs",
+      "require": "./dist/pagination.js"
+    },
     "./radio": {
       "types": "./src/radio.tsx",
       "import": "./dist/radio.mjs",
