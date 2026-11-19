@@ -38,6 +38,7 @@ export default defineConfig((options) => ({
     "src/snackbar.tsx",
     "src/tabs.tsx",
     "src/top-app-bar.tsx",
+    "src/bottom-tab-bar.tsx",
     "src/icon.tsx",
   ],
   format: ["cjs", "esm"],

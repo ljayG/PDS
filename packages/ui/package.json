@@ -184,6 +184,11 @@
       "import": "./dist/top-app-bar.mjs",
       "require": "./dist/top-app-bar.js"
     },
+    "./bottom-tab-bar": {
+      "types": "./src/bottom-tab-bar.tsx",
+      "import": "./dist/bottom-tab-bar.mjs",
+      "require": "./dist/bottom-tab-bar.js"
+    },
     "./icon": {
       "types": "./src/icon.tsx",
       "import": "./dist/icon.mjs",
