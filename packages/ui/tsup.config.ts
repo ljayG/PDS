@@ -11,6 +11,7 @@ export default defineConfig((options) => ({
     "src/checkbox.tsx",
     "src/pagination.tsx",
     "src/radio.tsx",
+    "src/segmented-control.tsx",
     "src/toggle.tsx",
     "src/text-field.tsx",
     "src/textarea.tsx",
