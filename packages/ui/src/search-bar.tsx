@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
+import { search as searchIcon, type IconSize } from "@acme/icons";
 import { assignRef, FieldInput, fieldSizes, setInputValue, type FieldSize } from "./field-input";
 import {
   FieldMessage,
@@ -9,6 +10,7 @@ import {
   keepFocus,
   pickMessage,
 } from "./field-message";
+import { Icon } from "./icon";
 import { HighlightMatch, listBase, listPlacement, listSizes, optionBase } from "./select-popup";
 
 export type SearchBarSize = "xlarge" | "large" | "medium" | "small";
@@ -233,7 +235,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
             }}
             type="button"
           >
-            <SearchIcon size={fieldSize} />
+            <Icon icon={searchIcon} size={searchIconSizes[fieldSize]} />
           </button>
         </div>
         {open ? (
@@ -282,30 +284,9 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
 
 SearchBar.displayName = "SearchBar";
 
-// Figma icon/search. 크기별 원본(24/20/18)을 그대로 쓴다. xlarge는 large와 같은 24.
-const searchPaths: Record<FieldSize, { className: string; viewBox: string; d: string }> = {
-  large: {
-    className: "size-6",
-    viewBox: "0 0 24 24",
-    d: "M3.99844 10.9004C3.99844 7.08963 7.08767 4.00039 10.8984 4.00039C14.7092 4.00039 17.7984 7.08963 17.7984 10.9004C17.7984 12.7135 17.0991 14.3632 15.9555 15.5947C15.8799 15.6322 15.809 15.6825 15.746 15.7455C15.6829 15.8086 15.6326 15.8796 15.595 15.9554C14.3633 17.1002 12.7126 17.8004 10.8984 17.8004C7.08767 17.8004 3.99844 14.7112 3.99844 10.9004ZM16.318 17.4489C14.8468 18.6678 12.9582 19.4004 10.8984 19.4004C6.20402 19.4004 2.39844 15.5948 2.39844 10.9004C2.39844 6.20597 6.20402 2.40039 10.8984 2.40039C15.5929 2.40039 19.3984 6.20597 19.3984 10.9004C19.3984 12.9589 18.6667 14.8465 17.4491 16.3173L20.7662 19.6343C21.0786 19.9468 21.0786 20.4533 20.7662 20.7657C20.4538 21.0781 19.9473 21.0781 19.6348 20.7657L16.318 17.4489Z",
-  },
-  medium: {
-    className: "size-5",
-    viewBox: "0 0 20 20",
-    d: "M3.33203 9.08366C3.33203 5.90802 5.90639 3.33366 9.08203 3.33366C12.2577 3.33366 14.832 5.90802 14.832 9.08366C14.832 10.5946 14.2493 11.9694 13.2963 12.9955C13.2333 13.0269 13.1742 13.0688 13.1217 13.1213C13.0691 13.1739 13.0272 13.233 12.9958 13.2961C11.9694 14.2502 10.5939 14.8337 9.08203 14.8337C5.90639 14.8337 3.33203 12.2593 3.33203 9.08366ZM13.5983 14.5407C12.3724 15.5565 10.7985 16.167 9.08203 16.167C5.17001 16.167 1.9987 12.9957 1.9987 9.08366C1.9987 5.17164 5.17001 2.00033 9.08203 2.00033C12.994 2.00033 16.1654 5.17164 16.1654 9.08366C16.1654 10.7991 15.5556 12.3721 14.5409 13.5977L17.3052 16.362C17.5655 16.6223 17.5655 17.0444 17.3052 17.3048C17.0448 17.5651 16.6227 17.5651 16.3624 17.3048L13.5983 14.5407Z",
-  },
-  small: {
-    className: "size-4.5",
-    viewBox: "0 0 18 18",
-    d: "M2.99883 8.17529C2.99883 5.31722 5.31575 3.00029 8.17383 3.00029C11.0319 3.00029 13.3488 5.31722 13.3488 8.17529C13.3488 9.5351 12.8244 10.7724 11.9667 11.696C11.91 11.7242 11.8568 11.7619 11.8095 11.8092C11.7622 11.8565 11.7244 11.9097 11.6962 11.9665C10.7725 12.8252 9.53448 13.3503 8.17383 13.3503C5.31575 13.3503 2.99883 11.0334 2.99883 8.17529ZM12.2385 13.0866C11.1351 14.0008 9.71864 14.5503 8.17383 14.5503C4.65301 14.5503 1.79883 11.6961 1.79883 8.17529C1.79883 4.65448 4.65301 1.80029 8.17383 1.80029C11.6946 1.80029 14.5488 4.65448 14.5488 8.17529C14.5488 9.71917 14 11.1349 13.0868 12.2379L15.5747 14.7258C15.809 14.9601 15.809 15.34 15.5747 15.5743C15.3403 15.8086 14.9604 15.8086 14.7261 15.5743L12.2385 13.0866Z",
-  },
+// Figma icon/search. 24 원본을 줄여 쓴다(크기 20/18 그림은 24를 줄인 것과 같다). xlarge는 large와 같은 24.
+const searchIconSizes: Record<FieldSize, IconSize> = {
+  large: 24,
+  medium: 20,
+  small: 18,
 };
-
-function SearchIcon({ size }: { size: FieldSize }): React.JSX.Element {
-  const { className, viewBox, d } = searchPaths[size];
-  return (
-    <svg aria-hidden="true" className={className} fill="none" viewBox={viewBox}>
-      <path clipRule="evenodd" d={d} fill="currentColor" fillRule="evenodd" />
-    </svg>
-  );
-}

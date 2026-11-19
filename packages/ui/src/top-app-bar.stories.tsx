@@ -1,6 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
+import { bell, menu, type IconData } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
 import { ButtonText } from "./button-text";
+import { Icon } from "./icon";
 import { SearchBar } from "./search-bar";
 import { TopAppBar } from "./top-app-bar";
 
@@ -15,21 +17,19 @@ type Story = StoryObj<typeof TopAppBar>;
 
 const noop = (): void => undefined;
 
-// Figma 샘플의 오른쪽 아이콘(검색, 알림, 메뉴 등)은 아이콘 자산이 아직 없어 자리표시자 원으로 그린다.
-function ActionIcon({ label }: { label: string }): React.JSX.Element {
+// Figma 샘플의 오른쪽 아이콘(알림, 전체 메뉴). ButtonIcon 안이라 Icon에 size를 주지 않는다.
+function ActionIcon({ icon, label }: { icon: IconData; label: string }): React.JSX.Element {
   return (
     <ButtonIcon aria-label={label} onClick={noop} size="large" variant="ghost">
-      <svg aria-hidden="true" className="text-icon-gray" fill="none" viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="8" stroke="currentColor" strokeWidth="1.6" />
-      </svg>
+      <Icon className="text-icon-gray" icon={icon} />
     </ButtonIcon>
   );
 }
 
 const twoActions = (
   <>
-    <ActionIcon label="알림" />
-    <ActionIcon label="전체 메뉴" />
+    <ActionIcon icon={bell} label="알림" />
+    <ActionIcon icon={menu} label="전체 메뉴" />
   </>
 );
 

@@ -1,6 +1,7 @@
 "use client";
 
 import { useId, useRef, useState } from "react";
+import { arrowDropDown, arrowLeft, arrowRight } from "@acme/icons";
 import {
   monthDays,
   pad,
@@ -8,6 +9,8 @@ import {
   toDateString,
   type DateRange,
 } from "./date-utils";
+import { Icon } from "./icon";
+import { IconPaths } from "./icon-paths";
 import { useSelectPopup, type SelectOption } from "./select-popup";
 
 export type { DateRange } from "./date-utils";
@@ -309,36 +312,19 @@ function HeaderSelect({
         {...popup.triggerProps}
       >
         {text}
-        <DropDownIcon />
+        <Icon className="shrink-0 text-icon-gray" icon={arrowDropDown} size={16} />
       </button>
       {popup.dropdown}
     </div>
   );
 }
 
-// Figma arrow-left/right(19.2px)를 20px 칸 가운데에 둔다.
-const arrowPaths = {
-  left: "M12.4757 15.7881C12.2392 16.0509 11.8346 16.0722 11.5719 15.8357L5.17186 10.0755C5.037 9.95417 4.96 9.78127 4.96 9.59984C4.96 9.41841 5.03701 9.24551 5.17186 9.12413L11.5719 3.36414C11.8346 3.12768 12.2393 3.14898 12.4757 3.41171C12.7122 3.67443 12.6909 4.0791 12.4281 4.31555L6.5567 9.59985L12.4281 14.8843C12.6909 15.1208 12.7122 15.5254 12.4757 15.7881Z",
-  right:
-    "M6.72428 15.7881C6.96073 16.0509 7.3654 16.0722 7.62813 15.8357L14.0281 10.076C14.163 9.95458 14.24 9.78168 14.24 9.60025C14.24 9.41882 14.163 9.24592 14.0282 9.12454L7.62815 3.36415C7.36544 3.12769 6.96077 3.14897 6.72431 3.41169C6.48784 3.67441 6.50913 4.07908 6.77185 4.31554L12.6433 9.60021L6.77187 14.8843C6.50914 15.1207 6.48784 15.5254 6.72428 15.7881Z",
-};
-
+// Figma arrow-left/right(19.2px)를 20px 칸 가운데에 둔다. Icon은 viewBox 여백을 바꿀 수 없어 여기서 직접 그린다.
 function ArrowIcon({ direction }: { direction: "left" | "right" }): React.JSX.Element {
+  const paths = (direction === "left" ? arrowLeft : arrowRight)[24]?.paths ?? [];
   return (
-    <svg aria-hidden="true" className="size-5" fill="none" viewBox="-0.4 -0.4 20 20">
-      <path clipRule="evenodd" d={arrowPaths[direction]} fill="currentColor" fillRule="evenodd" />
-    </svg>
-  );
-}
-
-// Figma arrow-drop-down 16px.
-function DropDownIcon(): React.JSX.Element {
-  return (
-    <svg aria-hidden="true" className="size-4 shrink-0 text-icon-gray" fill="none" viewBox="0 0 16 16">
-      <path
-        d="M8.2619 11.0007C8.12845 11.1702 7.87155 11.1702 7.73809 11.0007L4.09464 6.37286C3.92249 6.1542 4.07825 5.83333 4.35655 5.83333L11.6435 5.83333C11.9217 5.83333 12.0775 6.1542 11.9054 6.37286L8.2619 11.0007Z"
-        fill="currentColor"
-      />
+    <svg aria-hidden="true" className="size-5" fill="none" viewBox="-0.5 -0.5 25 25">
+      <IconPaths paths={paths} />
     </svg>
   );
 }
