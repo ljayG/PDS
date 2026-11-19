@@ -1,6 +1,7 @@
+import { close } from "@acme/icons";
 import { ButtonGroup } from "./button-group";
 import { ButtonIcon } from "./button-icon";
-import { closeIconPath } from "./icon-paths";
+import { Icon } from "./icon";
 
 // BottomSheet와 Modal type="full"이 함께 쓰는 헤더, 본문, 하단 영역. exports에 등록하지 않는다.
 
@@ -40,7 +41,8 @@ export function SheetLayout({
           {title}
         </h2>
         <ButtonIcon aria-label="닫기" onClick={onClose} size="large">
-          <CloseIcon />
+          {/* Figma icon/close(24x24), 색은 color/icon/gray. 크기는 ButtonIcon이 정한다. */}
+          <Icon className="text-icon-gray" icon={close} />
         </ButtonIcon>
       </div>
       <div
@@ -57,19 +59,5 @@ export function SheetLayout({
         </ButtonGroup>
       ) : null}
     </>
-  );
-}
-
-// Figma icon/close(24x24), 색은 color/icon/gray.
-function CloseIcon(): React.JSX.Element {
-  return (
-    <svg aria-hidden="true" className="text-icon-gray" fill="none" viewBox="0 0 24 24">
-      <path
-        clipRule="evenodd"
-        d={closeIconPath}
-        fill="currentColor"
-        fillRule="evenodd"
-      />
-    </svg>
   );
 }

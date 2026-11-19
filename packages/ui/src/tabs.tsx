@@ -8,8 +8,9 @@ import {
   useRef,
   useState,
 } from "react";
+import { arrowRight } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
-import { arrowRightPath } from "./icon-paths";
+import { Icon } from "./icon";
 
 export type TabsType = "primary" | "secondary";
 /** scroll: 탭이 글자 폭, 넘치면 가로 스크롤. fill: 탭이 폭을 똑같이 나눈다. */
@@ -465,18 +466,10 @@ function ScrollButton({
           tabIndex={-1}
           variant="outlined"
         >
-          <svg
+          <Icon
             className={["text-icon-gray", start ? "rotate-180" : ""].join(" ")}
-            fill="none"
-            viewBox="0 0 24 24"
-          >
-            <path
-              clipRule="evenodd"
-              d={arrowRightPath}
-              fill="currentColor"
-              fillRule="evenodd"
-            />
-          </svg>
+            icon={arrowRight}
+          />
         </ButtonIcon>
       </span>
     </div>

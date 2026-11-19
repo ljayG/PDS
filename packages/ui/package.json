@@ -173,6 +173,11 @@
       "types": "./src/top-app-bar.tsx",
       "import": "./dist/top-app-bar.mjs",
       "require": "./dist/top-app-bar.js"
+    },
+    "./icon": {
+      "types": "./src/icon.tsx",
+      "import": "./dist/icon.mjs",
+      "require": "./dist/icon.js"
     }
   },
   "scripts": {
@@ -180,6 +185,9 @@
     "dev": "tsup --watch",
     "lint": "eslint . --max-warnings 0",
     "clean": "rm -rf .turbo node_modules dist"
+  },
+  "dependencies": {
+    "@acme/icons": "workspace:*"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

@@ -2,10 +2,12 @@
 // 목록 모양(listBase, listPlacement, listSizes, optionBase)과 useListPlacement, HighlightMatch는 SearchBar, 이메일 자동완성도 쓴다.
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { chevronDown } from "@acme/icons";
+import type { IconSize } from "@acme/icons";
 import { BottomSheet } from "./bottom-sheet";
 import type { FieldSize } from "./field-input";
 import { keepFocus } from "./field-message";
-import { chevronDownPath } from "./icon-paths";
+import { Icon } from "./icon";
 
 /** 트리거 크기는 입력 필드와 같다(`fieldSizes`). */
 export type SelectSize = FieldSize;
@@ -382,36 +384,20 @@ export function useSelectPopup({
 }
 
 // Figma icon/chevron-down. 크기별 원본(20/18/16)을 그대로 쓴다. 열려도 회전하지 않는다(Figma 기준).
-const chevronPaths: Record<SelectSize, { className: string; viewBox: string; d: string }> = {
-  large: {
-    className: "size-5",
-    viewBox: "0 0 20 20",
-    d: chevronDownPath,
-  },
-  medium: {
-    className: "size-4.5",
-    viewBox: "0 0 18 18",
-    d: "M13.2319 6.3186C13.47 6.08833 13.8496 6.09471 14.0801 6.33252C14.3105 6.57061 14.305 6.95093 14.0669 7.1814L9.41748 11.6814C9.18489 11.9065 8.81516 11.9065 8.58252 11.6814L3.93237 7.1814L3.89062 7.13599C3.69474 6.90351 3.70248 6.5557 3.91846 6.33252C4.13454 6.10923 4.4824 6.08986 4.72119 6.27832L4.76733 6.3186L8.99927 10.4143L13.2319 6.3186Z",
-  },
-  small: {
-    className: "size-4",
-    viewBox: "0 0 16 16",
-    d: "M11.7617 5.61654C11.9733 5.41185 12.3108 5.41752 12.5156 5.62891C12.7205 5.84054 12.7155 6.17861 12.5039 6.38346L8.37109 10.3835C8.16434 10.5836 7.8357 10.5835 7.62891 10.3835L3.49544 6.38346L3.45833 6.3431C3.28422 6.13645 3.29109 5.82729 3.48307 5.62891C3.67515 5.43043 3.98436 5.41321 4.19661 5.58073L4.23763 5.61654L7.99935 9.25716L11.7617 5.61654Z",
-  },
+const chevronSizes: Record<SelectSize, IconSize> = {
+  large: 20,
+  medium: 18,
+  small: 16,
 };
 
 /** 잠금(disabled/read only) 상태면 회색. */
 export function ChevronIcon({ size, locked }: { size: SelectSize; locked: boolean }): React.JSX.Element {
-  const { className, viewBox, d } = chevronPaths[size];
   return (
-    <svg
-      aria-hidden="true"
-      className={`shrink-0 ${className} ${locked ? "text-icon-disabled-on" : "text-icon-gray"}`}
-      fill="none"
-      viewBox={viewBox}
-    >
-      <path d={d} fill="currentColor" />
-    </svg>
+    <Icon
+      className={`shrink-0 ${locked ? "text-icon-disabled-on" : "text-icon-gray"}`}
+      icon={chevronDown}
+      size={chevronSizes[size]}
+    />
   );
 }
 

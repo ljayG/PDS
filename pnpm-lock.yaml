@@ -146,6 +146,8 @@ importers:
         specifier: ^0.8.0
         version: 0.8.0(eslint@8.57.1)(typescript@6.0.2)
 
+  packages/icons: {}
+
   packages/tokens:
     dependencies:
       pretendard:
@@ -156,6 +158,9 @@ importers:
 
   packages/ui:
     dependencies:
+      '@acme/icons':
+        specifier: workspace:*
+        version: link:../icons
       react:
         specifier: ^18.2.0 || ^19.0.0
         version: 19.3.1
