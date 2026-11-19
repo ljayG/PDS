@@ -9,6 +9,7 @@ export default defineConfig((options) => ({
     "src/button-link.tsx",
     "src/button-group.tsx",
     "src/checkbox.tsx",
+    "src/pagination.tsx",
     "src/radio.tsx",
     "src/toggle.tsx",
     "src/text-field.tsx",

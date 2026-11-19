@@ -164,6 +164,8 @@ interface SelectPopupOptions {
   sheetTitle: React.ReactNode;
   /** 드롭다운의 위치와 너비 기준 박스. `dropdown`을 넣는 `position: relative` 부모와 같은 요소를 준다. */
   anchorRef: React.RefObject<HTMLElement>;
+  /** 드롭다운 목록에 더할 클래스. 트리거가 좁을 때 최소 폭(예: `min-w-28`)을 줄 때 쓴다. */
+  listClassName?: string;
 }
 
 /**
@@ -185,6 +187,7 @@ export function useSelectPopup({
   listName,
   sheetTitle,
   anchorRef,
+  listClassName,
 }: SelectPopupOptions): {
   selectedOption: SelectOption | undefined;
   wrapperRef: React.RefObject<HTMLDivElement>;
@@ -362,7 +365,9 @@ export function useSelectPopup({
     dropdown:
       mode === "dropdown" ? (
         <ul
-          className={`${listBase} ${listPlacement[placement]} ${listSizes[size].list}`}
+          className={[listBase, listPlacement[placement], listSizes[size].list, listClassName]
+            .filter(Boolean)
+            .join(" ")}
           id={listId}
           onMouseDown={keepFocus}
           ref={listRef}

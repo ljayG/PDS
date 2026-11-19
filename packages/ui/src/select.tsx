@@ -46,6 +46,8 @@ interface SelectBaseProps {
    * PC(md 이상)는 항상 드롭다운이다.
    */
   mobileType?: SelectMobileType;
+  /** 드롭다운 목록에 더할 클래스. 트리거가 좁아 항목 글자가 잘릴 때 최소 폭(예: `min-w-28`)을 준다. */
+  listClassName?: string;
 }
 
 /**
@@ -85,6 +87,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     readOnly,
     id,
     mobileType = "bottomSheet",
+    listClassName,
     ...aria
   },
   ref,
@@ -117,6 +120,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
     listName: nameProps,
     sheetTitle: label ?? nameProps["aria-label"] ?? placeholder,
     anchorRef,
+    listClassName,
   });
 
   const textStyle = triggerTextStyle(disabled, readOnly, Boolean(popup.selectedOption));
