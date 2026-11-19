@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef } from "react";
 import type { IconData } from "@acme/icons";
 import { Icon } from "./icon";
 
@@ -27,11 +30,28 @@ export function BottomTabBar({
   fixed = true,
   className,
 }: BottomTabBarProps): React.JSX.Element {
+  const navRef = useRef<HTMLElement>(null);
+
+  // 고정된 바 위에서 휠을 굴려도 뒤의 페이지가 스크롤되지 않게 한다.
+  // React의 onWheel은 passive라 기본 동작을 막을 수 없어 직접 단다. 터치 끌기는 touch-none으로 막는다.
+  useEffect(() => {
+    const nav = navRef.current;
+    if (!nav || !fixed) return;
+    const stop = (event: WheelEvent): void => {
+      event.preventDefault();
+    };
+    nav.addEventListener("wheel", stop, { passive: false });
+    return () => {
+      nav.removeEventListener("wheel", stop);
+    };
+  }, [fixed]);
+
   return (
     <nav
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledby}
       className={[base, fixed ? fixedClass : "", className].filter(Boolean).join(" ")}
+      ref={navRef}
     >
       <ul className="flex">{children}</ul>
     </nav>
@@ -50,7 +70,8 @@ export function BottomTabBar({
 // - 포커스는 브라우저 기본 링을 쓴다. disabled, 배지는 Figma에 정의가 없어 만들지 않았다.
 // - 하단 고정의 z-index는 10. Select 계열 드롭다운(z-20)보다 아래, Modal·BottomSheet·토스트는 top layer라 항상 위다.
 const base = "bg-surface-elevated-01 pb-[env(safe-area-inset-bottom)]";
-const fixedClass = "fixed inset-x-0 bottom-0 z-10";
+// - 하단 고정일 때 바 위의 휠, 터치 끌기로는 페이지가 스크롤되지 않는다(사용자 요청).
+const fixedClass = "fixed inset-x-0 bottom-0 z-10 touch-none";
 
 const link =
   "flex h-18 flex-col items-center justify-center gap-1 rounded-max px-1 text-label-small " +
