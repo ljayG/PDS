@@ -1,111 +1,128 @@
-# 인수인계 — 2026-11-18-01
+# 인수인계 — 2026-11-18-02
 
 > 새 세션은 이 문서만 읽고 바로 이어서 작업할 수 있어야 합니다.
 > 접속 정보·토큰·고객사 내부 정보는 적지 않습니다. (위치만 표기: "별도 관리")
 
 ## 1. 한 줄 요약
-Node 26 전환, Toast, Accordion 간격 수정, Snackbar를 모두 main에 merge했다(PR #1~#4, 기준 `4deb962`). 이 문서는 PR #5로 merge돼 현재 main은 `6fd48b6`이다. Vercel Production 정상화는 이전 세션에서 확인했다고 전달받은 이력이다. 작업 폴더를 원본 `D:/workspace/playground/PDS`로 옮겨 최신화·설치·빌드까지 마쳤고, 다음 컴포넌트를 받을 차례다.
+2026-11-18-01 이후 Snackbar 모달 규칙, Tabs(+마우스 끌기, 링크식 TabNav·TabLink), Storybook 메뉴 그룹, TopAppBar를 main에 merge했다(PR #6~#11, main `0bc35db`). 브레이크포인트 변경(`chore/breakpoints`)과 아이콘 공통화 1단계(`feat/icons`)는 로컬에 커밋만 하고 push 전이다.
 
 ## 2. 현재 상태
 - 작업 폴더: `D:/workspace/playground/PDS` (Claude 앱 단독 작업)
-- 브랜치: `main` = `origin/main`. 진행 중인 기능 브랜치는 없음. 인수인계 문서용 병합 완료 브랜치 `docs/handoff-2026-11-18`(`925b8f8`)이 로컬·원격에 남아 있음(삭제 미승인)
-- 마지막 커밋: `6fd48b6` (Merge PR #5, 이 인수인계 문서). 컴포넌트 작업의 기준 커밋은 `4deb962`(Merge PR #4)
-- 빌드/테스트: 통과. 원본 폴더에서 Node 26.13.1·pnpm 9.9.0으로 `install --frozen-lockfile`, `@acme/ui` tsc, `turbo run lint build --filter=web --filter=docs` 확인. 원격 CI(lint, build)도 main에서 통과. 최신 CI는 `6fd48b6` main push에서 성공
-- 배포(이전 세션에서 확인했다고 전달받은 이력이며, 이번 세션에서 대시보드는 확인하지 않음): Vercel `pds`(Root `apps/web`)와 `pds-docs`(Root `apps/docs`, 도메인 `pds-docs-beta.vercel.app`) Production 배포 완료. 예전 "Deployment was blocked"는 커밋 작성자 계정 연결 문제로 추정되며 11-13부터 해소. `pds-bxmx`는 삭제됨
-- 완료한 것 (모두 merge commit 방식):
-  - [x] PR #1: Node 26 기준 전환(`.nvmrc`, `.gitattributes`), Select 계열 드롭다운 top layer(overflow 부모에서 안 잘림)
-  - [x] PR #2: Toast(`ToastViewport` + `Toast`)
-  - [x] PR #3: Accordion 열린 항목 여백을 Figma에 맞춤, `contentInset` prop, 스토리 `WithIcon`·`ContentInset`, 스토리 폭 `w-87.5`로 통일
-  - [x] PR #4: Snackbar(`SnackbarViewport` + `Snackbar`), Toast·Snackbar 공용 내부 조각 `notice-viewport.tsx`, `icon-paths.ts`에 `arrowRightPath`, Select 스토리 폭 주석 정정
-  - [x] 사용한 브랜치(`test/node26-check`, `feat/toast`, `fix/accordion-spacing`, `feat/snackbar`) 원격·로컬 삭제
-- 진행 중인 것: 없음
-- 남은 로컬 브랜치: `test/orca-pds`(`60cbcb4`, PR 없음, 내용은 main에 포함). 브랜치 규칙상 삭제 대상이 아니라 보존 중. `docs/handoff-2026-11-18`은 위 브랜치 항목 참고
+- 브랜치
+  | 브랜치 | HEAD | 원격 | 내용 |
+  |---|---|---|---|
+  | `main` | `0bc35db` | `origin/main`과 같음 | Merge PR #11(TopAppBar). 최신 main CI 성공 |
+  | `chore/breakpoints` | `04bc240` | 없음(push 전) | 브레이크포인트를 Figma 값으로 정의, `CLAUDE.md` 규칙 문장 수정 |
+  | `feat/icons` | `1c54330` | 없음(push 전) | `@acme/icons` 패키지 + 공개 `Icon`, `icon-paths.ts` 대체 |
+  | `feat/top-app-bar` | `f42bc28` | 원격·로컬에 남음 | PR #11 merge 완료. 삭제는 5개 조건 보고 후 승인 필요(아직 보고 안 함) |
+  | `docs/handoff-2026-11-18-02` | (이 문서) | 없음 | 이 인수인계 문서 작성 브랜치 |
+- 두 로컬 브랜치는 모두 `CLAUDE.md`를 고치지만 서로 다른 줄이다(충돌 예상 없음, 미확인).
+- 빌드/테스트: main CI 성공. `chore/breakpoints`, `feat/icons`는 로컬에서 `@acme/ui` tsc, `turbo run lint build --filter=web --filter=docs --filter=@acme/ui` 통과. 원격 CI는 push 전이라 미실행.
+- 완료한 것(2026-11-18-01 이후)
+  - [x] PR #6: 인수인계 2026-11-18-01 정정
+  - [x] PR #7: 액션이 있는 Snackbar는 모달을 닫은 뒤 띄우는 규칙(JSDoc), 스토리 `OverModal` → `AfterModal`
+  - [x] PR #8: Tabs(`Tabs`, `TabList`, `Tab`, `TabPanel`), 토큰 `--color-text-bolder-inverse`, Tabs 스토리 Navigation 그룹
+  - [x] PR #9: Storybook 메뉴를 역할별 그룹으로(`preview.ts` storySort)
+  - [x] PR #10: Tabs 마우스 끌기 + 링크식 `TabNav`, `TabLink`(내부 `TabRow`로 공통 부분 정리)
+  - [x] PR #11: TopAppBar(type logo·basic·search·big-title·popup), 토큰 `--text-navigation-title-medium`(22px), `arrowLeftPath`
+  - [x] 시각 미확인 항목 확인: Toast·Snackbar 화면·0.2초 전환·모달 위 겹침, Accordion 높이 전환, Snackbar 포커스 멈춤(모두 통과). 이 과정에서 "모달 위 Snackbar 액션을 누를 수 없음"을 찾아 PR #7 규칙으로 정리
+  - [x] 브랜치 정리: PR #5~#10 브랜치와 `test/orca-pds`, `feat/tabs-drag` 삭제(승인 후)
+  - [x] (로컬) 브레이크포인트, 아이콘 공통화 1단계 커밋
+- 진행 중인 것
+  - [ ] `chore/breakpoints`, `feat/icons` push·PR(승인 대기)
+  - [ ] `feat/top-app-bar` 브랜치 삭제 조건 보고
+  - [ ] 아이콘 공통화 2단계 이후(3번)
 
 ## 3. 다음에 할 일 (우선순위 순)
-1. 다음 컴포넌트와 Figma 노드 링크를 받는다. 디자인과 기존 구현을 확인한 뒤 범위와 브랜치 이름을 제안하고, 승인 후 main 기준 `feat/<이름>`으로 시작한다.
-2. 미확인 시각 항목을 Vercel `pds-docs`나 Storybook에서 확인한다: Snackbar·Toast 실제 화면(색, 그림자, 말줄임표, 모달 위 겹침), 0.2초 나타남·사라짐 전환, Accordion 높이 전환, Snackbar 키보드 포커스 멈춤, 화살표 버튼 클릭 닫힘.
-3. 후보 작업:
-   - List의 화살표(`list.tsx` `ArrowIcon`, `chevronDownPath` 회전)를 Figma 원본 `arrowRightPath`로 바꾸기
-   - Storybook 전역 viewport·decorator를 정해 스토리마다 있는 `w-87.5` 정리
-   - `test/orca-pds` 처리(예외 삭제 여부)
-   - 이전부터의 후보: status bar, top app bar, Tab, TextFieldSelect '직접입력', Select 다중 선택, Figma 아이콘 에셋 수령, Accordion 화살표 색 디자이너 확인
-4. 전체 로드맵: React 컴포넌트·Storybook → 같은 디자인의 Vue 컴포넌트와 Storybook(Nuxt 쪽) → Next(`apps/web`)·Nuxt 샘플 페이지. 토큰(`@acme/tokens`)은 공유한다.
+1. `chore/breakpoints`, `feat/icons`를 push하고 PR을 각각 만든다(승인 후). CI 결과를 보고 merge(승인 후). `feat/top-app-bar`는 5개 조건을 보고하고 승인 후 삭제한다.
+2. 아이콘 공통화 2단계: 파일 안에만 있는 아이콘을 `@acme/icons`로 옮긴다(search 24/20/18, select 체크, 비밀번호 보기, 지우기, 상태 4종, 달력 화살표, 드롭다운, 정렬, DatePicker 달력). PDS_asset 원본과 대조하고, 직접 그린 것은 원본으로 바꾼다. 컨트롤 모양(Checkbox·Chip·Toggle·Select 체크)은 옮기지 않는다.
+   - 필요: Figma 아이콘 원본 라이브러리 `PDS_asset`의 파일 링크(사용자에게 받기). 지금은 componentKey만 알고 fileKey를 모른다.
+   - 함께 볼 것: `@acme/icons` 단독 tsconfig·타입 검사 스크립트, 빈 아이콘 데이터를 타입으로 막을지, Tag 삭제 아이콘을 Figma `icon/x_small`·`x_medium`으로 바꾸기, TopAppBar·Toast 스토리 자리표시자를 실제 아이콘(bell 등)으로.
+3. 사용자가 디자인 스타일 페이지 외에 추가 자료(링크)를 주기로 했다. 받으면 분석해서 토큰 차이(아래 5번)와 함께 정리한다.
+4. 다음 컴포넌트를 받는다(Figma 링크). 남은 후보: tooltip, popover, alert(Overlay), bottom tab bar, breadcrumb, pagination(Navigation), segmented(Selection), status bar.
+5. 후속 후보: SearchBar 회색 채움형 변형(TopAppBar search용, Figma `search_bar` 11023:44192), TopAppBar 텍스트 버튼 오른쪽 여백 Figma 확인, List 화살표를 `arrowRight`로, 스토리마다 있는 `w-87.5` 정리(Storybook 전역 decorator), Accordion 화살표 색 디자이너 확인, TextFieldSelect '직접입력', Select 다중 선택.
+6. 전체 로드맵: React 컴포넌트·Storybook → 같은 디자인의 Vue 컴포넌트와 Storybook(Nuxt) → Next(`apps/web`)·Nuxt 샘플 페이지. 토큰(`@acme/tokens`)과 아이콘 데이터(`@acme/icons`)는 공유한다.
 
 ## 4. 결정 사항과 이유
 | 결정 | 이유 | 버린 대안 |
 |---|---|---|
-| PR은 merge commit 방식으로 merge | 커밋 해시가 유지되어 이어진 브랜치를 rebase할 필요가 없음 | squash, rebase merge |
-| 브랜치 삭제는 5개 조건(PR Merged, 대상 반영, 미병합 커밋 0, 향하는 열린 PR 없음, 사용 중인 worktree 없음)을 확인·보고하고 승인 후 원격·로컬 삭제. main과 장기 운영 브랜치는 삭제 금지 | 사용자 규칙 | merge 때 자동 삭제(`--delete-branch`) |
-| Vercel `pds`(apps/web)는 유지 | 로드맵의 Next 샘플 페이지 배포용 | 삭제 |
-| Accordion `contentInset`(기본 true): medium 본문에 헤더와 같은 좌우 16을 줘 헤더 내용(아이콘 또는 제목) 위치에 맞춤. false면 Figma처럼 x=0 | Figma 시안은 본문이 x=0이라 화면 전체 폭 목록에서 화면 끝에 붙음. 시안 본문이 자리표시자라 디자이너 확인 전까지 맞춤을 기본으로 | Figma 그대로만 지원 |
-| Accordion 열린 항목의 Figma "아래 4px 없음"은 본문 아래 여백에서 4px을 빼서 맞춤(large 20+4, medium 16+4) | 열고 닫을 때 높이가 튀지 않게 | 열릴 때 항목 아래 padding 제거 |
-| Accordion 항목 1px 차이(위 구분선이 높이에 더해짐)는 그대로 | 고치려면 3px 같은 임의값이 필요함. 사용자 결정 | `pt-[3px]` |
-| Snackbar: 기본 bottom(top 선택 가능), `role="alert"`, 한 번에 하나, 자동 닫힘 5초(`duration={null}`이면 끔), 마우스·포커스가 있으면 멈추고 벗어나면 처음부터 다시 5초, 액션(`type: "button" \| "arrow"`) 누르면 onClick 후 onClose, 폭은 좌우 20 안에서 최대 350, 닫기(X) 없음 | 사용자 결정, Figma 가이드 | Toast와 같은 3초, 액션 후 쓰는 쪽이 닫기 |
-| Snackbar 화살표 아이콘 20px(Figma 24), 제목 줄바꿈, Figma 숨김 레이어 date·보조 텍스트 미구현 | 기존 `ButtonIcon` small 기준과 일관성. 나머지는 Figma에 쓰임새 정의 없음 | 24px 전용 버튼 |
-| Toast·Snackbar의 top layer·위치·전환을 내부 조각 `notice-viewport.tsx`로 공용화(Toast 공개 API·최종 클래스 불변) | 같은 로직 중복 제거. 사용자 결정 | Snackbar 전용 복사 |
-| 스토리 감싸는 폭 `w-87.5`(350 = 390 - 좌우 그리드 여백 20) | Figma 샘플 화면 안 인스턴스 폭 기준(Select `11365:40580` 등). 컴포넌트 variant 프레임 폭(360, 342)은 기준이 아님 | `w-90`(360) |
-| 이전 결정(Select Popover, Node 26, `--cache=local:w`, 검토·Figma 에이전트 등) | 유지 | `archive/2026-11-13-03.md` 4번 |
+| 액션이 있는 Snackbar는 모달(Modal, BottomSheet)을 닫은 뒤 띄운다(규칙) | `showModal()` 모달 밖은 inert라 모달 위에 보여도 누르거나 포커스할 수 없다. 사용자 선택(1안) | 모달 안에 viewport 두기, 자동 portal, showModal 없이 열기 |
+| Storybook 메뉴는 역할별 7그룹(Actions, Inputs, Selection, Navigation, Data Display, Feedback, Overlay) + Samples, 영어 이름 | 앞으로 만들 컴포넌트까지 고려. Navigation은 "화면이나 구역 사이를 오가는 것"(Tabs 포함), Alert는 Overlay | 그룹 없음, 한국어 이름 |
+| Tabs: `Tabs` > `TabList` > `Tab` + `TabPanel`, layout scroll/fill, 수동 선택(화살표 이동, Enter·Space 선택), 스크롤 버튼은 마우스용(aria-hidden, tabIndex -1), primary 3px 선은 모든 탭에 투명하게 | Figma 가이드와 사용자 선택. TabList는 탭 줄과 패널이 상태를 공유하려고 추가 | Tabs가 탭 줄이고 패널은 id로 연결 |
+| 링크식 탭은 별도 `TabNav`(nav) + `TabLink`(a, `current` → aria-current), 화살표 이동 없음 | 링크에 role=tab을 붙이면 안 된다. Figma 정의 밖의 확장(코드 주석에 기록) | `Tab`에 href, `Tabs mode="link"` |
+| TopAppBar: `type` + 슬롯(`title`, `logo`, `search`, `actions`) + `onBack`/`onClose`, `<header>`·제목 `<h1>`, 고정하지 않음(sticky는 className), 제목 말줄임, popup 제목 양옆 52 비움 | 사용자 선택. 아이콘 개수는 강제하지 않고 가이드 권고(최대 2개)만 주석 | type별 판별 유니온 |
+| Modal `type="full"` 헤더는 BottomSheet 헤더(SheetLayout) 그대로 | Figma Modal에는 전체 화면 타입이 없어 popup 앱 바와 연결할 근거가 없다 | TopAppBar popup으로 교체 |
+| 간격(gap, padding)은 Tailwind 기본값, Figma 이름이 아니라 px 값으로 옮긴다 | 사용자 지정. Figma `gap-2`(4px) = Tailwind `gap-1` | Figma 이름 그대로 토큰화 |
+| 브레이크포인트는 Figma 디자인 스타일 값(360, 768, 1024, 1280, 1440), 이름은 Tailwind(`sm`~`2xl`) 유지 | 사용자 지정. 기존 코드(`md:`)를 고칠 필요 없음 | Figma 이름(`small:` 등) |
+| 아이콘: 데이터는 `@acme/icons`(프레임워크 무관, 빌드 없이 TS 원본), React는 공개 `Icon`(`@acme/ui/icon`), 크기는 14·16·18·20·24·32·40 7단계 | 사용자 선택. Vue도 같은 데이터를 쓰게 하려는 것. 크기 원본이 없으면 기준(24, 없으면 가장 큰 것)을 줄여 쓴다. Figma에는 아이콘 컴포넌트 정의가 없어 쓰는 방식은 코드가 정했다 | ui 내부 `icons/` 폴더, 아이콘별 자동 생성(아이콘이 많아지면 검토) |
+| merge는 CI 성공을 확인한 뒤. 저장소는 GitHub 자동 merge가 꺼져 있다 | 사용자 지정("CI 끝나면 merge"). 세션에서 CI 폴링은 하지 않으므로 끝나면 사용자에게 받거나 다음 확인 때 merge | 자동 merge(저장소 설정 필요) |
+| 이전 결정(merge commit 방식, 브랜치 삭제 5개 조건, Accordion contentInset, Snackbar 동작 등) | 유지 | `archive/2026-11-18-01.md` 4번 |
 
 ## 5. 막힌 점 / 미해결 이슈
-- 문제: Snackbar·Toast·Accordion의 시각 확인 미완료.
-  - 시도한 것: ego lite로 DOM 수치·동작 측정(자동 닫힘 5,007ms, 멈춤 후 5,001ms, top layer 순서, Toast 회귀 등 통과). 별도 코드 검수도 approved.
-  - 추측되는 원인: ego lite에서 스크린샷이 시간 초과되고 CSS 전환이 진행되지 않음.
-  - 필요한 것: 사람이 실제 화면(Vercel `pds-docs` 또는 Storybook)으로 확인.
-- 문제: Snackbar 2줄 변형 높이 111(Figma 110). CSS 합산(테두리 2 + 패딩 40 + 24 + 45)은 111. Figma 테두리 처리 차이로 추정. 낮음, 그대로 둠.
-- 문제(이전부터): Safari·Firefox·실기기 미확인. Figma 아이콘 SVG path는 만료형 에셋 URL로만 옴(arrow-right는 확보). Figma 제목 크기 이름이 theme.css와 한 단계 어긋남(Figma heading/small 18 = `text-heading-xsmall`).
+- 문제: Figma 아이콘 원본이 별도 라이브러리 `PDS_asset`에 있어 SVG를 한 번에 받을 수 없다.
+  - 시도한 것: PDS_v2에서 search_design_system으로 이름 31개와 componentKey만 확인.
+  - 필요한 것: `PDS_asset` 파일 링크(사용자). 예전 메모의 search 20px 노드 `285:706`은 실제로 `icon/blank`였다. SearchBar 20px path의 원본 대조가 필요하다.
+- 문제: 디자인 스타일 페이지(`4869:181080`)와 theme.css 차이(메타데이터 기준, 실제 스타일 값은 미확인).
+  - 글자 크기: Figma에 Display large/small, heading-xlarge, body bold가 있고 코드에는 없다. 코드의 `label-*`, `navigation-title-medium`은 스타일 가이드에 없다. Figma heading 이름이 코드와 한 단계 어긋나는 문제와 함께 실제 크기 값을 확인해야 한다.
+  - 엘리베이션: Figma는 level(-1~+4)과 Light·Dark·High-contrast 모드. 코드는 컴포넌트 이름별 그림자(`shadow-floating`, `modal`, `toast`, `toggle-handle`)와 `surface-elevated-01~03`뿐, 다크·고대비 모드 없음.
+  - warning 색만 10단계(다른 색 11단계).
+- 문제: ego lite가 가끔 화면을 거의 그리지 않는다(3~12fps). 이때 스크린샷이 시간 초과되고 CSS 전환·부드러운 스크롤·스크롤 이벤트가 진행되지 않아 측정이 틀린다. 측정 전에 rAF로 fps를 재고, 낮으면 사용자에게 ego 창을 앞으로 띄워 달라고 한다(창을 띄우면 75fps 안팎으로 정상).
+- 미확인(이전부터 포함): Snackbar 화살표 액션으로 닫힘(데모 스토리 없음), 모달 위 Toast의 스크린리더 읽기, TopAppBar 텍스트 버튼 여백 기준, 제목 `h1`이 본문 `h1`과 겹칠 수 있음, 탭 스크롤 버튼 아이콘 색·path 원본 대조, Safari·Firefox·실기기.
 
 ## 6. 주의사항
 - 건드리면 안 되는 파일·설정:
   - `packages/ui/package.json`의 `exports`와 `tsup.config.ts`의 entry: 새 컴포넌트는 둘 다에 추가한다. 내부 조각은 등록하지 않는다.
-  - 공용 조각(`notice-viewport.tsx`, `overlay.tsx`, `sheet-layout.tsx`, `select-popup.tsx`, `field-input.tsx`, `field-message.tsx`, `date-utils.ts`, `icon-paths.ts`, `email-autocomplete.tsx`, `story-parts.tsx`)과 다른 컴포넌트가 쓰는 컴포넌트(Badge, ButtonIcon, ButtonText, Card, Avatar 등)를 고치면 관련 스토리를 모두 확인한다.
+  - 공용 조각(`notice-viewport.tsx`, `overlay.tsx`, `sheet-layout.tsx`, `select-popup.tsx`, `field-input.tsx`, `field-message.tsx`, `date-utils.ts`, `email-autocomplete.tsx`, `story-parts.tsx`)과 다른 컴포넌트가 쓰는 컴포넌트(Badge, ButtonIcon, ButtonText, Card, Avatar, SearchBar 등)를 고치면 관련 스토리를 모두 확인한다. `feat/icons`가 merge되면 `icon-paths.ts` 대신 `@acme/icons`와 `icon.tsx`가 공용이다.
   - `.claude/launch.json`의 `--no-open`.
 - 알려진 함정:
-  - 훅을 쓰는 공개 컴포넌트는 맨 위에 `"use client";`.
-  - `@acme/ui`는 React 18(docs)·19(web)를 모두 지원한다. `useRef` 반환 타입처럼 둘이 다른 타입은 `React.Ref<T>`처럼 양쪽에 맞는 타입을 쓴다.
-  - `tailwind-merge`가 없어 같은 속성 클래스를 겹쳐 쓰지 않는다.
+  - 훅을 쓰는 공개 컴포넌트는 맨 위에 `"use client";`(훅 없는 TopAppBar, Icon, ButtonIcon에는 없음).
+  - `@acme/ui`는 React 18(docs)·19(web)를 모두 지원한다. 둘이 다른 타입은 `React.Ref<T>`처럼 양쪽에 맞는 타입을 쓴다.
+  - `tailwind-merge`가 없어 같은 속성 클래스를 한 요소에 겹쳐 쓰지 않는다(예: `px-1`과 `pr-4`, `min-w-12`와 `min-w-0`, `shrink-0`과 `flex-1`).
+  - `Icon`에 `size`를 주면 className에 `size-*`를 넣지 않는다. ButtonIcon 안에서는 `size`를 생략한다(ButtonIcon의 `[&>svg]:size-*`가 우선).
+  - `@acme/icons`는 빌드 없이 TS 원본을 내보내서 `apps/web`은 `@acme/ui`와 함께 `transpilePackages`에 넣어야 한다(`feat/icons`에서 설정).
   - dts 빌드 lib가 낮아 `Array.prototype.includes`를 쓰면 빌드가 실패한다(`some` 사용). 빌드까지 돌린다.
   - turbo 검증은 `--cache=local:w`(또는 `--force`).
-  - Windows 작업 복사본은 CRLF(`core.autocrlf=true`)라 `prettier --check`가 거짓 경고를 낼 수 있다. LF로 바꾼 내용으로 확인한다. `select.stories.tsx`에는 원래부터 Prettier 줄 길이 위반이 있다(범위 밖).
-  - 로컬은 Windows, CI는 Linux. 파일명 대소문자를 맞춘다. 이 PC에는 `python`이 없다.
-  - ego lite: 숫자 측정 우선, 스크린샷은 시간 초과될 수 있다. CSS 전환이 멈춰 있으므로 위치는 transform 영향 없는 상자·offset으로, 열림 상태는 클래스로 판정한다. 사용자 TaskSpace는 건드리지 않고 별도 TaskSpace를 쓴 뒤 닫는다.
-  - Storybook 포트는 고정 제한이 없다. 띄우기 전에 포트 사용 여부와 그 서버의 실행 경로를 확인하고, 기존 서버는 임의로 종료하거나 재사용하지 않는다. 사용 중이면 비어 있는 다른 포트로 띄운다. `.claude/launch.json`은 바꾸지 않는다.
+  - Windows 작업 복사본은 CRLF(`core.autocrlf=true`). `sed -i` 같은 셸 편집은 파일을 LF로 바꿀 수 있다(git diff에는 영향 없음). 로컬은 Windows, CI는 Linux라 파일명 대소문자를 맞춘다. 이 PC에는 `python`이 없다(스크립트는 node).
+  - ego lite: 숫자 측정 우선, 필요한 화면만 스크린샷. 클릭 좌표는 대상 요소에서 직접 구한다(`[aria-hidden=true]`처럼 넓은 선택자는 Storybook 요소까지 잡는다). 사용자 TaskSpace는 건드리지 않고 별도 TaskSpace를 쓴 뒤 닫는다.
+  - Storybook 포트는 고정하지 않는다. 띄우기 전에 사용 중인 포트와 실행 경로를 확인하고, 기존 서버는 종료·재사용하지 않고 비어 있는 포트로 띄운다(최근에는 6009). 6006·6007·6008은 다른 경로(`orc-PDS` 등)의 서버가 쓰고 있었다. `.claude/launch.json`은 바꾸지 않는다.
+  - 스토리 id는 메뉴 그룹을 따른다(예: `feedback-snackbar--bottom`, `navigation-tabs--primary`, `navigation-topappbar--types`).
   - 긴 경로(`node_modules`)가 있는 폴더는 `git worktree remove`가 `Filename too long`으로 중간 실패할 수 있다.
 - 작업 규칙(세션 합의, 새 세션에서 다시 확인):
   - 커밋·push·PR·merge·브랜치 삭제·Vercel·설정 변경은 매번 별도 승인. 지정한 커밋 메시지에 본문·trailer를 덧붙이지 않음.
   - 코드 커밋 전에는 `pre-commit-simplify`(Opus 1개) 검토.
-  - 판단이 갈리는 동작·API는 구현 전에 묻는다. Figma 확인은 figma-inspector(Sonnet) 에이전트로 한다.
+  - 판단이 갈리는 동작·API는 구현 전에 묻는다. Figma 확인은 figma-inspector(Sonnet) 에이전트로 필요한 항목만, 구현 후 비교는 코드 값으로.
   - 미확인 항목은 통과로 쓰지 않는다. 구현자가 수집한 증거는 그렇다고 명시한다.
-  - 시각 검수: 수치·토큰·간격은 코드와 DOM 측정으로 먼저 확인하고, 실제 화면·아이콘·줄바꿈·겹침은 필요한 범위의 스크린샷과 직접 화면 확인으로 검증한다. 전환·타이머·포커스·클릭은 실제 상호작용으로 확인한다. 반복 캡처만 줄이며, 도구나 Figma 접근이 없어 못 한 것은 미확인으로 남긴다.
+  - 시각 검수: 수치·토큰·간격은 코드와 DOM 측정으로 먼저, 실제 화면·아이콘·줄바꿈·겹침은 필요한 범위의 스크린샷과 직접 화면 확인으로, 전환·타이머·포커스·클릭은 실제 상호작용으로 확인한다.
   - Argon 검수와 Orca 오케스트레이션은 사용자가 명시적으로 요청할 때만 쓴다.
   - Vercel 프로젝트를 작업할 때는 프로젝트 식별 정보와 현재 설정을 먼저 다시 확인한다.
+  - CI는 폴링하지 않는다. 끝났는지는 사용자에게 받거나 다음 확인 때 본다.
 - 참고: `D:/orca/workspace/PDS/orc-PDS`는 같은 저장소의 다른 worktree(detached `4deb962`)로 남아 있다. 이 폴더에서는 작업하지 않는다. 정리(worktree 삭제)는 별도 승인.
 
 ## 7. 실행 방법
 ```bash
 # 작업 폴더: D:/workspace/playground/PDS (.nvmrc = 26)
 # 이 PC는 fnm으로 v26.13.1 사용. Windows는 npx.cmd.
-# 설치
+# 설치 (feat/icons처럼 패키지가 늘면 --frozen-lockfile 없이 한 번 install해 링크한다)
 fnm exec --using=26.13.1 -- npx.cmd --yes pnpm@9.9.0 install --frozen-lockfile
 # 실행
 fnm exec --using=26.13.1 -- npx.cmd --yes pnpm@9.9.0 dev                 # web + docs + ui watch
-fnm exec --using=26.13.1 -- npx.cmd --yes pnpm@9.9.0 --filter docs dev   # Storybook만
+fnm exec --using=26.13.1 -- npx.cmd --yes pnpm@9.9.0 --filter docs exec storybook dev -p <빈 포트> -h 127.0.0.1 --no-open --ci --exact-port
 # 테스트 (자동 테스트 없음, 타입·린트·빌드로 검증)
 fnm exec --using=26.13.1 -- npx.cmd --yes pnpm@9.9.0 --filter @acme/ui exec tsc --noEmit
-fnm exec --using=26.13.1 -- npx.cmd --yes pnpm@9.9.0 exec turbo run lint build --filter=web --filter=docs --cache=local:w
+fnm exec --using=26.13.1 -- npx.cmd --yes pnpm@9.9.0 exec turbo run lint build --filter=web --filter=docs --filter=@acme/ui --cache=local:w
 ```
 
 ## 8. 관련 파일
-- `CLAUDE.md` — 프로젝트 규칙
-- `packages/ui/src/snackbar.tsx`, `snackbar.stories.tsx` — Snackbar(스토리 Variants, Bottom, Top, NoAutoClose, OverModal)
-- `packages/ui/src/notice-viewport.tsx` — Toast·Snackbar 공용 내부 조각(`useTopLayer`, 위치, 전환)
-- `packages/ui/src/toast.tsx`, `toast.stories.tsx` — Toast
-- `packages/ui/src/accordion.tsx`, `accordion.stories.tsx` — Accordion(`contentInset`)
-- `packages/ui/src/icon-paths.ts` — 공용 아이콘 경로(`closeIconPath`, `arrowRightPath`, `chevronDownPath`)
-- `packages/tokens/theme.css` — 디자인 토큰(`--shadow-toast`, `--grid-margin` 등)
-- `.nvmrc`, `.gitattributes`, `.github/workflows/ci.yml` — Node 기준과 CI(lint, build)
+- `CLAUDE.md` — 프로젝트 규칙(브레이크포인트·아이콘 관련 문장은 각 브랜치에서 수정, merge 전)
+- `packages/ui/src/tabs.tsx`, `tabs.stories.tsx` — Tabs, TabList, Tab, TabPanel, TabNav, TabLink(내부 TabRow·ScrollButton)
+- `packages/ui/src/top-app-bar.tsx`, `top-app-bar.stories.tsx` — TopAppBar
+- `packages/ui/src/snackbar.tsx`, `snackbar.stories.tsx` — Snackbar(모달 규칙, 스토리 AfterModal)
+- `apps/docs/.storybook/preview.ts` — Storybook 메뉴 그룹 순서(storySort)
+- `packages/tokens/theme.css` — 토큰(`--color-text-bolder-inverse`, `--text-navigation-title-medium`, `chore/breakpoints`의 `--breakpoint-*`)
+- `packages/icons/src/index.ts`, `types.ts`, `packages/ui/src/icon.tsx`, `icon.stories.tsx` — 아이콘 데이터와 Icon(`feat/icons`, merge 전). main에는 아직 `packages/ui/src/icon-paths.ts`
 - `.claude/skills/pre-commit-simplify/SKILL.md` — 커밋 전 검토, `.claude/agents/figma-inspector.md` — Figma 확인
-- `docs/handoff/archive/2026-11-13-03.md` — 직전 인수인계
-- 관련 링크: Figma `PDS_v2`(파일 주소는 별도 관리). 노드: Snackbar `11389:82415`, Toast `11389:81764`, Accordion `11389:85318`, Select `11365:39756`, Text field `11359:89991`. GitHub `origin`(Private), PR #1~#4. Vercel `pds`, `pds-docs`.
+- `docs/handoff/archive/2026-11-18-01.md` — 직전 인수인계
+- 관련 링크: Figma `PDS_v2`(파일 주소는 별도 관리). 노드: Tab `11359:85618`, Top app bar `11346:38074`(popup `11450:21921`), 디자인 스타일 `4869:181080`, Modal `11389:83801`(전체 화면 타입 없음), BottomSheet `11389:84676`, Snackbar `11389:82415`. 아이콘 원본 라이브러리 `PDS_asset`(파일 링크 미확보). GitHub `origin`(Private), PR #6~#11. Vercel `pds`, `pds-docs`.
 
 ## 9. 새 세션 시작 지시문
-> `D:/workspace/playground/PDS`에서 docs/handoff/CURRENT.md를 읽고 현재 상태를 짧게 요약해 확인받아. `main`이 `origin/main`과 같은지 확인하고, 다음 컴포넌트와 Figma 링크를 받으면 디자인과 기존 구현을 확인한 뒤 범위와 브랜치 이름을 제안해. 커밋·push·PR·merge·브랜치 삭제·Vercel 작업은 승인 없이 하지 마.
+> `D:/workspace/playground/PDS`에서 docs/handoff/CURRENT.md를 읽고 현재 상태를 짧게 요약해 확인받아. `main`이 `origin/main`과 같은지, 로컬 브랜치 `chore/breakpoints`·`feat/icons`가 남아 있는지 확인해. 3번 1번(두 브랜치 push·PR)은 승인을 받은 뒤 진행하고, 커밋·push·PR·merge·브랜치 삭제·Vercel 작업은 승인 없이 하지 마.
