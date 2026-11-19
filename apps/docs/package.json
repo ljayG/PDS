@@ -11,6 +11,7 @@
     "lint": "eslint ./stories/*.stories.tsx --max-warnings 0 --no-error-on-unmatched-pattern"
   },
   "dependencies": {
+    "@acme/icons": "workspace:*",
     "@acme/tokens": "workspace:^",
     "@acme/ui": "workspace:*",
     "react": "^18.2.0",

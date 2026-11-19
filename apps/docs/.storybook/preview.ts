@@ -1,5 +1,43 @@
 import type { Preview } from "@storybook/react";
+import * as icons from "@acme/icons";
 import "./preview.css";
+
+// 소스 보기(Show code)는 렌더된 요소를 JSX로 다시 쓰므로 `<Icon icon={search} />`의 변수 이름이 사라지고
+// 아이콘 데이터 객체가 통째로 펼쳐진다. path(d)로 @acme/icons의 이름을 찾아 `icon={search}`로 되돌린다.
+const iconNames = new Map<string, string>();
+for (const [name, data] of Object.entries(icons)) {
+  if (Array.isArray(data)) continue; // iconSizes
+  for (const shape of Object.values(data)) {
+    for (const path of shape?.paths ?? []) iconNames.set(path.d, name);
+  }
+}
+
+function nameIconData(code: string): string {
+  const marker = "icon={";
+  let out = "";
+  let i = 0;
+  for (let at = code.indexOf(marker); at >= 0; at = code.indexOf(marker, i)) {
+    const start = at + marker.length - 1;
+    // 객체 리터럴(`icon={{`)만 바꾼다. Toast의 `icon={<Icon ... />}` 같은 요소는 그대로 두고 안쪽을 계속 찾는다.
+    if (code[start + 1] !== "{") {
+      out += code.slice(i, start + 1);
+      i = start + 1;
+      continue;
+    }
+    let depth = 0;
+    let end = start;
+    for (; end < code.length; end++) {
+      if (code[end] === "{") depth++;
+      else if (code[end] === "}" && --depth === 0) break;
+    }
+    const block = code.slice(start, end + 1);
+    const d = /\bd: ['"]([^'"]+)['"]/.exec(block)?.[1];
+    const name = d ? iconNames.get(d) : undefined;
+    out += code.slice(i, start) + (name ? `{${name}}` : block);
+    i = end + 1;
+  }
+  return out + code.slice(i);
+}
 
 // 왼쪽 메뉴는 역할별 그룹(스토리 title의 첫 단계) 순서로 둔다. 그룹 안은 알파벳순.
 // Actions: 누르면 바로 동작 / Inputs: 값을 입력 / Selection: 선택지 중에서 고름
@@ -7,6 +45,9 @@ import "./preview.css";
 // Feedback: 상태와 결과를 알림 / Overlay: 화면 위에 덮어 띄움(알럿 포함) / Samples: Figma 샘플 화면
 const preview: Preview = {
   parameters: {
+    docs: {
+      source: { transform: nameIconData },
+    },
     options: {
       storySort: {
         method: "alphabetical",
