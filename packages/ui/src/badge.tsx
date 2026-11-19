@@ -82,7 +82,7 @@ const labelSizes: Record<BadgeSize, string> = {
 };
 
 // Figma 정의와 다르게 정한 것: warning solid는 Figma가 흰 글자지만 노란 배경과 대비가 약 1.9:1이라
-// 글자를 text-basic으로 어둡게 했다(WCAG 1.4.3).
+// 글자를 어둡게 했다(WCAG 1.4.3). 노란 배경은 다크모드에서도 그대로라 글자도 모드와 관계없는 text-static을 쓴다.
 const labelColors: Record<BadgeLabelType, Record<BadgeColor, string>> = {
   outline: {
     primary: "border border-border-primary text-text-primary",
@@ -100,7 +100,7 @@ const labelColors: Record<BadgeLabelType, Record<BadgeColor, string>> = {
     tertiary: "bg-element-neutral-dark text-text-inverse-static",
     point: "bg-element-point text-text-inverse-static",
     danger: "bg-element-danger text-text-inverse-static",
-    warning: "bg-element-warning text-text-basic",
+    warning: "bg-element-warning text-text-static",
     success: "bg-element-success text-text-inverse-static",
     info: "bg-element-information text-text-inverse-static",
   },

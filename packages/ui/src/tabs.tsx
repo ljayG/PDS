@@ -449,7 +449,8 @@ function ScrollButton({
     >
       <span
         className={[
-          "h-full w-6 from-alpha-base0 from-27% to-alpha-base100",
+          // 끝 색은 옆 버튼 영역 배경(surface-elevated-01)과 같아야 이어진다. alpha-base100은 다크모드에서 검정이라 쓰지 않는다.
+          "h-full w-6 from-alpha-base0 from-27% to-surface-elevated-01",
           start ? "bg-linear-to-l" : "bg-linear-to-r",
         ].join(" ")}
       />

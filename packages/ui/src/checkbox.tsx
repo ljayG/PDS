@@ -58,8 +58,9 @@ const markBase =
 const boxMark = `${markBase} text-element-white peer-disabled:text-text-disabled`;
 // 선택 안 됨은 연한 회색, 선택됨은 보라색 체크. 둘은 선 굵기와 경로가 달라 svg를 따로 둔다.
 // Figma에 disabled 정의가 없어 비활성은 연한 회색으로 둔다(추정).
-const checkMarkOff = `${markBase} text-gray-20 transition-opacity duration-200 peer-checked:opacity-0`;
-const checkMarkOn = `${markBase} text-element-primary opacity-0 transition-opacity duration-200 peer-checked:opacity-100 peer-disabled:text-gray-20`;
+// 연한 회색은 light 값이 같은(gray-20) 시맨틱 토큰을 쓴다: 선택 안 됨은 input-border, 비활성은 element-disabled.
+const checkMarkOff = `${markBase} text-input-border transition-opacity duration-200 peer-checked:opacity-0 peer-disabled:text-element-disabled`;
+const checkMarkOn = `${markBase} text-element-primary opacity-0 transition-opacity duration-200 peer-checked:opacity-100 peer-disabled:text-element-disabled`;
 
 interface Stroke {
   d: string;
