@@ -143,12 +143,15 @@ function CheckMark({
   size: CheckMarkSize;
 }): React.JSX.Element {
   const style = checkMarkSizes[size];
+  // 연한 회색은 checkbox와 같은 토큰을 쓴다: 선택 안 됨은 input-border, 비활성은 element-disabled(둘 다 light gray-20).
+  let color = checked ? "text-element-primary" : "text-input-border";
+  if (disabled) color = "text-element-disabled";
   return (
     <svg
       aria-hidden="true"
       className={[
         "shrink-0 transition-colors duration-200",
-        checked && !disabled ? "text-element-primary" : "text-gray-20",
+        color,
         style.svg,
       ].join(" ")}
       fill="none"

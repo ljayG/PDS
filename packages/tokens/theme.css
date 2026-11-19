@@ -2,6 +2,8 @@
  * 디자인 토큰: Figma PDS_v2 (TfKoaZGm6FLyil4IXu34SR) 스타일가이드_색상 프레임의 get_variable_defs 기준.
  * 스타일가이드_형태 프레임의 간격/radius 변수 포함.
  * 이름은 Figma 변수명(color/light/gray/50 -> --color-gray-50)을 따른다.
+ * 다크모드: 아래 @theme은 light 값이다. dark 값은 Figma PDS_v2_leejw 변수 mode 컬렉션의 dark 모드 값이고
+ * (같은 hex의 팔레트 단계를 참조) 파일 끝의 다크모드 블록에서 다시 정의한다.
  */
 @theme {
   /* 팔레트 (light) */
@@ -146,11 +148,13 @@
   --color-element-warning: var(--color-warning-30);
   --color-element-success: var(--color-success-50);
   --color-element-information: var(--color-info-50);
+  /* Figma mode 컬렉션에 없는 토큰이라 dark 값은 light 값이 같은 border-neutral-dark(gray-60 -> gray-40)를 따른다 */
   --color-element-neutral-border: var(--color-gray-60);
   --color-element-neutral-lighter: var(--color-gray-5);
   --color-element-secondary-lighter: var(--color-secondary-5);
   --color-element-point-lighter: var(--color-point-5);
   --color-element-danger-lighter: var(--color-danger-5);
+  /* dark는 Figma color/dark/warning/95(yellow/95, #21080a). 팔레트에 warning-95가 없어 hex가 같은 point-95를 참조한다(Figma 값 오류로 보임) */
   --color-element-warning-lighter: var(--color-warning-5);
   --color-element-success-lighter: var(--color-success-5);
   /* Figma color/text/point, warning, color/border/warning, inverse: 배지 글자와 테두리 */
@@ -161,6 +165,8 @@
   --color-element-neutral: var(--color-gray-40);
   --color-element-disabled: var(--color-gray-20);
   --color-element-disabled-on: var(--color-gray-30);
+  /* dark는 Figma 값(gray-90)이 배경(gray-95)과 거의 같아 Toggle 꺼짐 트랙이 보이지 않는다. 같은 계열(element/neutral*)이
+     light 단계를 50 기준으로 뒤집는 규칙(40->60, 80->20)에 맞춰 gray-70으로 둔다. Figma 수정이 필요하다 */
   --color-element-neutral-light: var(--color-gray-30);
   --color-element-white-static: var(--color-gray-0);
   --color-border-disabled: var(--color-gray-20);
@@ -237,7 +243,7 @@
   /* Figma color/border/primary: 칩 선택 테두리 */
   --color-border-primary: var(--color-primary-50);
 
-  /* Figma color/alpha/base0, base100: 태그 목록 펼침 버튼 앞 그라디언트(흰색 투명 -> 흰색) */
+  /* Figma color/alpha/base0, base100. base0은 Tabs·TagList 끝 그라디언트의 시작색이다. 끝색은 옆 버튼 영역과 맞추려 surface-elevated-01을 쓴다(base100은 dark에서 검정) */
   --color-alpha-base0: rgb(255 255 255 / 0);
   --color-alpha-base100: rgb(255 255 255);
   /* 그림자: Figma shadow1(radius 2), shadow2(offset y 4, radius 8) */
@@ -351,5 +357,236 @@
 @media (min-width: 64rem) {
   :root {
     --grid-margin: 5rem; /* 80px */
+  }
+}
+
+/*
+ * 다크모드 전환: 기본은 OS 설정(prefers-color-scheme)을 따르고, html에 data-theme="light" | "dark"를 주면 그것이 우선한다.
+ * 위 @theme에는 light 값만 두고, dark 값은 아래 두 블록에서 같은 내용으로 다시 정의한다(OS 다크용, data-theme="dark"용).
+ * light-dark() 함수를 쓰면 한 곳에 둘 수 있지만 Chrome 123, Safari 17.5, Firefox 120 미만에서 색이 모두 빠져
+ * 구형 브라우저 지원을 위해 이 방식을 쓴다. 두 블록의 값은 항상 같아야 한다.
+ * color-scheme은 브라우저 기본 요소(스크롤바, 폼 컨트롤)를 같은 모드로 그리게 한다.
+ * Figma에 정의가 없어 정한 것: high-contrast 모드는 넣지 않았다. light, dark 값이 같은 토큰은 다시 정의하지 않는다.
+ */
+:root {
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-text-basic: var(--color-gray-5);
+    --color-text-bolder: var(--color-gray-10);
+    --color-text-subtle: var(--color-gray-30);
+    --color-icon-gray: var(--color-gray-10);
+    --color-icon-information: var(--color-info-40);
+    --color-icon-inverse: var(--color-gray-90);
+    --color-border-neutral-light: var(--color-gray-80);
+    --color-border-neutral-darker: var(--color-gray-10);
+    --color-border-info-light: var(--color-info-80);
+    --color-surface-elevated-01: var(--color-gray-95);
+    --color-surface-neutral-subtler: var(--color-gray-90);
+    --color-surface-neutral-subtle: var(--color-gray-80);
+    --color-surface-info-subtler: var(--color-info-90);
+    --color-background-default: var(--color-gray-95);
+    --color-icon-gray-light: var(--color-gray-40);
+    --color-icon-warning: var(--color-warning-40);
+    --color-border-neutral: var(--color-gray-70);
+    --color-border-neutral-dark: var(--color-gray-40);
+    --color-border-secondary-light: var(--color-secondary-80);
+    --color-border-warning-light: var(--color-warning-80);
+    --color-divider-neutral-light: var(--color-gray-90);
+    --color-surface-elevated-02: var(--color-gray-90);
+    --color-surface-warning-subtler: var(--color-warning-90);
+    --color-surface-secondary-subtler: var(--color-secondary-90);
+    --color-element-white: var(--color-gray-95);
+    --color-element-primary: var(--color-primary-50);
+    --color-element-primary-lighter: var(--color-primary-90);
+    --color-element-information-lighter: var(--color-info-95);
+    --color-element-secondary-light: var(--color-secondary-80);
+    --color-element-neutral-border: var(--color-gray-40);
+    --color-element-neutral-lighter: var(--color-gray-95);
+    --color-element-secondary-lighter: var(--color-secondary-90);
+    --color-element-point-lighter: var(--color-point-95);
+    --color-element-danger-lighter: var(--color-danger-95);
+    --color-element-warning-lighter: var(--color-point-95);
+    --color-element-success-lighter: var(--color-success-95);
+    --color-text-point: var(--color-point-40);
+    --color-text-warning: var(--color-warning-40);
+    --color-border-inverse: var(--color-gray-100);
+    --color-element-neutral: var(--color-gray-60);
+    --color-element-disabled: var(--color-gray-80);
+    --color-element-disabled-on: var(--color-gray-70);
+    --color-element-neutral-light: var(--color-gray-70);
+    --color-border-disabled: var(--color-gray-80);
+    --color-text-secondary: var(--color-secondary-40);
+    --color-text-disabled-on: var(--color-gray-60);
+    --color-text-disabled: var(--color-gray-70);
+    --color-button-secondary-fill: var(--color-secondary-95);
+    --color-button-secondary-fill-hover: var(--color-secondary-90);
+    --color-button-secondary-fill-pressed: var(--color-secondary-80);
+    --color-button-secondary-border: var(--color-secondary-80);
+    --color-button-tertiary-fill-hover: var(--color-gray-95);
+    --color-button-tertiary-fill-pressed: var(--color-gray-90);
+    --color-button-tertiary-border: var(--color-gray-70);
+    --color-button-disabled-fill: var(--color-gray-80);
+    --color-button-disabled-border: var(--color-gray-70);
+    --color-button-text-fill-hover: var(--color-secondary-95);
+    --color-button-text-fill-pressed: var(--color-secondary-95);
+    --color-link-default: #256ef4;
+    --color-link-hover: #4c87f6;
+    --color-link-pressed: #86aff9;
+    --color-link-visited: var(--color-primary-40);
+    --color-action-default: var(--color-gray-100);
+    --color-action-primary-hover: var(--color-primary-95);
+    --color-action-primary-pressed: var(--color-primary-90);
+    --color-action-neutral-hover: var(--color-gray-95);
+    --color-action-neutral-pressed: var(--color-gray-90);
+    --color-action-neutral-active: var(--color-gray-5);
+    --color-action-primary-selected: var(--color-primary-95);
+    --color-action-primary-on: var(--color-primary-95);
+    --color-action-primary-on-hover: var(--color-gray-100);
+    --color-input-surface: var(--color-gray-95);
+    --color-input-surface-disabled: var(--color-gray-90);
+    --color-input-surface-gray: var(--color-gray-90);
+    --color-input-border: var(--color-gray-70);
+    --color-input-border-active: var(--color-primary-50);
+    --color-input-border-disabled: var(--color-gray-80);
+    --color-text-danger: var(--color-danger-40);
+    --color-text-success: var(--color-success-40);
+    --color-text-information: var(--color-info-40);
+    --color-icon-primary: var(--color-primary-40);
+    --color-icon-danger: var(--color-danger-40);
+    --color-icon-success: var(--color-success-40);
+    --color-icon-gray-fill: var(--color-gray-70);
+    --color-icon-disabled-on: var(--color-gray-60);
+    --color-text-subtler: var(--color-gray-40);
+    --color-text-primary: var(--color-primary-40);
+    --color-text-basic-inverse: var(--color-gray-90);
+    --color-text-bolder-inverse: var(--color-gray-95);
+    --color-border-primary-light: var(--color-primary-80);
+    --color-alpha-base0: rgb(0 0 0 / 0);
+    --color-alpha-base100: var(--color-gray-100);
+    --color-alpha-shadow1: rgb(0 0 0 / 0.16);
+    --color-alpha-shadow2: rgb(0 0 0 / 0.24);
+    --color-alpha-shadow3: rgb(0 0 0 / 0.4);
+    --color-surface-inverse: var(--color-gray-10);
+    --color-surface-dimmed: rgb(255 255 255 / 0.5);
+    --color-surface-elevated-03: var(--color-gray-80);
+  }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-text-basic: var(--color-gray-5);
+  --color-text-bolder: var(--color-gray-10);
+  --color-text-subtle: var(--color-gray-30);
+  --color-icon-gray: var(--color-gray-10);
+  --color-icon-information: var(--color-info-40);
+  --color-icon-inverse: var(--color-gray-90);
+  --color-border-neutral-light: var(--color-gray-80);
+  --color-border-neutral-darker: var(--color-gray-10);
+  --color-border-info-light: var(--color-info-80);
+  --color-surface-elevated-01: var(--color-gray-95);
+  --color-surface-neutral-subtler: var(--color-gray-90);
+  --color-surface-neutral-subtle: var(--color-gray-80);
+  --color-surface-info-subtler: var(--color-info-90);
+  --color-background-default: var(--color-gray-95);
+  --color-icon-gray-light: var(--color-gray-40);
+  --color-icon-warning: var(--color-warning-40);
+  --color-border-neutral: var(--color-gray-70);
+  --color-border-neutral-dark: var(--color-gray-40);
+  --color-border-secondary-light: var(--color-secondary-80);
+  --color-border-warning-light: var(--color-warning-80);
+  --color-divider-neutral-light: var(--color-gray-90);
+  --color-surface-elevated-02: var(--color-gray-90);
+  --color-surface-warning-subtler: var(--color-warning-90);
+  --color-surface-secondary-subtler: var(--color-secondary-90);
+  --color-element-white: var(--color-gray-95);
+  --color-element-primary: var(--color-primary-50);
+  --color-element-primary-lighter: var(--color-primary-90);
+  --color-element-information-lighter: var(--color-info-95);
+  --color-element-secondary-light: var(--color-secondary-80);
+  --color-element-neutral-border: var(--color-gray-40);
+  --color-element-neutral-lighter: var(--color-gray-95);
+  --color-element-secondary-lighter: var(--color-secondary-90);
+  --color-element-point-lighter: var(--color-point-95);
+  --color-element-danger-lighter: var(--color-danger-95);
+  --color-element-warning-lighter: var(--color-point-95);
+  --color-element-success-lighter: var(--color-success-95);
+  --color-text-point: var(--color-point-40);
+  --color-text-warning: var(--color-warning-40);
+  --color-border-inverse: var(--color-gray-100);
+  --color-element-neutral: var(--color-gray-60);
+  --color-element-disabled: var(--color-gray-80);
+  --color-element-disabled-on: var(--color-gray-70);
+  --color-element-neutral-light: var(--color-gray-70);
+  --color-border-disabled: var(--color-gray-80);
+  --color-text-secondary: var(--color-secondary-40);
+  --color-text-disabled-on: var(--color-gray-60);
+  --color-text-disabled: var(--color-gray-70);
+  --color-button-secondary-fill: var(--color-secondary-95);
+  --color-button-secondary-fill-hover: var(--color-secondary-90);
+  --color-button-secondary-fill-pressed: var(--color-secondary-80);
+  --color-button-secondary-border: var(--color-secondary-80);
+  --color-button-tertiary-fill-hover: var(--color-gray-95);
+  --color-button-tertiary-fill-pressed: var(--color-gray-90);
+  --color-button-tertiary-border: var(--color-gray-70);
+  --color-button-disabled-fill: var(--color-gray-80);
+  --color-button-disabled-border: var(--color-gray-70);
+  --color-button-text-fill-hover: var(--color-secondary-95);
+  --color-button-text-fill-pressed: var(--color-secondary-95);
+  --color-link-default: #256ef4;
+  --color-link-hover: #4c87f6;
+  --color-link-pressed: #86aff9;
+  --color-link-visited: var(--color-primary-40);
+  --color-action-default: var(--color-gray-100);
+  --color-action-primary-hover: var(--color-primary-95);
+  --color-action-primary-pressed: var(--color-primary-90);
+  --color-action-neutral-hover: var(--color-gray-95);
+  --color-action-neutral-pressed: var(--color-gray-90);
+  --color-action-neutral-active: var(--color-gray-5);
+  --color-action-primary-selected: var(--color-primary-95);
+  --color-action-primary-on: var(--color-primary-95);
+  --color-action-primary-on-hover: var(--color-gray-100);
+  --color-input-surface: var(--color-gray-95);
+  --color-input-surface-disabled: var(--color-gray-90);
+  --color-input-surface-gray: var(--color-gray-90);
+  --color-input-border: var(--color-gray-70);
+  --color-input-border-active: var(--color-primary-50);
+  --color-input-border-disabled: var(--color-gray-80);
+  --color-text-danger: var(--color-danger-40);
+  --color-text-success: var(--color-success-40);
+  --color-text-information: var(--color-info-40);
+  --color-icon-primary: var(--color-primary-40);
+  --color-icon-danger: var(--color-danger-40);
+  --color-icon-success: var(--color-success-40);
+  --color-icon-gray-fill: var(--color-gray-70);
+  --color-icon-disabled-on: var(--color-gray-60);
+  --color-text-subtler: var(--color-gray-40);
+  --color-text-primary: var(--color-primary-40);
+  --color-text-basic-inverse: var(--color-gray-90);
+  --color-text-bolder-inverse: var(--color-gray-95);
+  --color-border-primary-light: var(--color-primary-80);
+  --color-alpha-base0: rgb(0 0 0 / 0);
+  --color-alpha-base100: var(--color-gray-100);
+  --color-alpha-shadow1: rgb(0 0 0 / 0.16);
+  --color-alpha-shadow2: rgb(0 0 0 / 0.24);
+  --color-alpha-shadow3: rgb(0 0 0 / 0.4);
+  --color-surface-inverse: var(--color-gray-10);
+  --color-surface-dimmed: rgb(255 255 255 / 0.5);
+  --color-surface-elevated-03: var(--color-gray-80);
+}
+
+/* Tailwind dark: 변형도 같은 규칙을 따른다(html의 data-theme가 우선, 없으면 OS 설정). 토큰이 위 블록에서 바뀌므로 컴포넌트에는
+   필요 없고, 토큰으로 안 되는 경우를 위해 앱에 열어 둔다. color-scheme과 같게 html(:root)의 data-theme만 본다. */
+@custom-variant dark {
+  &:where(:root[data-theme="dark"], :root[data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:not(:root[data-theme="light"], :root[data-theme="light"] *)) {
+      @slot;
+    }
   }
 }

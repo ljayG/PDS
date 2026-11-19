@@ -44,6 +44,33 @@ function nameIconData(code: string): string {
 // Navigation: 화면이나 구역 사이를 오감(탭 포함) / Data Display: 정보를 보여 줌
 // Feedback: 상태와 결과를 알림 / Overlay: 화면 위에 덮어 띄움(알럿 포함) / Samples: Figma 샘플 화면
 const preview: Preview = {
+  // 툴바의 테마 전환. html의 data-theme를 바꿔 토큰의 light-dark() 값을 고른다(theme.css의 color-scheme 규칙).
+  // "system"이면 data-theme를 지워 OS 설정을 따른다.
+  globalTypes: {
+    theme: {
+      description: "색 모드",
+      defaultValue: "light",
+      toolbar: {
+        title: "Theme",
+        icon: "mirror",
+        items: [
+          { value: "light", title: "Light", icon: "sun" },
+          { value: "dark", title: "Dark", icon: "moon" },
+          { value: "system", title: "System(OS 설정)", icon: "browser" },
+        ],
+        dynamicTitle: true,
+      },
+    },
+  },
+  decorators: [
+    (Story, context) => {
+      const theme = context.globals.theme as string;
+      const root = document.documentElement;
+      if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+      else delete root.dataset.theme;
+      return Story();
+    },
+  ],
   parameters: {
     docs: {
       source: { transform: nameIconData },

@@ -151,7 +151,8 @@ export function TagList({
         >
           <span
             aria-hidden="true"
-            className="h-full w-6 bg-linear-to-r from-alpha-base0 from-27% to-alpha-base100"
+            // 끝 색은 옆 버튼 영역 배경과 같아야 이어진다(alpha-base100은 다크모드에서 검정).
+            className="h-full w-6 bg-linear-to-r from-alpha-base0 from-27% to-surface-elevated-01"
           />
           <span className="flex h-full items-center bg-surface-elevated-01 pr-2">
             <ButtonIcon
