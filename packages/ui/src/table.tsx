@@ -1,6 +1,8 @@
 "use client";
 
 import { createContext, useContext } from "react";
+import { arrowSortBoth } from "@acme/icons";
+import { Icon } from "./icon";
 
 export type TableHeaderType = "primary" | "secondary" | "tertiary";
 export type TableSize = "medium" | "small";
@@ -157,8 +159,8 @@ const headerTypes: Record<
 // 스크롤된 내용과 구분되도록 오른쪽 선을 둔다.
 const stickyClass = "sticky left-0 z-10";
 
-// Figma 정의가 없어 정한 것: 정렬 아이콘은 에셋을 받지 않아 위아래 화살표를 직접 그렸고,
-// 정렬된 방향만 보라(icon-primary), 나머지는 회색(icon-gray-light)이다.
+// 정렬 아이콘은 Figma icon/arrow-sort-both(위아래 한 덩어리)를 한 색으로 쓴다.
+// Figma 정의가 없어 정한 것: 정렬된 열은 보라(icon-primary), 정렬 안 된 열은 회색(icon-gray-light). 방향은 aria-sort로 알린다.
 function SortIcon({
   sort,
   className,
@@ -166,25 +168,8 @@ function SortIcon({
   sort: TableSort;
   className: string;
 }): React.JSX.Element {
-  const up =
-    sort === "ascending" ? "text-icon-primary" : "text-icon-gray-light";
-  const down =
-    sort === "descending" ? "text-icon-primary" : "text-icon-gray-light";
-  return (
-    <svg
-      aria-hidden="true"
-      className={`shrink-0 ${className}`}
-      fill="none"
-      viewBox="0 0 16 16"
-    >
-      <path className={up} d="M8 2.5 11.5 6.5H4.5L8 2.5Z" fill="currentColor" />
-      <path
-        className={down}
-        d="M8 13.5 4.5 9.5H11.5L8 13.5Z"
-        fill="currentColor"
-      />
-    </svg>
-  );
+  const color = sort === "none" ? "text-icon-gray-light" : "text-icon-primary";
+  return <Icon className={`shrink-0 ${className} ${color}`} icon={arrowSortBoth} />;
 }
 
 export interface TableHeaderCellProps

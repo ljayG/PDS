@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
-import { close } from "@acme/icons";
-import { IconPaths } from "./icon-paths";
+import { xSmall, type IconSize } from "@acme/icons";
+import { Icon } from "./icon";
 
 export type TagSize = "large" | "medium" | "small";
 
@@ -12,7 +12,6 @@ export type TagSize = "large" | "medium" | "small";
 // Figma 정의가 없어 정한 것:
 // - 삭제 버튼이 없으면 오른쪽 여백을 왼쪽과 같게 한다(Figma는 x 자리를 뺀 좁은 오른쪽 여백만 있다).
 // - small은 Figma 세로 padding(8px)이 높이(24px)보다 커서 세로 padding 없이 높이로 맞춘다.
-// - x 아이콘은 에셋 대신 바텀시트 닫기 아이콘과 같은 모양을 쓴다. Figma x_small처럼 글리프가 박스의 약 45%가 되게 viewBox를 넓혔다.
 const sortingBase =
   "inline-flex shrink-0 items-center gap-0.5 whitespace-nowrap rounded-full border " +
   "border-border-neutral-light bg-action-default text-text-basic transition-colors duration-200";
@@ -21,26 +20,15 @@ const sortingInteractive =
   "hover:border-transparent hover:bg-action-neutral-hover " +
   "active:border-transparent active:bg-action-neutral-pressed";
 
+// 삭제(x)는 Figma icon/x_small을 칸 크기(18/16/14)로 줄여 쓴다.
 const sortingSizes: Record<
   TagSize,
-  { box: string; withDelete: string; withoutDelete: string; icon: string }
+  { box: string; withDelete: string; withoutDelete: string; icon: IconSize }
 > = {
-  large: { box: "h-10 pl-4 text-label-medium", withDelete: "pr-2.5", withoutDelete: "pr-4", icon: "size-4.5" },
-  medium: { box: "h-8 pl-3 text-label-small", withDelete: "pr-2", withoutDelete: "pr-3", icon: "size-4" },
-  small: { box: "h-6 pl-2 text-label-xsmall", withDelete: "pr-1", withoutDelete: "pr-2", icon: "size-3.5" },
+  large: { box: "h-10 pl-4 text-label-medium", withDelete: "pr-2.5", withoutDelete: "pr-4", icon: 18 },
+  medium: { box: "h-8 pl-3 text-label-small", withDelete: "pr-2", withoutDelete: "pr-3", icon: 16 },
+  small: { box: "h-6 pl-2 text-label-xsmall", withDelete: "pr-1", withoutDelete: "pr-2", icon: 14 },
 };
-
-// 삭제(x)는 칸(18/16/14) 안에 close를 2/3 크기로 그린다. Icon은 viewBox 여백을 바꿀 수 없어 여기서 직접 그린다.
-// Figma의 작은 x 아이콘(icon/x_small, x_medium)을 확보하면 그것으로 바꾼다.
-const deletePaths = close[24]?.paths ?? [];
-
-function DeleteIcon({ className }: { className: string }): React.JSX.Element {
-  return (
-    <svg aria-hidden="true" className={className} fill="none" viewBox="-6 -6 36 36">
-      <IconPaths paths={deletePaths} />
-    </svg>
-  );
-}
 
 export interface TagSortingProps {
   /** 태그 글자. 삭제 버튼의 접근 가능한 이름(예: "환율 삭제")에도 쓰인다. */
@@ -93,7 +81,7 @@ export function TagSorting({
           onClick={onDelete}
           type="button"
         >
-          <DeleteIcon className={style.icon} />
+          <Icon icon={xSmall} size={style.icon} />
         </button>
       ) : null}
     </span>
