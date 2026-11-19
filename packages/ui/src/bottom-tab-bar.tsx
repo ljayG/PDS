@@ -7,27 +7,31 @@ export interface BottomTabBarProps {
   /** 내비게이션의 이름(예: "주 메뉴"). 화면에 제목이 있으면 대신 aria-labelledby를 쓴다. */
   "aria-label"?: string;
   "aria-labelledby"?: string;
-  /** 여백, 배치(예: 화면 하단 고정 `fixed inset-x-0 bottom-0`) 같은 레이아웃용이다. */
+  /** 화면 하단에 고정한다. 기본 true. 다른 레이아웃 안에 그대로 두려면 false. */
+  fixed?: boolean;
+  /** 여백 같은 레이아웃용이다. */
   className?: string;
 }
 
 /**
  * 화면 맨 아래에서 앱의 주요 메뉴로 이동하는 내비게이션(Figma bottom_tap_bar).
  * 항목은 링크(`BottomTabLink`)이고 지금 보고 있는 페이지는 `current`로 표시한다.
- * 화면 하단 고정은 쓰는 쪽이 className으로 정한다. 아래에는 홈 인디케이터를 피하는 safe area 여백이 붙는다
- * (iOS에서 쓰려면 viewport 메타에 `viewport-fit=cover`가 필요하다).
+ * 기본으로 화면 하단에 고정된다. 바가 본문 끝을 가리지 않도록 본문 아래에 바 높이(72px)와
+ * `env(safe-area-inset-bottom)`만큼 여백을 둔다.
+ * 바 아래에는 홈 인디케이터를 피하는 safe area 여백이 붙는다(iOS에서 쓰려면 viewport 메타에 `viewport-fit=cover`가 필요하다).
  */
 export function BottomTabBar({
   children,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
+  fixed = true,
   className,
 }: BottomTabBarProps): React.JSX.Element {
   return (
     <nav
       aria-label={ariaLabel}
       aria-labelledby={ariaLabelledby}
-      className={[base, className].filter(Boolean).join(" ")}
+      className={[base, fixed ? fixedClass : "", className].filter(Boolean).join(" ")}
     >
       <ul className="flex">{children}</ul>
     </nav>
@@ -44,7 +48,9 @@ export function BottomTabBar({
 // - hover, pressed 배경은 모든 항목에 주고, 글자·아이콘 색은 선택 여부를 따른다(Tabs와 같다).
 // - 라벨이 길면 한 줄로 말줄임한다. 아이콘 모양은 바꾸지 않고 색만 바꾼다(Figma와 같다).
 // - 포커스는 브라우저 기본 링을 쓴다. disabled, 배지는 Figma에 정의가 없어 만들지 않았다.
+// - 하단 고정의 z-index는 10. Select 계열 드롭다운(z-20)보다 아래, Modal·BottomSheet·토스트는 top layer라 항상 위다.
 const base = "bg-surface-elevated-01 pb-[env(safe-area-inset-bottom)]";
+const fixedClass = "fixed inset-x-0 bottom-0 z-10";
 
 const link =
   "flex h-18 flex-col items-center justify-center gap-1 rounded-max px-1 text-label-small " +

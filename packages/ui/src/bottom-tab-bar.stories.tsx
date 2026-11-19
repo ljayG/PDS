@@ -36,10 +36,10 @@ const menus = [
 ];
 
 // 스토리에서는 실제로 이동하지 않도록 기본 동작을 막고 current만 바꾼다.
-function Bar({ count = 5 }: { count?: number }): React.JSX.Element {
+function Bar({ count = 5, fixed = false }: { count?: number; fixed?: boolean }): React.JSX.Element {
   const [current, setCurrent] = useState("home");
   return (
-    <BottomTabBar aria-label="주 메뉴">
+    <BottomTabBar aria-label="주 메뉴" fixed={fixed}>
       {menus.slice(0, count).map((item) => (
         <BottomTabLink
           current={item.value === current}
@@ -58,7 +58,7 @@ function Bar({ count = 5 }: { count?: number }): React.JSX.Element {
   );
 }
 
-// 메뉴 5개(Figma 최대 개수). 누르면 선택이 바뀐다.
+// 메뉴 5개(Figma 최대 개수). 누르면 선택이 바뀐다. 스토리 안에서 보이도록 fixed={false}로 둔다.
 export const Default: Story = {
   render: () => <Bar />,
 };
@@ -68,17 +68,17 @@ export const ThreeItems: Story = {
   render: () => <Bar count={3} />,
 };
 
-// 화면 하단 고정 배치 예시(Figma 샘플 390x844). 실제 화면에서는 className="fixed inset-x-0 bottom-0"처럼 준다.
+// 기본값(하단 고정) 예시. 바깥 틀에 transform을 주어 fixed가 화면 대신 이 틀(390x600)의 하단에 붙게 했다.
+// 본문을 스크롤해도 바는 그대로이고, 본문 아래 여백(pb-18, 바 높이)으로 마지막 내용이 가려지지 않는다.
 export const InScreen: Story = {
   render: () => (
-    <div className="relative h-150 overflow-hidden border border-border-neutral-light">
-      <div className="flex flex-col gap-5 p-5 pb-24">
-        <div className="h-40 rounded-large bg-surface-neutral-subtler" />
-        <div className="h-40 rounded-large bg-surface-neutral-subtler" />
+    <div className="h-150 transform-gpu overflow-hidden border border-border-neutral-light">
+      <div className="flex h-full flex-col gap-5 overflow-y-auto p-5 pb-18">
+        {["1", "2", "3", "4"].map((key) => (
+          <div className="h-40 shrink-0 rounded-large bg-surface-neutral-subtler" key={key} />
+        ))}
       </div>
-      <div className="absolute inset-x-0 bottom-0">
-        <Bar />
-      </div>
+      <Bar fixed />
     </div>
   ),
 };
