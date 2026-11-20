@@ -15,7 +15,8 @@
     "@acme/tokens": "workspace:^",
     "@acme/ui": "workspace:*",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "react-dom": "^18.2.0",
+    "swiper": "14.4.0"
   },
   "devDependencies": {
     "@repo/eslint-config": "workspace:*",

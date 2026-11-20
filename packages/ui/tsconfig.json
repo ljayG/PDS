@@ -3,6 +3,8 @@
   "include": ["."],
   "exclude": ["dist", "build", "node_modules"],
   "compilerOptions": {
-    "strictNullChecks": true
+    "strictNullChecks": true,
+    // swiper 타입은 루트에 올라온 @types/react(19, apps/web용)를 찾아 이 패키지의 18과 충돌한다. 이 패키지 것으로 고정한다.
+    "paths": { "react": ["./node_modules/@types/react"] }
   }
 }

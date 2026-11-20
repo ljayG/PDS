@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/react";
 import * as icons from "@acme/icons";
+import "swiper/css";
 import "./preview.css";
 
 // 소스 보기(Show code)는 렌더된 요소를 JSX로 다시 쓰므로 `<Icon icon={search} />`의 변수 이름이 사라지고

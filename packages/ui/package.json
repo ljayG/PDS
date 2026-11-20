@@ -219,6 +219,16 @@
       "import": "./dist/progress-bar.mjs",
       "require": "./dist/progress-bar.js"
     },
+    "./indicator": {
+      "types": "./src/indicator.tsx",
+      "import": "./dist/indicator.mjs",
+      "require": "./dist/indicator.js"
+    },
+    "./carousel": {
+      "types": "./src/carousel.tsx",
+      "import": "./dist/carousel.mjs",
+      "require": "./dist/carousel.js"
+    },
     "./icon": {
       "types": "./src/icon.tsx",
       "import": "./dist/icon.mjs",
@@ -242,6 +252,7 @@
     "@types/react": "^18.2.61",
     "@types/react-dom": "^18.2.19",
     "eslint": "^8.57.0",
+    "swiper": "14.4.0",
     "tsup": "^8.0.2",
     "typescript": "5.5.4"
   },
@@ -249,6 +260,7 @@
     "access": "public"
   },
   "peerDependencies": {
-    "react": "^18.2.0 || ^19.0.0"
+    "react": "^18.2.0 || ^19.0.0",
+    "swiper": "^14.4.0"
   }
 }
