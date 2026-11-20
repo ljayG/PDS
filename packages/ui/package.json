@@ -199,6 +199,11 @@
       "import": "./dist/tooltip.mjs",
       "require": "./dist/tooltip.js"
     },
+    "./popover": {
+      "types": "./src/popover.tsx",
+      "import": "./dist/popover.mjs",
+      "require": "./dist/popover.js"
+    },
     "./icon": {
       "types": "./src/icon.tsx",
       "import": "./dist/icon.mjs",
