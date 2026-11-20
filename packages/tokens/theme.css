@@ -140,6 +140,7 @@
   --color-surface-secondary-subtler: var(--color-secondary-5);
   --color-element-white: var(--color-gray-0);
   --color-element-primary: var(--color-primary-60);
+  --color-element-primary-light: var(--color-primary-10);
   /* Figma color/element/primary-lighter, information-lighter: 배지(solid-pastel) 배경 */
   --color-element-primary-lighter: var(--color-primary-5);
   --color-element-information-lighter: var(--color-info-5);
@@ -337,6 +338,32 @@
   --radius-avatar-large: 1.25rem; /* 20px */
   --radius-avatar-xlarge: 1.5rem; /* 24px */
   --radius-full: 1000px;
+
+  /* 모션: Spinner. Figma에 모션 정의가 없어 참고 로딩바(회전 2초 + 1.5초마다 호가 점에서 약 72%까지 늘었다 줄어듦)를 따랐다.
+     stretch 값은 반지름 21(48px 기준 viewBox) 원의 둘레 132 기준이고, 끝에서 한 바퀴 이동해 다음 주기와 이어진다 */
+  --animate-spinner-rotate: spinner-rotate 2s linear infinite;
+  --animate-spinner-stretch: spinner-stretch 1.5s ease-in-out infinite;
+
+  @keyframes spinner-rotate {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes spinner-stretch {
+    0% {
+      stroke-dasharray: 1.05 210;
+      stroke-dashoffset: 0;
+    }
+    50% {
+      stroke-dasharray: 94.5 210;
+      stroke-dashoffset: -36.75;
+    }
+    100% {
+      stroke-dasharray: 1.05 210;
+      stroke-dashoffset: -130.2;
+    }
+  }
 }
 
 /*
@@ -409,6 +436,7 @@
     --color-surface-secondary-subtler: var(--color-secondary-90);
     --color-element-white: var(--color-gray-95);
     --color-element-primary: var(--color-primary-50);
+    --color-element-primary-light: var(--color-primary-80);
     --color-element-primary-lighter: var(--color-primary-90);
     --color-element-information-lighter: var(--color-info-95);
     --color-element-secondary-light: var(--color-secondary-80);
@@ -516,6 +544,7 @@
   --color-surface-secondary-subtler: var(--color-secondary-90);
   --color-element-white: var(--color-gray-95);
   --color-element-primary: var(--color-primary-50);
+  --color-element-primary-light: var(--color-primary-80);
   --color-element-primary-lighter: var(--color-primary-90);
   --color-element-information-lighter: var(--color-info-95);
   --color-element-secondary-light: var(--color-secondary-80);
