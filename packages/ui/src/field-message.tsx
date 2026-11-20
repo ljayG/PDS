@@ -1,4 +1,5 @@
-// TextField, Textarea, Select, TextFieldSelect, SearchBar가 함께 쓰는 입력 필드 공용 조각. exports에 등록하지 않는 내부 모듈이다.
+// TextField, Textarea, Select, TextFieldSelect, SearchBar, DatePicker, TextFieldMulti가 함께 쓰는 입력 필드 공용 조각.
+// 상태 아이콘과 메시지(StatusIcon, FieldMessage)는 Alert도 쓴다. exports에 등록하지 않는 내부 모듈이다.
 
 /** mousedown 기본 동작을 막아 지금 포커스(입력, 셀렉트 트리거)를 유지한다. 누른 요소 때문에 blur가 생기지 않게 할 때 쓴다. */
 export const keepFocus = (event: React.MouseEvent): void => {
@@ -85,8 +86,23 @@ const glyphs: Record<Exclude<MessageKind, "hint">, string> = {
     "M9.16861 4.22632C9.4118 4.39251 9.47424 4.72437 9.30805 4.96757L6.57472 8.96757C6.48519 9.09859 6.34197 9.18293 6.18397 9.19769C6.02597 9.21245 5.86961 9.15608 5.75737 9.04391L4.08966 7.37724C3.88132 7.16903 3.88121 6.83134 4.08943 6.62299C4.29764 6.41465 4.63533 6.41454 4.84367 6.62276L6.0567 7.83503L8.42736 4.36577C8.59355 4.12257 8.92541 4.06014 9.16861 4.22632Z",
 };
 
-// 상태 아이콘(16px 영역에 13.33px 원). 원 색은 text 색, 안쪽 기호는 흰색이다.
-function StatusIcon({ kind }: { kind: MessageKind }): React.JSX.Element {
+// Figma icon/system-warning(24 기준): 둥근 삼각형과 그 안의 흰 느낌표.
+const warningShape = "M11.1704 2.49351C11.5391 1.8355 12.4609 1.8355 12.8296 2.49351L22.3702 19.5195C22.7389 20.1775 22.278 21 21.5406 21H2.45939C1.72195 21 1.26105 20.1775 1.62977 19.5195L11.1704 2.49351Z";
+const warningGlyph = "M12.5 16C12.7761 16 13 16.2239 13 16.5V17.5C13 17.7761 12.7761 18 12.5 18H11.5C11.2239 18 11 17.7761 11 17.5V16.5C11 16.2239 11.2239 16 11.5 16H12.5ZM12.5 8C12.7761 8 13 8.22386 13 8.5V14.5C13 14.7761 12.7761 15 12.5 15H11.5C11.2239 15 11 14.7761 11 14.5V8.5C11 8.22386 11.2239 8 11.5 8H12.5Z";
+
+/** 상태 종류. 입력 필드 메시지(MessageKind)에 Alert의 warning을 더했다. */
+type StatusKind = MessageKind | "warning";
+
+/** 상태 아이콘(16px 영역에 13.33px 원). 원 색은 상태 색, 안쪽 기호는 흰색이다. warning은 삼각형이다. FieldMessage, Alert가 쓴다. */
+export function StatusIcon({ kind }: { kind: StatusKind }): React.JSX.Element {
+  if (kind === "warning") {
+    return (
+      <svg aria-hidden="true" className="size-4 shrink-0 text-icon-warning" fill="none" viewBox="0 0 24 24">
+        <path d={warningShape} fill="currentColor" />
+        <path className="fill-icon-inverse" d={warningGlyph} />
+      </svg>
+    );
+  }
   return (
     <svg
       aria-hidden="true"
@@ -125,16 +141,18 @@ function StatusIcon({ kind }: { kind: MessageKind }): React.JSX.Element {
   );
 }
 
-/** 상태 아이콘과 메시지 한 줄. */
+/** 상태 아이콘과 메시지 한 줄. 입력 필드(aria-describedby용 id)와 Alert inline(role)이 쓴다. */
 export function FieldMessage({
   id,
   kind,
   text,
+  role,
   className,
 }: {
-  id: string;
+  id?: string;
   kind: MessageKind;
-  text: string;
+  text: React.ReactNode;
+  role?: "alert" | "status";
   className?: string;
 }): React.JSX.Element {
   return (
@@ -147,6 +165,7 @@ export function FieldMessage({
         .filter(Boolean)
         .join(" ")}
       id={id}
+      role={role}
     >
       <span className="flex items-center pt-0.5">
         <StatusIcon kind={kind} />

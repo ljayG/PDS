@@ -204,6 +204,11 @@
       "import": "./dist/popover.mjs",
       "require": "./dist/popover.js"
     },
+    "./alert": {
+      "types": "./src/alert.tsx",
+      "import": "./dist/alert.mjs",
+      "require": "./dist/alert.js"
+    },
     "./icon": {
       "types": "./src/icon.tsx",
       "import": "./dist/icon.mjs",
