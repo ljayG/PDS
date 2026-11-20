@@ -42,6 +42,7 @@ export default defineConfig((options) => ({
     "src/breadcrumb.tsx",
     "src/tooltip.tsx",
     "src/popover.tsx",
+    "src/alert.tsx",
     "src/icon.tsx",
   ],
   format: ["cjs", "esm"],
