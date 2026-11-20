@@ -11,7 +11,7 @@ import { TextFieldSelect } from "./text-field-select";
 
 // 드롭다운 목록이 overflow가 막힌 부모 안에서 잘리지 않는지 확인하는 재현 스토리.
 // 목록은 Popover API로 top layer에 열린다(select-popup.tsx useTopLayerList). 미지원 브라우저에서는 여기서 잘린다.
-// 바깥 상자를 스크롤하거나 창 크기를 바꾸면 목록이 닫히고, 목록 안 스크롤은 그대로다.
+// 바깥 상자를 스크롤하거나 창 크기를 바꾸면 목록이 트리거를 따라가고, 트리거 끝이 상자나 화면 밖으로 나가면 닫힌다.
 
 const options = Array.from({ length: 8 }, (_, i) => ({ value: String(i + 1), label: `옵션 ${i + 1}` }));
 const countryCodes = [
@@ -53,7 +53,7 @@ export const OverflowHiddenStrictMode: Story = {
   ),
 };
 
-// 상자 안 내용이 넘쳐 상자가 스크롤된다. 목록을 연 채 상자를 스크롤하면 닫힌다.
+// 상자 안 내용이 넘쳐 상자가 스크롤된다. 목록을 연 채 상자를 스크롤하면 따라가고, 트리거가 상자 밖으로 나가면 닫힌다.
 export const OverflowAuto: Story = {
   render: () => (
     <div className={`h-36 overflow-y-auto ${clipBox}`}>

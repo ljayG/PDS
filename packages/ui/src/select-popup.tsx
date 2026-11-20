@@ -88,8 +88,15 @@ export function useListPlacement(
 /**
  * Select, TextFieldSelect, Calendar 년·월의 드롭다운 목록을 `popover="manual"`로 top layer에 올린다.
  * overflow가 막힌 부모(Modal 패널, 시트 본문, Accordion, Table 등)나 transform 조상에 잘리지 않고 Modal 위에도 그려진다.
- * 위치와 너비는 `anchorRef` 박스 기준 fixed 좌표다. 겹침 없이 바로 아래에 열고, 아래 공간이 모자라고 위가 더 넓으면 위에 연다.
- * 열린 동안 목록 바깥이 스크롤되거나 창 크기가 바뀌면 좌표가 어긋나므로 닫는다(목록 안 스크롤은 그대로).
+ * 위치와 너비는 `anchorRef` 박스 기준이다. 겹침 없이 바로 아래에 열고, 아래 공간이 모자라고 위가 더 넓으면 위에 연다.
+ * 스크롤할 때 목록이 트리거를 따라간다. JS로 좌표를 고치면 스크롤보다 한 프레임 늦어 흔들리므로 브라우저가 붙이게 한다.
+ * - 목록은 문서 좌표(absolute, top layer의 기준은 문서 처음)라 페이지 스크롤은 브라우저가 함께 옮긴다.
+ * - 스크롤 상자 안의 스크롤: CSS anchor positioning을 지원하면(Chrome·Edge 125+, Safari 26+) 트리거에 anchor-name을 달아
+ *   브라우저가 붙인다. 아니면 JS로 다시 잰다(이때는 조금 흔들릴 수 있다).
+ * 위·아래 방향은 연 순간 정하고 닫힐 때까지 유지한다(항목 수가 바뀌어도).
+ * 트리거의 목록이 붙는 쪽 끝(위·아래)이 화면이나 스크롤 박스(Modal 본문 등) 안쪽 밖으로 나가거나,
+ * 트리거가 가로로 완전히 밖으로 나가면 닫는다. top layer라 그대로 두면 고정 헤더나 Modal 머리 위에 목록만 떠 있게 된다.
+ * 처음 열 때는 검사하지 않는다(처음부터 잘린 트리거도 예전처럼 열린다).
  * Popover API가 없는 브라우저에서는 아무것도 하지 않아 기존 absolute 배치(listPlacement)로 열린다. 이때는 overflow 부모 안에서 잘린다.
  * popover 속성은 여기서 붙인다. React 18 타입에 없고, 미지원 브라우저에서 붙이지 않기 위해서다.
  */
@@ -98,45 +105,111 @@ function useTopLayerList(
   listRef: React.RefObject<HTMLElement>,
   anchorRef: React.RefObject<HTMLElement>,
   itemCount: number,
+  baseId: string,
   onDismiss: () => void,
 ): void {
   const dismissRef = useRef(onDismiss);
   dismissRef.current = onDismiss;
+  // 연 순간 정한 방향(위면 true). 닫히면 비운다.
+  const aboveRef = useRef<boolean | null>(null);
   useLayoutEffect(() => {
     const list = listRef.current;
     const anchor = anchorRef.current;
+    if (!open) aboveRef.current = null;
     if (!open || !list || !anchor || !("showPopover" in list)) return;
+
+    // 트리거를 자르는 스크롤 박스(overflow가 visible이 아닌 조상)를 열 때 한 번 모은다. html, body는 화면으로 대신 본다.
+    // top layer(Modal dialog 등)나 fixed 조상에서 멈춘다. 그 위의 조상은 트리거를 자르지 않는다.
+    // 그런 조상이 있으면 트리거는 페이지 스크롤에 움직이지 않으므로 목록도 화면 좌표(fixed)로 둔다.
+    const clips: Element[] = [];
+    let fixedContext = false;
+    for (let node = anchor.parentElement; node && node !== document.body; node = node.parentElement) {
+      const style = getComputedStyle(node);
+      if (style.overflowX !== "visible" || style.overflowY !== "visible") clips.push(node);
+      if (style.position === "fixed" || node.matches(":modal, :popover-open")) {
+        fixedContext = true;
+        break;
+      }
+    }
+    // 목록이 붙는 쪽 끝이 영역(테두리·스크롤바를 뺀 안쪽) 밖이거나, 가로로 완전히 밖이면 가려진 것으로 본다.
+    const hidden = (box: DOMRect, above: boolean): boolean => {
+      const edge = above ? box.top : box.bottom;
+      const outside = (top: number, left: number, height: number, width: number): boolean =>
+        edge < top || edge > top + height || box.right < left || box.left > left + width;
+      const root = document.documentElement;
+      return (
+        outside(0, 0, root.clientHeight, root.clientWidth) ||
+        clips.some((clip) => {
+          const rect = clip.getBoundingClientRect();
+          return outside(rect.top + clip.clientTop, rect.left + clip.clientLeft, clip.clientHeight, clip.clientWidth);
+        })
+      );
+    };
+
+    const box = anchor.getBoundingClientRect();
+    const firstOpen = aboveRef.current === null;
+    // 항목 수가 바뀌어 다시 실행될 때는 열린 동안이므로, 목록과 트리거를 건드리기 전에 가려졌는지 검사한다.
+    if (!firstOpen && hidden(box, aboveRef.current === true)) {
+      dismissRef.current();
+      return;
+    }
+
     list.setAttribute("popover", "manual");
     if (!list.matches(":popover-open")) list.showPopover();
     // UA의 popover 기본값(inset 0, margin auto)을 덮는다. border, padding, 배경은 listBase 클래스가 정한다.
-    const box = anchor.getBoundingClientRect();
-    Object.assign(list.style, {
-      position: "fixed",
-      margin: "0",
-      left: `${box.left}px`,
-      right: "auto",
-      width: `${box.width}px`,
-    });
-    const viewHeight = document.documentElement.clientHeight;
-    const below = viewHeight - box.bottom;
-    const above = list.offsetHeight > below && box.top > below;
-    list.style.top = above ? "auto" : `${box.bottom}px`;
-    list.style.bottom = above ? `${viewHeight - box.top}px` : "auto";
+    Object.assign(list.style, { position: fixedContext ? "fixed" : "absolute", margin: "0", right: "auto" });
+    // anchor-name은 문서 안에서 겹치면 안 되므로 목록의 id(useId)로 만든다. ident에 못 쓰는 글자(:)는 뺀다.
+    const anchored = CSS.supports("anchor-name: --a") && CSS.supports("width: anchor-size(width)");
+    const name = `--pds-select-${baseId.replace(/[^\w-]/g, "")}`;
+    if (anchored) {
+      anchor.style.setProperty("anchor-name", name);
+      list.style.setProperty("position-anchor", name);
+      Object.assign(list.style, { left: "anchor(left)", width: "anchor-size(width)" });
+    }
 
-    const onScroll = (event: Event): void => {
-      if (!list.contains(event.target as Node)) dismissRef.current();
+    const apply = (next: DOMRect, above: boolean): void => {
+      if (anchored) {
+        list.style.top = above ? "auto" : "anchor(bottom)";
+        list.style.bottom = above ? "anchor(top)" : "auto";
+        return;
+      }
+      // 문서 좌표(fixed면 화면 좌표). 위로 열 때의 bottom은 기준 상자(화면 높이) 아래 끝에서 잰다.
+      const scrollX = fixedContext ? 0 : window.scrollX;
+      const scrollY = fixedContext ? 0 : window.scrollY;
+      list.style.left = `${next.left + scrollX}px`;
+      list.style.width = `${next.width}px`;
+      list.style.top = above ? "auto" : `${next.bottom + scrollY}px`;
+      list.style.bottom = above ? `${document.documentElement.clientHeight - next.top - scrollY}px` : "auto";
     };
-    const onResize = (): void => {
-      dismissRef.current();
+
+    if (firstOpen) {
+      // 폭을 먼저 맞춘 뒤 목록 높이를 재서 방향을 정한다.
+      apply(box, false);
+      const below = document.documentElement.clientHeight - box.bottom;
+      aboveRef.current = list.offsetHeight > below && box.top > below;
+    }
+    const above = aboveRef.current === true;
+    apply(box, above);
+
+    const follow = (): void => {
+      const next = anchor.getBoundingClientRect();
+      if (hidden(next, above)) dismissRef.current();
+      else if (!anchored) apply(next, above);
+    };
+    const onScroll = (event: Event): void => {
+      if (!list.contains(event.target as Node)) follow();
     };
     document.addEventListener("scroll", onScroll, { capture: true, passive: true });
-    window.addEventListener("resize", onResize);
+    window.addEventListener("resize", follow);
     return () => {
       document.removeEventListener("scroll", onScroll, { capture: true });
-      window.removeEventListener("resize", onResize);
+      window.removeEventListener("resize", follow);
+      // 같은 트리거를 다른 목록(Calendar 년·월)이 이어서 쓸 수 있어 내가 단 이름일 때만 지운다.
+      if (anchor.style.getPropertyValue("anchor-name") === name) anchor.style.removeProperty("anchor-name");
+      list.style.removeProperty("position-anchor");
       if (list.matches(":popover-open")) list.hidePopover();
     };
-  }, [open, listRef, anchorRef, itemCount]);
+  }, [open, listRef, anchorRef, itemCount, baseId]);
 }
 
 export const optionBase =
@@ -247,7 +320,7 @@ export function useSelectPopup({
   }, [mode]);
 
   const placement = useListPlacement(mode === "dropdown", listRef, options.length);
-  useTopLayerList(mode === "dropdown", listRef, anchorRef, options.length, close);
+  useTopLayerList(mode === "dropdown", listRef, anchorRef, options.length, baseId, close);
 
   useEffect(() => {
     if (!activeId || !scrollToActive.current) return;
