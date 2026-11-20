@@ -44,6 +44,7 @@ export default defineConfig((options) => ({
     "src/popover.tsx",
     "src/alert.tsx",
     "src/spinner.tsx",
+    "src/progress-bar.tsx",
     "src/icon.tsx",
   ],
   format: ["cjs", "esm"],
