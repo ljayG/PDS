@@ -229,6 +229,11 @@
       "import": "./dist/carousel.mjs",
       "require": "./dist/carousel.js"
     },
+    "./step-indicator": {
+      "types": "./src/step-indicator.tsx",
+      "import": "./dist/step-indicator.mjs",
+      "require": "./dist/step-indicator.js"
+    },
     "./icon": {
       "types": "./src/icon.tsx",
       "import": "./dist/icon.mjs",

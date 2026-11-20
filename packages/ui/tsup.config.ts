@@ -47,6 +47,7 @@ export default defineConfig((options) => ({
     "src/progress-bar.tsx",
     "src/indicator.tsx",
     "src/carousel.tsx",
+    "src/step-indicator.tsx",
     "src/icon.tsx",
   ],
   format: ["cjs", "esm"],
