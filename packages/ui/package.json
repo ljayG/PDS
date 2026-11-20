@@ -214,6 +214,11 @@
       "import": "./dist/spinner.mjs",
       "require": "./dist/spinner.js"
     },
+    "./progress-bar": {
+      "types": "./src/progress-bar.tsx",
+      "import": "./dist/progress-bar.mjs",
+      "require": "./dist/progress-bar.js"
+    },
     "./icon": {
       "types": "./src/icon.tsx",
       "import": "./dist/icon.mjs",
