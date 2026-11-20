@@ -209,6 +209,11 @@
       "import": "./dist/alert.mjs",
       "require": "./dist/alert.js"
     },
+    "./spinner": {
+      "types": "./src/spinner.tsx",
+      "import": "./dist/spinner.mjs",
+      "require": "./dist/spinner.js"
+    },
     "./icon": {
       "types": "./src/icon.tsx",
       "import": "./dist/icon.mjs",
