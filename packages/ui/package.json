@@ -194,6 +194,11 @@
       "import": "./dist/breadcrumb.mjs",
       "require": "./dist/breadcrumb.js"
     },
+    "./tooltip": {
+      "types": "./src/tooltip.tsx",
+      "import": "./dist/tooltip.mjs",
+      "require": "./dist/tooltip.js"
+    },
     "./icon": {
       "types": "./src/icon.tsx",
       "import": "./dist/icon.mjs",
