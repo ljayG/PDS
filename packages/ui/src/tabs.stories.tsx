@@ -5,6 +5,9 @@ import { Tab, TabLink, TabList, TabNav, TabPanel, Tabs } from "./tabs";
 const meta: Meta<typeof Tabs> = {
   title: "Navigation/Tabs",
   component: Tabs,
+  // 문서에 TabList(sticky, stickyTop 등)와 다른 조각의 props 표도 보이게 한다.
+  // Storybook 타입은 subcomponents의 props를 unknown으로 받아, 그대로 넣으면 타입 오류가 나서 바꿔 넣는다.
+  subcomponents: { TabList, Tab, TabPanel, TabNav, TabLink } as Record<string, React.ComponentType<unknown>>,
 };
 
 export default meta;
@@ -140,6 +143,35 @@ export const Controlled: Story = {
       </div>
     );
   },
+};
+
+// sticky: TabList에 주면 탭 줄이 스크롤로 위에 닿을 때 고정된다(stickyTop으로 위치 조정). Tabs가 보이는 동안만 고정된다.
+// 여기서는 높이를 정한 상자 안에서 스크롤한다. 페이지 스크롤과 고정 헤더 아래 예시는 Samples/Sticky에 있다.
+// 탭 아래 여백(pb-4)은 고정된 배경 안에 들어가 고정된 뒤에도 유지된다.
+export const Sticky: Story = {
+  render: () => (
+    <div className="h-96 w-87.5 overflow-y-auto">
+      <p className="py-6 text-body-medium text-text-subtle">아래로 스크롤하면 탭이 상자 위에 고정됩니다.</p>
+      <Tabs defaultValue="all">
+        <TabList aria-label="상품 종류" className="pb-4" sticky>
+          {categories.map((item) => (
+            <Tab key={item.value} value={item.value}>
+              {item.label}
+            </Tab>
+          ))}
+        </TabList>
+        {categories.map((item) => (
+          <TabPanel key={item.value} value={item.value}>
+            {Array.from({ length: 12 }, (_, i) => (
+              <Panel key={i}>
+                {item.label} 상품 {i + 1}
+              </Panel>
+            ))}
+          </TabPanel>
+        ))}
+      </Tabs>
+    </div>
+  ),
 };
 
 // 링크식(TabNav + TabLink): 탭 모양의 페이지 이동 내비게이션. 현재 페이지는 current로 표시한다.

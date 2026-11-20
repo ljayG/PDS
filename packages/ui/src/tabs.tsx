@@ -12,6 +12,8 @@ import { arrowRight } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
 import { useDragScroll } from "./drag-scroll";
 import { Icon } from "./icon";
+import { stickyClass } from "./sticky";
+import type { StickyProps } from "./sticky";
 
 export type TabsType = "primary" | "secondary";
 /** scroll: 탭이 글자 폭, 넘치면 가로 스크롤. fill: 탭이 폭을 똑같이 나눈다. */
@@ -109,6 +111,10 @@ export function Tabs(props: TabsProps): React.JSX.Element {
 // - disabled, 아이콘 탭, secondary 아래 구분선은 Figma에 정의가 없어 만들지 않았다.
 // - TabNav, TabLink는 Figma 정의 밖이다(가이드의 탭은 페이지 안 전환). 모양만 같은 페이지 이동 내비게이션으로,
 //   nav 안의 링크로 만들고 현재 페이지는 aria-current로 알린다. 링크라 화살표 이동 없이 Tab 키로 옮긴다.
+// - sticky(Figma 정의 없음): 탭 줄이 스크롤로 위에 닿으면 stickyTop(px) 위치에 고정된다. 뒤 콘텐츠가 비치지 않게
+//   배경(surface-elevated-01)만 깔고 그림자, 구분선은 넣지 않는다. 부모 안에서만 고정되므로 TabList는 Tabs(패널 포함)가
+//   보이는 동안, TabNav는 TabNav의 부모가 보이는 동안 고정된다.
+//   className의 여백(예: pb-4)도 배경 안에 들어가 고정된 채 유지된다. 스크롤 버튼은 여백과 관계없이 탭 줄 높이에 맞는다.
 const tabBase =
   "flex cursor-pointer items-center justify-center whitespace-nowrap font-semibold";
 
@@ -170,7 +176,7 @@ function tabClasses(
     .join(" ");
 }
 
-export interface TabListProps {
+export interface TabListProps extends StickyProps {
   /** Tab들. */
   children: React.ReactNode;
   /** 탭 묶음의 이름. 화면에 제목이 있으면 대신 aria-labelledby를 쓴다. */
@@ -185,6 +191,8 @@ export function TabList({
   children,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
+  sticky = false,
+  stickyTop = 0,
   className,
 }: TabListProps): React.JSX.Element {
   const { type, layout, selected } = useTabs();
@@ -219,6 +227,7 @@ export function TabList({
         onKeyDown: handleKeyDown,
       }}
       selected={selected}
+      stickyTop={sticky ? stickyTop : undefined}
       type={type}
     >
       {children}
@@ -233,7 +242,7 @@ interface TabNavContextValue {
 
 const TabNavContext = createContext<TabNavContextValue | null>(null);
 
-export interface TabNavProps {
+export interface TabNavProps extends StickyProps {
   /** TabLink들. */
   children: React.ReactNode;
   type?: TabsType;
@@ -255,6 +264,8 @@ export function TabNav({
   layout = "scroll",
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledby,
+  sticky = false,
+  stickyTop = 0,
   className,
 }: TabNavProps): React.JSX.Element {
   return (
@@ -262,7 +273,8 @@ export function TabNav({
       <nav
         aria-label={ariaLabel}
         aria-labelledby={ariaLabelledby}
-        className={className}
+        className={[sticky ? stickyClass : "", className].filter(Boolean).join(" ")}
+        style={sticky ? { top: stickyTop } : undefined}
       >
         <TabRow layout={layout} type={type}>
           {children}
@@ -277,6 +289,7 @@ function TabRow({
   type,
   layout,
   selected,
+  stickyTop,
   className,
   listProps,
   children,
@@ -285,6 +298,8 @@ function TabRow({
   layout: TabsLayout;
   // Tab은 선택을 context에서 읽어 children이 그대로일 수 있다. 선택이 바뀌면 다시 재도록 받는다.
   selected?: string;
+  // 주면 줄을 이 위치(px)에 sticky로 고정한다.
+  stickyTop?: number;
   className?: string;
   // 줄 안의 핸들러(포커스, 끌기, 스크롤)와 겹치지 않는 것만 받는다.
   listProps?: Pick<
@@ -372,59 +387,65 @@ function TabRow({
   const showEnd = scrollable && edges.end;
 
   return (
-    <div className={["relative", className].filter(Boolean).join(" ")}>
-      <div
-        {...listProps}
-        {...dragHandlers}
-        className={[
-          // relative: 선이 이 줄 기준으로 놓여 스크롤과 함께 움직인다.
-          "relative flex gap-1",
-          scrollable
-            ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-            : "",
-          showStart ? "scroll-pl-16" : "",
-          showEnd ? "scroll-pr-16" : "",
-          dragClass,
-        ]
-          .filter(Boolean)
-          .join(" ")}
-        onFocus={(event) => {
-          // 탭이 스크롤 영역 안에 있어도 스크롤 버튼에 가려질 수 있다. scroll-padding을 지키도록 다시 보이게 한다.
-          // 줄 안에서 포커스를 받는 것은 탭(링크)뿐이다. 탭을 다른 요소로 감싸도 되게 깊이는 따지지 않는다.
-          if (event.target !== event.currentTarget) {
-            event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
-          }
-        }}
-        // 선은 줄 안에 놓여 스크롤해도 위치가 그대로라 넘침만 다시 잰다.
-        onScroll={measureEdges}
-        ref={listRef}
-      >
-        <LineContext.Provider value={line !== null}>{children}</LineContext.Provider>
-        {line ? (
-          // 탭 뒤에 두어 hover 배경 위에 그려진다.
-          <span
-            aria-hidden="true"
-            className="pointer-events-none absolute bottom-0 h-0.75 bg-border-neutral-darker transition-[left,width] duration-200 motion-reduce:transition-none"
-            style={{ left: line.left, width: line.width }}
+    <div
+      className={[stickyTop === undefined ? "" : stickyClass, className].filter(Boolean).join(" ")}
+      style={stickyTop === undefined ? undefined : { top: stickyTop }}
+    >
+      {/* 스크롤 버튼의 기준. className으로 바깥에 여백을 줘도 버튼은 탭 줄 높이에 맞는다. */}
+      <div className="relative">
+        <div
+          {...listProps}
+          {...dragHandlers}
+          className={[
+            // relative: 선이 이 줄 기준으로 놓여 스크롤과 함께 움직인다.
+            "relative flex gap-1",
+            scrollable
+              ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+              : "",
+            showStart ? "scroll-pl-16" : "",
+            showEnd ? "scroll-pr-16" : "",
+            dragClass,
+          ]
+            .filter(Boolean)
+            .join(" ")}
+          onFocus={(event) => {
+            // 탭이 스크롤 영역 안에 있어도 스크롤 버튼에 가려질 수 있다. scroll-padding을 지키도록 다시 보이게 한다.
+            // 줄 안에서 포커스를 받는 것은 탭(링크)뿐이다. 탭을 다른 요소로 감싸도 되게 깊이는 따지지 않는다.
+            if (event.target !== event.currentTarget) {
+              event.target.scrollIntoView({ block: "nearest", inline: "nearest" });
+            }
+          }}
+          // 선은 줄 안에 놓여 스크롤해도 위치가 그대로라 넘침만 다시 잰다.
+          onScroll={measureEdges}
+          ref={listRef}
+        >
+          <LineContext.Provider value={line !== null}>{children}</LineContext.Provider>
+          {line ? (
+            // 탭 뒤에 두어 hover 배경 위에 그려진다.
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute bottom-0 h-0.75 bg-border-neutral-darker transition-[left,width] duration-200 motion-reduce:transition-none"
+              style={{ left: line.left, width: line.width }}
+            />
+          ) : null}
+        </div>
+        {showStart ? (
+          <ScrollButton
+            onClick={() => {
+              scrollBy(-1);
+            }}
+            side="start"
+          />
+        ) : null}
+        {showEnd ? (
+          <ScrollButton
+            onClick={() => {
+              scrollBy(1);
+            }}
+            side="end"
           />
         ) : null}
       </div>
-      {showStart ? (
-        <ScrollButton
-          onClick={() => {
-            scrollBy(-1);
-          }}
-          side="start"
-        />
-      ) : null}
-      {showEnd ? (
-        <ScrollButton
-          onClick={() => {
-            scrollBy(1);
-          }}
-          side="end"
-        />
-      ) : null}
     </div>
   );
 }
