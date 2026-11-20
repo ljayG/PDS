@@ -189,6 +189,11 @@
       "import": "./dist/bottom-tab-bar.mjs",
       "require": "./dist/bottom-tab-bar.js"
     },
+    "./breadcrumb": {
+      "types": "./src/breadcrumb.tsx",
+      "import": "./dist/breadcrumb.mjs",
+      "require": "./dist/breadcrumb.js"
+    },
     "./icon": {
       "types": "./src/icon.tsx",
       "import": "./dist/icon.mjs",
