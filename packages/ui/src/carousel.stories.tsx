@@ -28,10 +28,12 @@ const meta: Meta<typeof Carousel> = {
   render: (args) => (
     <Carousel {...args}>{[0, 1, 2, 3, 4].map((index) => slide(index))}</Carousel>
   ),
+  // Story를 <Story />(컴포넌트)로 그리면 Storybook 10에서 Carousel만 "Rendered more hooks" 오류가 난다(원인 미확인).
+  // 함수로 불러 같은 렌더 안에서 그린다.
   decorators: [
     (Story) => (
       <div className="w-87.5">
-        <Story />
+        {Story()}
       </div>
     ),
   ],
@@ -60,7 +62,7 @@ export const Peek: Story = {
   decorators: [
     (Story) => (
       <div className="w-97.5 overflow-hidden px-5">
-        <Story />
+        {Story()}
       </div>
     ),
   ],

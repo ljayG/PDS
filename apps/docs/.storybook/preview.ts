@@ -1,4 +1,4 @@
-import type { Preview } from "@storybook/react";
+import type { Preview } from "@storybook/react-vite";
 import * as icons from "@acme/icons";
 import type { IconData } from "@acme/icons";
 import "swiper/css";
@@ -48,6 +48,8 @@ function nameIconData(code: string): string {
 // Navigation: 화면이나 구역 사이를 오감(탭 포함) / Data Display: 정보를 보여 줌
 // Feedback: 상태와 결과를 알림 / Overlay: 화면 위에 덮어 띄움(알럿 포함) / Samples: Figma 샘플 화면
 const preview: Preview = {
+  // 모든 컴포넌트에 Docs 페이지를 만든다(Storybook 8의 main.js `docs.autodocs: true`를 옮김).
+  tags: ["autodocs"],
   // 툴바의 테마 전환. html의 data-theme를 바꿔 토큰의 light-dark() 값을 고른다(theme.css의 color-scheme 규칙).
   // "system"이면 data-theme를 지워 OS 설정을 따른다.
   globalTypes: {

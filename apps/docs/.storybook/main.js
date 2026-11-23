@@ -1,10 +1,10 @@
-import { dirname, join } from "node:path";
+import { dirname } from "node:path";
+import { fileURLToPath } from "node:url";
 
-// require.resolve는 Storybook 8 공식 템플릿 방식이다. Storybook이 이 파일을 CJS로 바꿔 불러오므로 동작한다
-// (import.meta.url로 바꾸면 그 변환에서 값이 비어 깨질 수 있다).
+// Storybook 10은 ESM 전용이라 이 파일을 ESM 그대로 불러온다. require 대신 import.meta.resolve를 쓴다(공식 템플릿 방식).
 
 function getAbsolutePath(value) {
-  return dirname(require.resolve(join(value, "package.json")));
+  return dirname(fileURLToPath(import.meta.resolve(`${value}/package.json`)));
 }
 
 const config = {
@@ -14,10 +14,8 @@ const config = {
     "../stories/*.stories.tsx",
     "../stories/**/*.stories.tsx",
   ],
-  addons: [
-    getAbsolutePath("@storybook/addon-links"),
-    getAbsolutePath("@storybook/addon-essentials"),
-  ],
+  // controls, actions, toolbars 등은 Storybook 9부터 코어에 들어 있다. docs만 따로 등록한다.
+  addons: [getAbsolutePath("@storybook/addon-docs")],
   framework: {
     name: getAbsolutePath("@storybook/react-vite"),
     options: {},
@@ -33,10 +31,6 @@ const config = {
       plugins: [...(config.plugins ?? []), tailwindcss()],
       define: { "process.env": {} },
     };
-  },
-
-  docs: {
-    autodocs: true,
   },
 };
 
