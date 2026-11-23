@@ -1,0 +1,10 @@
+{
+  // Nuxt가 만드는 설정(.nuxt/, pnpm install 때 nuxt prepare로 생성)을 참조한다. Nuxt 4 기본 형태다.
+  "files": [],
+  "references": [
+    { "path": "./.nuxt/tsconfig.app.json" },
+    { "path": "./.nuxt/tsconfig.server.json" },
+    { "path": "./.nuxt/tsconfig.shared.json" },
+    { "path": "./.nuxt/tsconfig.node.json" }
+  ]
+}

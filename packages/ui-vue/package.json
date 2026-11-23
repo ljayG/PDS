@@ -1,0 +1,36 @@
+{
+  "name": "@acme/ui-vue",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "license": "MIT",
+  "description": "PDS Vue 컴포넌트. @acme/ui(React)와 같은 디자인을 Vue로 옮긴다.",
+  "exports": {
+    "./button": {
+      "types": "./src/button.ts",
+      "import": "./dist/button.js"
+    }
+  },
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "lint": "eslint . --ext .ts,.vue --max-warnings 0",
+    "typecheck": "vue-tsc --noEmit",
+    "clean": "rm -rf .turbo node_modules dist"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@repo/typescript-config": "workspace:*",
+    "@storybook/vue3-vite": "^10.6.8",
+    "@vitejs/plugin-vue": "^6.0.11",
+    "eslint": "^8.57.0",
+    "typescript": "5.5.4",
+    "vite": "^5.4.21",
+    "vue": "^3.5.46",
+    "vue-tsc": "^3.3.14"
+  }
+}
