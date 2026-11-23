@@ -12,6 +12,7 @@ import {
   fieldBox,
   fieldBoxFocusWithin,
   fieldControlText,
+  joinIds,
   pickMessage,
 } from "./field-message";
 import { Icon } from "./icon";
@@ -67,7 +68,9 @@ interface DatePickerPeriodProps {
 /**
  * 날짜를 직접 입력하거나, 오른쪽 달력 아이콘으로 달력 시트(모바일은 하단에 붙는 filled BottomSheet, md 이상은 가운데 카드)를 여는 날짜 필드.
  * 직접 입력은 "2025.12.10", "2025-12-10", "20251210" 형식을 받고, 필드 밖으로 포커스가 나가거나 Enter를 누르면 반영한다.
- * 없는 날짜, min/max 밖, 기간의 시작이 끝보다 늦은 입력은 반영하지 않고 이전 값으로 되돌린다.
+ * 없는 날짜, min/max 밖, 기간의 시작이 끝보다 늦거나 한쪽만 입력한 경우는 반영하지 않는다(onChange를 부르지 않는다).
+ * 이때 입력한 글자를 그대로 두고 오류 상태와 "올바른 날짜를 입력해 주세요"를 보여 준다. 다시 입력하거나 달력에서 적용하면 오류가 사라진다.
+ * `error`를 주면 그 문구가 우선한다. 입력 형식("YYYY.MM.DD")은 스크린리더용 설명으로 입력에 연결된다.
  * 시트에서 고르는 동안은 필드 값이 바뀌지 않고, 적용을 눌러야 들어간다. 취소, 닫기, 딤 클릭은 변경 없이 닫는다.
  * 키보드·스크린리더 사용자의 주 입력 경로는 직접 입력이다. 달력 시트(날짜 칸을 하나씩 Tab으로 이동)는 보조 수단이다.
  *
@@ -86,6 +89,10 @@ export type DatePickerProps = DatePickerBaseProps &
 // Figma에 날짜 입력 필드가 없어 TextField(크기, 상태, 메시지)와 Calendar 샘플 시트(제목, 취소/적용 버튼)를 조합했다.
 // 값은 "2025.12.10", 기간은 입력 두 개로 "2025.12.09 ~ 2025.12.18"처럼 표시한다. 아이콘은 Figma PDS_asset icon/calendar.
 const boxBase = "flex items-center gap-2 border px-4";
+// Figma 정의가 없어 정한 문구(사용자 확인). 원인(형식, 범위, 기간 순서)과 관계없이 하나를 쓴다.
+const invalidMessage = "올바른 날짜를 입력해 주세요";
+// 입력 형식 안내. 화면에는 placeholder만 보이고, 글자를 치면 사라지므로 스크린리더용 설명으로 늘 연결한다.
+const formatGuide = "입력 형식 YYYY.MM.DD, 예: 2025.12.10";
 
 /** 두 값이 같은지. day는 문자열, period는 시작과 끝을 비교한다. */
 function valueKey(value: string | DateRange | undefined): string {
@@ -119,12 +126,15 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   const inputId = id ?? generatedId;
   const labelId = `${inputId}-label`;
   const messageId = `${inputId}-message`;
+  const formatId = `${inputId}-format`;
   const locked = Boolean(disabled || readOnly);
 
   const [inner, setInner] = useState<string | DateRange | undefined>(props.defaultValue);
   const applied = props.value !== undefined ? props.value : inner;
   // 직접 입력 중인 글자(day는 start만 쓴다). null이면 적용된 값을 표시한다.
-  const [typed, setTyped] = useState<{ start: string; end: string } | null>(null);
+  // invalid는 이 글자를 반영하지 못했다는 표시다. 글자와 함께 지워지므로(다시 입력, 반영, 시트 적용) 따로 두지 않는다.
+  const [typed, setTyped] = useState<{ start: string; end: string; invalid?: boolean } | null>(null);
+  const invalid = typed?.invalid === true;
   // 시트에서 고르는 중인 값. 열 때 적용된 값으로 시작한다.
   const [draft, setDraft] = useState<string | DateRange | undefined>(undefined);
   const [open, setOpen] = useState(false);
@@ -139,10 +149,9 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
 
   const allowed = (value: string): boolean => !(min && value < min) && !(max && value > max);
 
-  /** 입력한 글자를 값으로 반영하고 반영된 값을 돌려준다. 올바르지 않으면 적용된 값으로 되돌린다. */
+  /** 입력한 글자를 값으로 반영하고 반영된 값을 돌려준다. 올바르지 않으면 글자를 둔 채 오류로 표시하고 적용된 값을 돌려준다. */
   const commit = (): string | DateRange | undefined => {
     if (typed === null) return applied;
-    setTyped(null);
     const start = parseDateInput(typed.start);
     const end = parseDateInput(typed.end);
     const startEmpty = typed.start.trim() === "";
@@ -152,7 +161,11 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
       else if (start && end && start <= end && allowed(start) && allowed(end)) next = { start, end };
     } else if (startEmpty) next = "";
     else if (start && allowed(start)) next = start;
-    if (next === undefined) return applied;
+    if (next === undefined) {
+      setTyped({ ...typed, invalid: true });
+      return applied;
+    }
+    setTyped(null);
     if (valueKey(next) !== valueKey(applied)) update(next);
     return next;
   };
@@ -171,6 +184,8 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   const canApply = isPeriod ? Boolean(draftRange?.start && draftRange.end) : Boolean(draft);
   const apply = (): void => {
     if (!canApply || draft === undefined) return;
+    // 시트에서 고른 값이 반영되므로 잘못 입력한 글자와 오류를 지운다.
+    setTyped(null);
     update(draft);
     close();
   };
@@ -183,7 +198,10 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
     end: appliedRange.end ? formatDate(appliedRange.end) : "",
   };
 
-  const message = pickMessage(hint, error, success);
+  // 쓰는 쪽의 error가 우선하고, 없으면 직접 입력 오류를 보여 준다.
+  const inputError = invalid && !error;
+  const shownError = error || (inputError ? invalidMessage : undefined);
+  const message = pickMessage(hint, shownError, success);
   const ariaLabel = "aria-label" in props ? props["aria-label"] : undefined;
   const ariaLabelledBy = "aria-labelledby" in props ? props["aria-labelledby"] : undefined;
   // 기간 입력은 필드 이름 뒤에 "시작일", "종료일"을 붙여 읽는다.
@@ -203,7 +221,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
     isPeriod ? "field-sizing-content" : "flex-1",
     "h-full min-w-0 bg-transparent outline-none",
     fieldControlText,
-    error ? "caret-icon-danger" : "caret-icon-primary",
+    shownError ? "caret-icon-danger" : "caret-icon-primary",
     style.text,
   ].join(" ");
   let iconCursor = "cursor-pointer";
@@ -211,13 +229,13 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
   else if (readOnly) iconCursor = "cursor-default";
   const renderInput = (part: "start" | "end"): React.JSX.Element => (
     <input
-      aria-describedby={message ? messageId : undefined}
-      aria-invalid={error ? true : undefined}
+      aria-describedby={joinIds(message && messageId, formatId)}
+      aria-invalid={shownError ? true : undefined}
       autoComplete="off"
       className={inputClass}
       disabled={disabled}
       id={part === "start" ? inputId : `${inputId}-end-input`}
-      // 박스 안의 다른 입력(기간의 시작↔끝)으로 옮길 때는 반영하지 않는다(시작만 입력한 상태에서 되돌리지 않게).
+      // 박스 안의 다른 입력(기간의 시작↔끝)으로 옮길 때는 반영하지 않는다(시작만 입력한 상태에서 오류가 뜨지 않게).
       onBlur={(event) => {
         const next = event.relatedTarget;
         if (!(next instanceof HTMLInputElement && next.parentElement === event.currentTarget.parentElement)) {
@@ -225,7 +243,8 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
         }
       }}
       onChange={(event) => {
-        setTyped({ ...shown, [part]: event.target.value });
+        // invalid는 빼고 옮겨 다시 입력하면 오류가 사라지게 한다.
+        setTyped({ start: shown.start, end: shown.end, [part]: event.target.value });
       }}
       onKeyDown={(event) => {
         if (event.key === "Enter") commit();
@@ -270,7 +289,7 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
           {label}
         </label>
       ) : null}
-      <div className={[boxBase, style.box, fieldBox(locked, Boolean(error), fieldBoxFocusWithin)].join(" ")}>
+      <div className={[boxBase, style.box, fieldBox(locked, Boolean(shownError), fieldBoxFocusWithin)].join(" ")}>
         {renderInput("start")}
         {isPeriod ? (
           <>
@@ -304,8 +323,19 @@ export const DatePicker = forwardRef<HTMLInputElement, DatePickerProps>(function
         </button>
       </div>
       {message ? (
-        <FieldMessage id={messageId} kind={message.kind} text={message.text} />
+        <FieldMessage
+          id={messageId}
+          // 직접 입력 오류는 포커스가 필드 밖으로 나간 뒤에 생길 수 있어 alert로 알린다.
+          // key를 바꿔 새로 그려야 alert가 읽힌다(이미 있던 힌트 요소에 role만 붙이면 읽히지 않을 수 있다).
+          key={message.kind}
+          kind={message.kind}
+          role={inputError ? "alert" : undefined}
+          text={message.text}
+        />
       ) : null}
+      <span className="sr-only" id={formatId}>
+        {formatGuide}
+      </span>
       <BottomSheet
         footer={
           <>
