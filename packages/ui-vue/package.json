@@ -54,6 +54,18 @@
     "./thumbnail": {
       "types": "./src/thumbnail.ts",
       "import": "./dist/thumbnail.js"
+    },
+    "./spinner": {
+      "types": "./src/spinner.ts",
+      "import": "./dist/spinner.js"
+    },
+    "./progress-bar": {
+      "types": "./src/progress-bar.ts",
+      "import": "./dist/progress-bar.js"
+    },
+    "./indicator": {
+      "types": "./src/indicator.ts",
+      "import": "./dist/indicator.js"
     }
   },
   "scripts": {
