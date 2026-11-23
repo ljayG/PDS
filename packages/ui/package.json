@@ -154,6 +154,11 @@
       "import": "./dist/avatar.mjs",
       "require": "./dist/avatar.js"
     },
+    "./thumbnail": {
+      "types": "./src/thumbnail.tsx",
+      "import": "./dist/thumbnail.mjs",
+      "require": "./dist/thumbnail.js"
+    },
     "./card": {
       "types": "./src/card.tsx",
       "import": "./dist/card.mjs",

@@ -32,6 +32,7 @@ export default defineConfig((options) => ({
     "src/data-cell.tsx",
     "src/table.tsx",
     "src/avatar.tsx",
+    "src/thumbnail.tsx",
     "src/card.tsx",
     "src/accordion.tsx",
     "src/toast.tsx",
