@@ -34,6 +34,26 @@
     "./icon": {
       "types": "./src/icon.ts",
       "import": "./dist/icon.js"
+    },
+    "./badge": {
+      "types": "./src/badge.ts",
+      "import": "./dist/badge.js"
+    },
+    "./tag": {
+      "types": "./src/tag.ts",
+      "import": "./dist/tag.js"
+    },
+    "./chip-action": {
+      "types": "./src/chip-action.ts",
+      "import": "./dist/chip-action.js"
+    },
+    "./avatar": {
+      "types": "./src/avatar.ts",
+      "import": "./dist/avatar.js"
+    },
+    "./thumbnail": {
+      "types": "./src/thumbnail.ts",
+      "import": "./dist/thumbnail.js"
     }
   },
   "scripts": {
