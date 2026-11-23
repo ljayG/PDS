@@ -2,7 +2,7 @@
 // TextFieldMulti, SearchBar, 이메일 자동완성도 쓴다. exports에 등록하지 않는 내부 모듈이다.
 // 박스(부모)에 `group/box` 클래스가 있어야 지우기 버튼이 포커스일 때 보인다.
 
-import { forwardRef, useRef, useState } from "react";
+import { forwardRef, useCallback, useRef, useState } from "react";
 import { fieldControlText, keepFocus } from "./field-message";
 
 export type FieldSize = "large" | "medium" | "small";
@@ -24,6 +24,20 @@ export function setInputValue(input: HTMLInputElement, value: string): void {
 export function assignRef<T>(ref: React.ForwardedRef<T>, node: T | null): void {
   if (typeof ref === "function") ref(node);
   else if (ref) ref.current = node;
+}
+
+/**
+ * 내부 ref와 소비자 ref를 함께 채우는 ref 콜백. 소비자 ref가 바뀔 때만 새로 만든다
+ * (렌더마다 새로 만들면 React가 ref를 null→node로 다시 붙여 소비자 콜백 ref의 부수효과가 반복된다).
+ */
+export function useMergedRef<T>(inner: React.MutableRefObject<T | null>, ref: React.ForwardedRef<T>): (node: T | null) => void {
+  return useCallback(
+    (node: T | null) => {
+      inner.current = node;
+      assignRef(ref, node);
+    },
+    [inner, ref],
+  );
 }
 
 /** 값이 있고 박스 안에 포커스가 있을 때만 보이는 지우기 버튼. 누르는 동안 입력 포커스를 유지한다. */
@@ -72,10 +86,7 @@ export const FieldInput = forwardRef<HTMLInputElement, FieldInputProps>(function
   const style = fieldSizes[size];
   const inputRef = useRef<HTMLInputElement | null>(null);
   // 내부 ref(지우기 동작용)와 소비자가 넘긴 ref를 함께 채운다.
-  const setRef = (node: HTMLInputElement | null): void => {
-    inputRef.current = node;
-    assignRef(ref, node);
-  };
+  const setRef = useMergedRef(inputRef, ref);
 
   // 지우기 버튼은 값이 있을 때만 보인다. 제어 컴포넌트면 value를, 아니면 입력 이벤트로 추적한다.
   const [filled, setFilled] = useState(

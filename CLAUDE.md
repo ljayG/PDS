@@ -17,7 +17,7 @@
 
 - UI 패키지명은 `@acme/ui`, 설정 패키지는 `@repo/*`로 스코프가 다르다. 혼동하지 않는다.
 - 새 컴포넌트는 `packages/ui/package.json`의 `exports`에 항목을 추가해야 `@acme/ui/<name>`으로 쓸 수 있다.
-- 훅(`useState`, `useEffect`, `useRef`, `useId` 등)을 쓰는 공개 컴포넌트는 파일 맨 위에 `"use client";`를 둔다. 없으면 `apps/web`의 서버 컴포넌트에서 import할 때 빌드가 실패한다. tsup이 진입점 dist에 지시어를 유지한다. 내부 조각(`overlay.tsx` 등)은 진입점을 통해서만 쓰이므로 필요 없다.
+- 훅(`useState`, `useEffect`, `useRef`, `useId` 등)을 쓰는 공개 컴포넌트는 파일 맨 위에 `"use client";`를 둔다. 없으면 `apps/web`의 서버 컴포넌트에서 import할 때 빌드가 실패한다. tsup이 진입점 dist에 지시어를 유지한다. 내부 조각(`overlay.tsx` 등)은 진입점을 통해서만 쓰이므로 필요 없다. 자기는 훅이 없어도 훅을 쓰는 다른 진입점(예: Pagination이 Select)을 import하면 지시어를 둔다. tsup이 그 진입점을 청크로 나누면서 청크에는 지시어가 남지 않기 때문이다.
 - `apps/web`은 `@acme/ui`와 `@acme/icons`를 `transpilePackages`로 사용하고(`@acme/ui` dist가 TS 원본인 `@acme/icons`를 import하므로 둘 다 필요), `apps/docs`는 React 18, `apps/web`은 React 19다. `@acme/ui`는 `react`를 peerDependency(`^18 || ^19`)로만 둔다. 그 안에서 `JSX.Element` 같은 React 18 전역 타입 대신 `React.JSX.Element`를 쓴다.
 
 ## 명령어

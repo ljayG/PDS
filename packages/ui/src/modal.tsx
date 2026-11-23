@@ -51,7 +51,7 @@ const overlays: Record<"message" | "contents", string> = {
 };
 
 const panel =
-  "flex max-h-full min-h-49 w-full max-w-sm flex-col justify-center gap-6 overflow-y-auto " +
+  "flex max-h-full min-h-49 w-full max-w-sm flex-col justify-center-safe gap-6 overflow-y-auto " +
   "rounded-max bg-surface-elevated-03 p-6 shadow-modal";
 
 const footers: Record<"message" | "contents", string> = {

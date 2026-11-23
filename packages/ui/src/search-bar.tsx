@@ -2,7 +2,7 @@
 
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { search as searchIcon, type IconSize } from "@acme/icons";
-import { assignRef, FieldInput, fieldSizes, setInputValue, type FieldSize } from "./field-input";
+import { FieldInput, fieldSizes, setInputValue, type FieldSize, useMergedRef } from "./field-input";
 import {
   FieldMessage,
   fieldBoxWithin,
@@ -103,10 +103,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
 
   // 검색 버튼과 제안 선택에서 입력값을 읽고 바꾸기 위해 소비자 ref와 함께 채운다.
   const inputRef = useRef<HTMLInputElement | null>(null);
-  const setRef = (node: HTMLInputElement | null): void => {
-    inputRef.current = node;
-    assignRef(ref, node);
-  };
+  const setRef = useMergedRef(inputRef, ref);
 
   // 제안 항목에서 입력한 부분을 칠하려고 현재 글자를 따라간다. 제어 컴포넌트면 value를 쓴다.
   const [typed, setTyped] = useState(other.defaultValue === undefined ? "" : String(other.defaultValue));
