@@ -1,7 +1,7 @@
 "use client";
 
 import { arrowLeft, arrowRight, play, stop } from "@acme/icons";
-import { Children, useRef, useState } from "react";
+import { Children, useEffect, useRef, useState } from "react";
 import { A11y, Autoplay } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import type { Swiper as SwiperClass } from "swiper/types";
@@ -40,6 +40,9 @@ export interface CarouselProps {
 // - 숫자형은 오른쪽·아래 16 떨어뜨린다(Figma 샘플은 아래 16, 오른쪽 56인데 같은 자리의 점형 기준으로 보여 16으로 맞췄다).
 // - 자동 재생은 마우스를 올리면 잠시 멈추고, 사용자가 넘기거나 정지를 누르면 멈춘다. 재생·정지 버튼은 아래 줄에 둔다.
 //   OS 동작 줄이기면 멈춘 채로 시작한다.
+// - 한 장씩 보는 화면(peek 아님)에서 다른 슬라이드로 갈 키보드 수단(화살표나 점)이 있으면, 보이지 않는 슬라이드에 inert를
+//   걸어 Tab과 스크린리더가 들어가지 않게 한다. 수단이 없으면(숫자형만, 화살표 없음) 슬라이드 안 요소로 Tab해 넘어가는 것이
+//   유일한 길이라 걸지 않는다. React 18과 19의 inert prop 처리가 달라 DOM에 직접 단다.
 const DEFAULT_DELAY = 5000;
 
 /** 슬라이드를 넘겨 보는 영역(swiper). 쓰는 쪽에서 "swiper/css"를 한 번 가져와야 한다. */
@@ -82,6 +85,21 @@ export function Carousel({
   );
 
   const showDots = multiple && indicator === "dot";
+  const hideInactive = multiple && !peek && (arrows || showDots);
+  // 활성 슬라이드는 클래스 대신 activeIndex로 고른다(slideChange 시점에는 클래스가 아직 바뀌기 전이다).
+  // 포커스가 들어 있는 슬라이드는 걸지 않는다(마우스로 누른 뒤 자동 재생이나 스와이프로 넘어가도 포커스가 body로
+  // 떨어지지 않게). 포커스가 나간 뒤 다음 맞춤에서 걸린다.
+  const syncInert = (swiper: SwiperClass): void => {
+    swiper.slides.forEach((slide, index) => {
+      const hide = hideInactive && index !== swiper.activeIndex && !slide.contains(document.activeElement);
+      slide.toggleAttribute("inert", hide);
+    });
+  };
+  // swiper 이벤트가 없는 변경(화살표·인디케이터·peek, 슬라이드 수)에도 다시 맞춘다.
+  useEffect(() => {
+    if (swiperRef.current) syncInert(swiperRef.current);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- syncInert는 hideInactive만 읽는다.
+  }, [hideInactive, slides.length]);
   const showBottom = showDots || autoplayOn;
 
   return (
@@ -105,6 +123,7 @@ export function Carousel({
           autoplay={autoplayOn ? { delay, disableOnInteraction: true, pauseOnMouseEnter: true } : false}
           loop={multiple}
           modules={[A11y, Autoplay]}
+          onAfterInit={syncInert}
           onAutoplayStart={() => {
             setPlaying(true);
           }}
@@ -114,12 +133,15 @@ export function Carousel({
           onRealIndexChange={(swiper) => {
             setCurrent(swiper.realIndex + 1);
           }}
+          onSlideChange={syncInert}
           onSwiper={(swiper) => {
             swiperRef.current = swiper;
             if (autoplayOn && window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
               swiper.autoplay.stop();
             }
           }}
+          // 안전장치: 전환이 끝난 최종 activeIndex로 한 번 더 맞춘다.
+          onTransitionEnd={syncInert}
           slidesPerView={peek ? "auto" : 1}
           spaceBetween={peek ? 24 : 0}
         >

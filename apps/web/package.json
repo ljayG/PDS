@@ -10,7 +10,7 @@
     "clean": "rm -rf .turbo .next node_modules"
   },
   "dependencies": {
-    "@acme/tokens": "workspace:^",
+    "@acme/tokens": "workspace:*",
     "@acme/ui": "workspace:*",
     "next": "^15.5.7",
     "react": "^19.0.0",

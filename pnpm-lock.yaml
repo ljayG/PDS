@@ -24,7 +24,7 @@ importers:
         specifier: workspace:*
         version: link:../../packages/icons
       '@acme/tokens':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../../packages/tokens
       '@acme/ui':
         specifier: workspace:*
@@ -94,7 +94,7 @@ importers:
   apps/web:
     dependencies:
       '@acme/tokens':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../../packages/tokens
       '@acme/ui':
         specifier: workspace:*
@@ -164,7 +164,7 @@ importers:
   packages/icons:
     devDependencies:
       '@repo/typescript-config':
-        specifier: workspace:^
+        specifier: workspace:*
         version: link:../typescript-config
       typescript:
         specifier: 5.5.4

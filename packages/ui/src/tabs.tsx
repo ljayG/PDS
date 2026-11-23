@@ -536,7 +536,7 @@ export function Tab({ value, children, className }: TabProps): React.JSX.Element
 }
 
 export interface TabLinkProps {
-  /** 이동할 주소. */
+  /** 이동할 주소. 신뢰할 수 없는 값(사용자 입력, 외부 데이터)에서 온 주소는 쓰는 쪽에서 검증한다(javascript: 등). React 19는 javascript: 주소를 막지만 React 18은 그대로 렌더한다. */
   href: string;
   /** 지금 보고 있는 페이지면 true. 선택된 탭 모양이 되고 aria-current="page"로 알린다. */
   current?: boolean;

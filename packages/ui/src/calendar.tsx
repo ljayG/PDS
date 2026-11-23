@@ -59,7 +59,8 @@ export type CalendarProps = CalendarBaseProps & (CalendarDayProps | CalendarPeri
 // - 오늘이 선택되면 선택 표시가 우선한다. 이전/다음 화살표는 min/max 달을 넘어가면 비활성.
 // - 글자색 우선순위: 비활성 > 선택 > 공휴일 > 이벤트 > 오늘 > 주말 > 기본. 기간 중간은 배경만 바뀐다.
 // - 셀은 최대 44px이고, 좁은 화면에서는 7등분 폭에 맞춰 줄어든다.
-// - 날짜 셀은 각각 Tab으로 이동하고 Enter/Space로 고른다(Figma 가이드).
+// - 날짜 셀은 각각 Tab으로 이동하고 Enter/Space로 고른다(Figma 가이드). 방향키 그리드(APG)는 넣지 않는다.
+//   키보드·스크린리더 사용자가 날짜를 넣어야 하는 화면은 직접 입력이 되는 DatePicker를 쓴다(사용자 결정).
 const weekdays = ["일", "월", "화", "수", "목", "금", "토"];
 
 const cellBase =
@@ -84,6 +85,10 @@ const getToday = (): string => toDateString(new Date());
 const getNoToday = (): undefined => undefined;
 const placeholderMonth = { year: 2000, month: 1 };
 
+/**
+ * 달력(Figma calendar). 날짜 칸은 하나씩 Tab으로 이동한다.
+ * 키보드로 날짜를 넣어야 하는 화면은 직접 입력이 되는 DatePicker를 쓴다(달력은 보조 수단).
+ */
 export function Calendar(props: CalendarProps): React.JSX.Element {
   const { className, min, max, holidays, events, defaultMonth } = props;
   const baseId = useId();

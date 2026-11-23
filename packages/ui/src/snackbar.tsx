@@ -46,11 +46,13 @@ export function SnackbarViewport({
 
   return (
     <SnackbarViewportContext.Provider value={{ position, raise }}>
-      {/* 처음부터 있는 live region이어야 안에 새로 들어온 내용을 스크린리더가 읽는다. Figma 가이드의 role="alert". */}
+      {/* 처음부터 있는 live region이어야 안에 새로 들어온 내용을 스크린리더가 읽는다.
+          Figma 가이드는 role="alert"지만, 작업 결과 알림은 급한 경고가 아니라 읽던 내용을 끊지 않는 status(polite)로 둔다(사용자 결정). */}
       <div
+        aria-live="polite"
         className={`${noticeViewportBase} ${noticeViewportPositions[position]}`}
         ref={ref}
-        role="alert"
+        role="status"
       >
         {children}
       </div>
@@ -72,7 +74,10 @@ export interface SnackbarProps {
   open: boolean;
   /** `duration`이 지나거나 액션을 누르면 호출된다. `open`을 false로 바꿔 닫는다. */
   onClose: () => void;
-  /** 열려 있는 시간(ms). 기본 5000. null이면 저절로 닫히지 않는다. 마우스가 올라가 있거나 포커스가 안에 있으면 멈춘다. */
+  /**
+   * 열려 있는 시간(ms). null이면 저절로 닫히지 않는다. 마우스가 올라가 있거나 포커스가 안에 있으면 멈춘다.
+   * 생략하면 5000이고, 액션이 있으면 저절로 닫히지 않는다(액션을 누를 시간을 제한하지 않는다, WCAG 2.2.1).
+   */
   duration?: number | null;
   /** 제목. 길면 줄바꿈한다. */
   title: React.ReactNode;
@@ -90,7 +95,8 @@ export interface SnackbarProps {
 // Figma 화살표 아이콘은 24px이지만 ButtonIcon small 기준(20px)을 따른다.
 // Figma 정의가 없어 정한 것:
 // - 폭은 좌우 20 여백 안에서 꽉 채우고 최대 350(390 화면 기준 시안 폭).
-// - 기본 노출 5초(누를 버튼이 있어 Toast 3초보다 길게). 마우스·포커스가 있으면 멈췄다가 벗어나면 처음부터 다시 잰다.
+// - 기본 노출 5초(Toast 3초보다 길게). 액션이 있으면 기본으로 저절로 닫지 않는다(사용자 결정, WCAG 2.2.1).
+//   마우스·포커스가 있으면 멈췄다가 벗어나면 처음부터 다시 잰다.
 // - 액션을 누르면 닫힌다. 닫기(X) 버튼은 없다(Figma).
 const snackbarBase =
   "pointer-events-auto w-full max-w-87.5 items-center gap-4 rounded-max border border-border-neutral-light " +
@@ -103,7 +109,7 @@ const snackbarBase =
 export function Snackbar({
   open,
   onClose,
-  duration = 5000,
+  duration,
   title,
   description,
   image,
@@ -113,11 +119,13 @@ export function Snackbar({
   const motion = noticeMotions[viewport?.position ?? "bottom"];
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
-  // onClose는 렌더마다 새 함수일 수 있어 ref로 둔다. 타이머는 open, duration, 멈춤이 바뀔 때만 다시 건다.
+  // onClose는 렌더마다 새 함수일 수 있어 ref로 둔다. 타이머는 open, timeout(duration·액션 유무), 멈춤이 바뀔 때만 다시 건다.
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
   const raise = viewport?.raise;
   const paused = hovered || focused;
+  let timeout: number | null = duration ?? 5000;
+  if (duration === undefined && action) timeout = null;
 
   useEffect(() => {
     if (open) {
@@ -130,14 +138,14 @@ export function Snackbar({
   }, [open, raise]);
 
   useEffect(() => {
-    if (!open || paused || duration === null) return;
+    if (!open || paused || timeout === null) return;
     const timer = setTimeout(() => {
       onCloseRef.current();
-    }, duration);
+    }, timeout);
     return () => {
       clearTimeout(timer);
     };
-  }, [open, paused, duration]);
+  }, [open, paused, timeout]);
 
   const handleAction = (): void => {
     action?.onClick();
