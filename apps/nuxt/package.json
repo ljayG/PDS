@@ -1,0 +1,27 @@
+{
+  "name": "web-nuxt",
+  "version": "0.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "nuxt dev --port 3001",
+    "build": "nuxt build",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint app --ext .ts,.vue --max-warnings 0",
+    "clean": "rm -rf .turbo .nuxt .output node_modules"
+  },
+  "dependencies": {
+    "@acme/tokens": "workspace:*",
+    "@acme/ui-vue": "workspace:*",
+    "nuxt": "^4.6.4",
+    "vue": "^3.5.46"
+  },
+  "devDependencies": {
+    "@repo/eslint-config": "workspace:*",
+    "@tailwindcss/vite": "^4.1.0",
+    "eslint": "^8.57.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "5.5.4"
+  }
+}

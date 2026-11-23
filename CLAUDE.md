@@ -8,7 +8,10 @@
 | --- | --- | --- |
 | `apps/web` | `web` | Next.js 15 (App Router) + React 19 + Tailwind v4 앱. Vercel 배포 대상 |
 | `apps/docs` | `docs` | Storybook 8 (react-vite, React 18). UI 컴포넌트 문서 |
+| `apps/docs-vue` | `docs-vue` | Storybook 10 (vue3-vite). Vue 컴포넌트 문서. 6007 포트 |
+| `apps/nuxt` | `web-nuxt` | Nuxt 4 + Vue 3.5 + Tailwind v4 샘플 앱. 3001 포트. 패키지 이름이 `nuxt`이면 의존성 `nuxt`와 충돌해 `web-nuxt`로 둔다 |
 | `packages/ui` | `@acme/ui` | 공유 컴포넌트. tsup으로 빌드(`dist`), `exports`에 등록한 컴포넌트만 import 가능 |
+| `packages/ui-vue` | `@acme/ui-vue` | `@acme/ui`를 Vue로 옮긴 컴포넌트. Vite 라이브러리 모드로 빌드(`dist`), `exports`의 `types`는 `src`의 `.ts` 진입점을 가리킨다 |
 | `packages/icons` | `@acme/icons` | 아이콘 데이터(path, viewBox). 프레임워크 무관, React/Vue 공유. 빌드 없이 TS 원본을 내보낸다. React에서는 `@acme/ui/icon`의 `Icon`으로 그린다 |
 | `packages/tokens` | `@acme/tokens` | 디자인 토큰(`theme.css`, Tailwind v4 `@theme`)과 폰트(`fonts.css`, Pretendard). 프레임워크 무관, React/Vue 공유 |
 | `packages/typescript-config` | `@repo/typescript-config` | 공유 tsconfig (`base`, `react-app`, `react-library`) |
@@ -17,6 +20,9 @@
 
 - UI 패키지명은 `@acme/ui`, 설정 패키지는 `@repo/*`로 스코프가 다르다. 혼동하지 않는다.
 - 새 컴포넌트는 `packages/ui/package.json`의 `exports`에 항목을 추가해야 `@acme/ui/<name>`으로 쓸 수 있다.
+- Vue 컴포넌트는 `packages/ui-vue/src`에 `<name>.vue`(컴포넌트)와 `<name>.ts`(진입점: 타입과 `export { default as <Name> }`)를 둔다. 타입을 `.ts`에 두는 것은 ESLint 타입 검사가 `.vue` 안의 타입을 읽지 못하기 때문이다. 새 컴포넌트는 `package.json`의 `exports`와 `vite.config.ts`의 `build.lib.entry` 둘 다에 넣는다.
+  - API 규칙: 값 바꾸기는 `v-model`(`modelValue`), `ReactNode` props는 slot(kebab-case, 예: `left-icon`), `className`은 Vue 속성 상속(`class`), portal은 `Teleport`, `useId`는 Vue 3.5의 `useId`.
+  - `vite.config.ts`는 tsconfig에서 뺀다. `@vitejs/plugin-vue` 6의 타입 파일이 TypeScript 5.5에서 문법 오류로 읽힌다.
 - 훅(`useState`, `useEffect`, `useRef`, `useId` 등)을 쓰는 공개 컴포넌트는 파일 맨 위에 `"use client";`를 둔다. 없으면 `apps/web`의 서버 컴포넌트에서 import할 때 빌드가 실패한다. tsup이 진입점 dist에 지시어를 유지한다. 내부 조각(`overlay.tsx` 등)은 진입점을 통해서만 쓰이므로 필요 없다. 자기는 훅이 없어도 훅을 쓰는 다른 진입점(예: Pagination이 Select)을 import하면 지시어를 둔다. tsup이 그 진입점을 청크로 나누면서 청크에는 지시어가 남지 않기 때문이다.
 - `apps/web`은 `@acme/ui`와 `@acme/icons`를 `transpilePackages`로 사용하고(`@acme/ui` dist가 TS 원본인 `@acme/icons`를 import하므로 둘 다 필요), `apps/docs`는 React 18, `apps/web`은 React 19다. `@acme/ui`는 `react`를 peerDependency(`^18 || ^19`)로만 둔다. 그 안에서 `JSX.Element` 같은 React 18 전역 타입 대신 `React.JSX.Element`를 쓴다.
 
@@ -26,16 +32,19 @@
 
 ```bash
 pnpm install
-pnpm dev                              # turbo: web(3000) + docs(6006) + ui watch
+pnpm dev                              # turbo: web(3000) + docs(6006) + ui watch + web-nuxt(3001) + docs-vue(6007) + ui-vue watch
 pnpm build                            # 전체 빌드
 pnpm lint                             # 전체 린트
 pnpm turbo run build --filter=web     # web과 의존 패키지(ui)만 빌드
-pnpm --filter docs dev                # Storybook만 실행
+pnpm --filter docs dev                # React Storybook만 실행(6006)
+pnpm --filter docs-vue dev            # Vue Storybook만 실행(6007)
+pnpm --filter web-nuxt dev            # Nuxt 앱만 실행(3001)
 pnpm changeset                        # 변경 이력 추가
 ```
 
 - `apps/web` 단독으로 `next dev`/`next build`를 돌리려면 `@acme/ui`가 먼저 빌드되어 있어야 한다(`dist` 참조). turbo 경유 시에는 `^build`로 자동 처리된다.
-- 타입체크는 각 패키지에서 `npx tsc --noEmit`. 생성되는 `*.tsbuildinfo`는 커밋하지 않는다.
+- 타입체크는 각 패키지에서 `npx tsc --noEmit`(Vue 패키지는 `npx vue-tsc --noEmit`). 생성되는 `*.tsbuildinfo`는 커밋하지 않는다.
+- `apps/nuxt`의 `.nuxt/`(타입, tsconfig)는 `pnpm install`의 `postinstall`(`nuxt prepare`)이 만든다. `apps/nuxt/tsconfig.json`과 `apps/nuxt/.eslintrc.cjs`가 이것을 참조한다.
 
 ## 환경
 
@@ -58,7 +67,7 @@ pnpm changeset                        # 변경 이력 추가
 
 - Tailwind v4 CSS 중심 설정을 사용한다. `tailwind.config.js`를 새로 만들지 않는다.
 - 디자인 토큰은 `packages/tokens/theme.css`의 `@theme`에 정의한다. 앱은 `globals.css`에서 `@import "@acme/tokens/theme.css"`(와 `fonts.css`)로 가져온다. 색상/간격/폰트를 클래스에 임의값(예: `bg-[#2a8af6]`)으로 하드코딩하지 않는다.
-- Storybook(`apps/docs`)도 `.storybook/preview.css`에서 같은 토큰과 폰트를 가져오고, `viteFinal`에 `@tailwindcss/vite`를 등록해 Tailwind v4를 쓴다.
+- Storybook(`apps/docs`, `apps/docs-vue`)도 `.storybook/preview.css`에서 같은 토큰과 폰트를 가져오고, `viteFinal`에 `@tailwindcss/vite`를 등록해 Tailwind v4를 쓴다. Nuxt 앱은 `nuxt.config.ts`의 `vite.plugins`에 등록하고 `app/assets/css/main.css`에서 토큰을 가져온다.
 - 토큰은 Figma `PDS_v2`의 변수 기준이다. 색상, 글자 크기, radius, 그리드(`--grid-*`)는 토큰으로 정의하고, 간격은 Tailwind 기본값을 쓴다(Figma 값 -> 클래스 대응표는 `theme.css` 주석). 브레이크포인트는 Figma 디자인 스타일 값(360, 768, 1024, 1280, 1440)을 `theme.css`에 정의하고 이름은 Tailwind 것(`sm`~`2xl`)을 그대로 쓴다.
 - radius는 Figma 이름을 유지해 `rounded-small`(8px)과 Tailwind `rounded-sm`(4px)이 다르다. 혼동에 주의한다.
 - 다른 패키지의 컴포넌트를 쓰는 CSS에는 `@source` 경로를 명시한다(`globals.css`에 `packages/ui/src` 지정됨).

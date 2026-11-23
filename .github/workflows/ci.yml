@@ -30,6 +30,7 @@ jobs:
       # 스토리 파일은 빌드(tsup, Storybook)가 타입을 검사하지 않아 따로 검사한다
       - run: pnpm --filter @acme/ui typecheck
       - run: pnpm --filter @acme/icons typecheck
+      - run: pnpm --filter @acme/ui-vue typecheck
 
   build:
     runs-on: ubuntu-latest

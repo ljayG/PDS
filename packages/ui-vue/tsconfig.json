@@ -1,0 +1,11 @@
+{
+  "extends": "@repo/typescript-config/base.json",
+  // vite.config.ts는 뺀다: @vitejs/plugin-vue 6의 타입 파일이 TypeScript 5.5에서 문법 오류로 읽힌다(skipLibCheck로도 못 넘김).
+  "include": ["src"],
+  "exclude": ["dist", "node_modules"],
+  "compilerOptions": {
+    "lib": ["dom", "ES2020"],
+    "target": "ES2020",
+    "noEmit": true
+  }
+}
