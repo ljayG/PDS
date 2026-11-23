@@ -53,5 +53,8 @@ export default defineConfig((options) => ({
   format: ["cjs", "esm"],
   dts: true,
   external: ["react"],
+  // 빌드 전에 dist를 비워 지난 빌드의 청크가 쌓이지 않게 한다. watch(dev) 중에는 비우지 않는다
+  // (다시 빌드하는 동안 dist를 읽는 apps/web이 파일이 없어 잠깐 깨지지 않게).
+  clean: !options.watch,
   ...options,
 }));

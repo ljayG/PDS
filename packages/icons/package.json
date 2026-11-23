@@ -5,10 +5,17 @@
   "license": "MIT",
   "description": "PDS 아이콘 데이터(path, viewBox). 프레임워크 코드 없이 React/Vue가 함께 쓴다. 빌드 없이 TS 원본을 내보낸다.",
   "sideEffects": false,
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
   "exports": {
     ".": {
       "types": "./src/index.ts",
       "default": "./src/index.ts"
     }
+  },
+  "devDependencies": {
+    "@repo/typescript-config": "workspace:^",
+    "typescript": "5.5.4"
   }
 }
