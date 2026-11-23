@@ -1,82 +1,37 @@
-# 인수인계 — 2026-11-23-01
+# 인수인계 — 2026-11-23-02
 
 > 새 세션은 이 문서만 읽고 바로 이어서 작업할 수 있어야 합니다.
 > 접속 정보·토큰·고객사 내부 정보는 적지 않습니다. (위치만 표기: "별도 관리")
 
 ## 1. 한 줄 요약
-외부 점검(Antigravity) 피드백을 코드에서 하나씩 검증했다. 맞는 항목은 네 묶음으로 나눠 main에 반영했다(PR #35~#38). 지금 브랜치는 `main` 하나뿐이다.
+Tooltip·Popover가 스크롤할 때 흔들리던 문제를 Select와 같은 방식으로 고쳤고(PR #39), Thumbnail 컴포넌트를 추가했다(PR #40). 둘 다 main에 merge했고, 브랜치는 `main` 하나뿐이다.
 
 ## 2. 현재 상태
 - 작업 폴더: `D:/workspace/playground/PDS`. Claude 앱 메인 세션에서 작업한다.
-- 브랜치: `main` 하나다. 원격과 로컬이 같다. 작업 브랜치는 모두 merge한 뒤 삭제했다.
-- 마지막 커밋: `6890943` (Merge PR #38 chore/audit-decisions). 이 문서 갱신은 아직 커밋하지 않았다.
+- 브랜치: `main` 하나다. 원격과 로컬이 같다. 작업 브랜치는 merge한 뒤 5가지 조건을 확인하고 삭제했다.
+- 마지막 커밋: `ddd5559` (Merge PR #40 feat/thumbnail). 이 문서 갱신은 아직 커밋하지 않았다.
 - 빌드/테스트
-  - PR #35~#38 CI 성공(lint, build, Vercel 3개)
-  - 로컬에서 lint 통과
-  - 타입체크 통과: ui, icons, docs
-  - `pnpm turbo run build --filter=web` 통과
-- 완료한 것(2026-11-20-02 이후)
-  - [x] 외부 점검 검증
-    - 항목마다 실제 코드에서 확인했다.
-    - 틀렸거나 해로운 주장은 반영하지 않았다.
-      - 1-4: StrictMode
-      - 1-8: snackbar 터치
-      - 1-11: `RefObject<T|null>`. React 18 타입에서 `ref=`가 TS2322로 실패한다.
-      - 1-12-b
-      - button-tertiary 테두리
-      - stopPropagation 제안. 효과가 없다.
-    - Antigravity에 전달할 피드백 요약은 채팅으로만 정리했다(파일 없음).
-  - [x] A. 런타임 버그(PR #35)
-    - Pagination에 `"use client"`를 넣었다. Select 진입점을 import하기 때문이다. 이 규칙은 CLAUDE.md에 추가했다.
-    - drag-scroll: 드래그 종료 처리, 버튼 판별, pointerleave 정리
-    - Modal: `justify-center-safe`
-    - Avatar: `Boolean(src)`
-    - EmailAutocomplete: active 범위 보정
-    - TextFieldMulti: 캐럿 복원을 useLayoutEffect로 옮기고, 입력이 포커스를 가진 동안에만 복원한다.
-    - Popover·Tooltip: `defaultPrevented`를 존중한다.
-    - TagList: unmount할 때 rAF를 취소하고 복원한다.
-    - field-input: `useMergedRef`로 바깥 ref를 합친다.
-  - [x] B. 접근성(PR #36)
-    - `field-message.tsx`에 `joinIds`를 두어 aria-describedby를 합친다. 쓰는 곳: TextField, Textarea, SearchBar, TextFieldSelect
-    - Tabs 스크롤 버튼: 누를 때 포커스를 빼앗지 않는다.
-    - TopAppBar: 제목이 없으면 h1을 그리지 않는다.
-    - SearchBar 제안 목록: `aria-label="검색어 제안"`
-    - Calendar
-      - 기간 선택의 라벨: 시작일, 종료일, 선택 기간
-      - 달이 바뀌면 aria-live로 알린다.
-    - overlay: `describedBy`. Modal은 message일 때만 본문을 연결한다.
-    - Carousel
-      - 바깥에서 키보드 포커스가 들어오면 자동 재생을 멈춘다.
-      - 보이지 않는 슬라이드에 `inert`를 건다.
-    - Select 시트: roving tabIndex
-    - StepIndicator 현재 숫자: `text-inverse-static`. 다크에서 대비 때문이다.
-  - [x] C. 빌드·CI(PR #37)
-    - tsup: watch 모드에서는 clean하지 않는다.
-    - CI
-      - `permissions: contents: read`
-      - icons 타입체크 단계
-    - icons 패키지: tsconfig와 typecheck 스크립트
-    - swiper peer를 optional로 바꿨다(`peerDependenciesMeta`).
-    - docs
-      - lint 대상: `.storybook`, `vite.config.ts`
-      - tsconfig include: `.storybook/*.ts`
-      - clean에 `storybook-static`
-      - `@types/react@^18.3`, vite ^5.4.21
-    - main.js에서 쓰지 않는 alias를 지웠다.
-    - 버전: next ^15.5.7, tailwind ^4.1.0
-    - changeset ignore: `docs`
-  - [x] D. 결정 항목(PR #38, 사용자가 추천안 선택)
-    - href를 받는 7개 컴포넌트에 TSDoc 안내를 달았다. 신뢰할 수 없는 주소는 쓰는 쪽에서 검증하라는 내용이다. React 18은 `javascript:` 주소를 그대로 렌더한다.
-    - Calendar 키보드: 키보드 경로는 DatePicker 직접 입력이다(사용자 제안). Calendar는 Tab 이동을 유지한다. 이 내용을 문서로 남겼다.
-    - Carousel inert
-      - props가 바뀌어도 다시 맞춘다.
-      - 포커스가 있는 슬라이드는 제외한다.
-    - Snackbar
-      - `role="status"`, `aria-live="polite"`
-      - duration을 생략했고 액션이 있으면 저절로 닫지 않는다(WCAG 2.2.1).
-      - 스토리 NoAutoClose를 AutoClose로 바꿨다.
-    - IconData 타입: 크기를 하나 이상 넣어야 한다. 24를 필수로 하지 않은 이유는 chevronDown에 24가 없기 때문이다.
-    - workspace 표기를 `workspace:*`로 통일했다.
+  - PR #39, #40 CI 성공(lint, build, Vercel 3개)
+  - 로컬
+    - 타입체크 통과: ui, docs
+    - `ui` 전체 lint 통과
+    - `pnpm turbo run build --filter=web` 통과(PR #40)
+- 완료한 것(2026-11-23-01 이후)
+  - [x] Tooltip·Popover 스크롤 흔들림 수정(PR #39)
+    - 원인: `floating.ts`가 fixed 좌표를 scroll 이벤트마다 JS로 다시 계산했다. 그래서 한 프레임씩 늦게 따라왔다. 측정해 보니 스크롤한 프레임마다 스크롤 양만큼 어긋났다.
+    - 수정: Select(PR #33)와 같은 방식으로 바꿨다.
+      - 페이지 스크롤: 문서 좌표(absolute)로 둔다.
+      - anchor positioning을 지원하면 `calc(anchor(left/top) + px)`로 트리거에 붙인다.
+      - fixed·top layer 조상이 있거나 Popover API가 없으면 fixed로 둔다.
+      - 뒤집기, 가장자리 밀기, 꼬리 위치는 JS로 계산하던 그대로다. 값은 소수 둘째 자리에서 잘라 같은 값이면 다시 렌더하지 않는다.
+      - `position-visibility: always`로 기존 동작(가려져도 보임)을 유지했다.
+    - 결과: 페이지 스크롤에서 어긋남 0(anchor 지원·미지원 모두). 스크롤 상자 안은 Select와 같은 DOM 측정 한계로 60px이 측정된다(눈으로는 확인하지 않음).
+  - [x] Thumbnail 추가(PR #40, `@acme/ui/thumbnail`)
+    - Figma `11431:63433`. props는 `src`, `alt`(필수, 장식이면 `""`), `ratio`(1:1 기본, 4:3, 16:9, 3:4), `className`
+    - 폭은 부모를 따르고 aspect로 높이를 정한다. 이미지는 `object-cover`이고 radius는 0이다.
+    - 이미지가 없거나 실패하면 `surface-neutral-subtler` 배경만 그린다(Avatar와 같은 failedSrc 방식). 빈 상태도 `role="img"`로 alt를 읽는다.
+    - span으로 그린다. 누르는 동작은 쓰는 쪽이 링크나 버튼으로 감싼다.
+    - Storybook 측정 결과가 Figma와 같다: 240x240, 240x180, 240x135(3:4는 240x320).
 - 진행 중인 것: 없음
 
 ## 3. 다음에 할 일 (우선순위 순)
@@ -85,9 +40,16 @@
    - 형식 힌트(예: YYYY.MM.DD)
    - 잘못 입력했을 때의 오류 문구
    - 문구는 사용자 확인이 필요하다.
-3. Tooltip·Popover(`floating.ts`)가 스크롤할 때 흔들리는지 확인한다. Select처럼 fixed 좌표를 JS로 다시 계산하는 구조다. 흔들리면 PR #33 방식으로 바꾼다(문서 좌표, anchor positioning).
+3. PR #39에서 확인하지 못한 것을 본다.
+   - Modal·BottomSheet 안 Tooltip·Popover(fixed 경로)
+   - 화면 가장자리에서 뒤집히거나 밀리는 순간
+   - 스크롤 상자 안에서 눈으로 본 흔들림
 4. CI에 docs 타입체크를 넣을지 검토한다. 지금은 로컬에서만 통과를 확인했다.
 5. 디자이너에게 전달할 것을 모아 전한다. 각 PR 본문에 있다.
+   - Thumbnail(PR #40 본문)
+     - 3:4 variant가 없다(가이드 글에만 있음).
+     - 빈 상태와 로딩 상태 디자인이 없다.
+     - 가이드의 `object-fit: cover` 문장이 모순된다("잘리지 않고"라고 적었지만 cover는 잘린다).
    - 외부 점검에서 나온 것(PR #38 본문)
      - Snackbar
        - Figma는 alert인데 구현은 status다.
@@ -116,28 +78,25 @@
 ## 4. 결정 사항과 이유
 | 결정 | 이유 | 버린 대안 |
 |---|---|---|
-| 외부 점검은 코드에서 검증한 항목만, 성격별 4묶음(A 런타임, B 접근성, C 빌드·CI, D 결정)으로 반영 | 틀린 주장이 섞여 있었다. 묶음별 PR로 리뷰 범위를 좁힌다 | 일괄 반영 |
-| `RefObject<T>` 유지(`T \| null` 아님) | React 18 타입(docs)에서 `ref=`가 TS2322로 실패 | 점검 제안 |
-| href는 막지 않고 TSDoc으로 안내 | 검증 위치는 데이터를 아는 쪽이다. React 19는 이미 막는다 | 컴포넌트에서 `javascript:` 필터 |
-| Calendar 키보드는 DatePicker 직접 입력으로 해결 | 사용자 제안. 그리드 화살표 이동보다 입력이 간단하고 접근성 목적을 충족 | Calendar에 APG 그리드 키보드 |
-| Snackbar는 status(polite). 액션이 있고 duration을 생략하면 저절로 닫지 않음 | 액션을 누를 시간을 보장(WCAG 2.2.1) | Figma alert, 항상 5초 |
-| Carousel inert는 다른 슬라이드로 갈 키보드 수단(화살표·점)이 있을 때만 | 숫자형만 있으면 Tab으로 넘어가는 것이 유일한 길 | 항상 inert |
-| IconData는 크기 하나 이상 필수 | 24가 없는 아이콘(chevronDown)이 있다 | 24 필수 |
-| 이전 결정(Select 따라가기, sticky 등) | 유지 | `archive/2026-11-20-02.md` 4번 |
+| Tooltip·Popover는 문서 좌표 + anchor positioning(Select와 같은 방식) | JS로 좌표를 고치면 스크롤보다 한 프레임 늦다 | fixed 좌표 + scroll마다 재계산 |
+| 뒤집기·가장자리 밀기·꼬리 계산은 JS로 유지하고, anchor는 트리거 기준 거리로만 쓴다 | 기존 배치 규칙을 그대로 두면서 스크롤만 브라우저에 맡긴다 | anchor fallback(position-try)으로 전부 옮기기 |
+| `position-visibility: always` | 미지원 브라우저·이전 동작과 같게(가려져도 보임) | Chrome 기본값(anchors-visible), Select처럼 가려지면 닫기 |
+| Thumbnail 비율 4개(3:4 포함) | 가이드 글이 세로형 용도를 명시 | Figma variant 3개만 |
+| Thumbnail 빈 상태는 배경색만 | Figma 더미의 X자는 자리 표시로 봄 | X자 SVG 그리기 |
+| Thumbnail 클릭은 쓰는 쪽이 감싼다(span) | Card·Chip·List 슬롯에 그대로 넣고, Figma에 없는 hover 스타일을 만들지 않음 | href·onClick props |
+| 이미지 실패 처리 공통 훅은 아직 만들지 않음 | Avatar와 3~4줄 중복, 쓰는 곳 2곳 | `useImageFallback` 추출 |
+| 이전 결정 | 유지 | `archive/2026-11-23-01.md` 4번 |
 
 ## 5. 막힌 점 / 미해결 이슈
-- 문제: 일부 lint 규칙과 TS 대상이 충돌한다.
-  - `prefer-named-capture-group`이 이름 붙은 그룹을 요구한다.
-  - 그런데 docs tsconfig 대상에서는 이름 붙은 그룹이 TS1503 오류다.
-  - 그래서 `preview.ts`는 번호 그룹에 eslint-disable을 붙였다.
-- 문제: docs의 `eslint .`가 `storybook-static`에서 멈췄다. lint 대상 경로를 명시해서 해결했다.
-- 문제: ego-browser 백그라운드 탭에서는 프레임이 돌지 않는다.
-  - scroll 이벤트가 생기려면 `page.mouse.wheel`을 쓰거나 스크린샷으로 프레임을 진행시킨다.
-  - `element.click()`에는 pointerdown이 없다. `page.mouse.click`을 쓴다.
+- 문제: 스크롤 상자 안에서 anchor로 붙인 요소는 DOM 측정(rAF의 getBoundingClientRect)으로 같은 프레임 정렬을 확인할 수 없다. Select(PR #33)도 같은 값(스크롤 양만큼)이 나온다. 확인하려면 눈으로 봐야 한다.
+- 문제: Storybook 개발 서버는 새 컴포넌트 파일의 Tailwind 클래스를 스캔하지 않는다. `touch`로도 안 된다. 다시 띄워야 한다.
+- 문제: ego-browser
+  - 백그라운드 탭에서는 프레임이 돌지 않는다. 스크린샷을 찍어 프레임을 진행시킨다.
+  - 새 task space에서는 `page.focus()`가 focusin을 일으키지 않을 수 있다. Tooltip은 마우스를 트리거 밖에 둔 채 `keyboard.press("Tab")`으로 연다. 클릭으로 열면 마우스가 벗어날 때 닫힌다.
 - 미확인
   - Safari·Firefox 실기기
   - 실제 터치 기기
-  - 스크린리더 실청취: Snackbar, Calendar 달 변경 알림, Carousel
+  - 스크린리더 실청취: Snackbar, Calendar 달 변경 알림, Carousel, Thumbnail
   - Modal 본문을 실제로 스크롤할 때 Select 동작
 
 ## 6. 주의사항
@@ -148,6 +107,7 @@
   - `select-popup.tsx`의 `useTopLayerList`를 바꾸면 다음을 확인한다.
     - Select, TextFieldSelect, Calendar 년·월, DatePicker
     - `Samples/SelectOverflow`
+  - `floating.ts`의 `useFloating`을 바꾸면 Tooltip과 Popover를 둘 다 확인한다. anchor를 지원할 때와 지원하지 않을 때(`CSS.supports`를 막음)를 둘 다 본다.
 - 알려진 함정
   - 훅을 쓰는 공개 컴포넌트는 맨 위에 `"use client";`를 둔다. 훅을 쓰는 다른 진입점을 import해도 둔다(Pagination). 청크에는 지시어가 남지 않기 때문이다.
   - `@acme/ui` 안에서는 React 18과 19 타입을 둘 다 통과해야 한다. 바꾼 뒤에는 docs 타입체크도 돌린다.
@@ -159,7 +119,8 @@
     - useState 이름 규칙(hook-use-state)
   - 타입체크가 남긴 `*.tsbuildinfo`는 커밋하지 않고 지운다.
   - 이 PC에는 `python`이 없다.
-  - 새 스토리 파일을 추가하면 Storybook을 다시 띄워야 한다.
+  - 새 스토리나 컴포넌트 파일을 추가하면 Storybook을 다시 띄워야 한다. 그래야 스토리 목록과 Tailwind 클래스가 반영된다.
+  - 지금 6006의 Storybook은 이전 세션이 앱 미리보기(`preview_start("storybook")`)로 띄운 것이다. 세션이 끝나면 꺼질 수 있다.
 - 작업 규칙(세션 합의, 새 세션에서 다시 확인)
   - 커밋·push·PR·merge·브랜치 삭제·Vercel·설정 변경은 매번 따로 승인받는다. 원격 main 보호 규칙은 바꾸지 않는다.
   - 브랜치는 merge된 것만, 5가지 조건을 확인하고 보고한 뒤 승인을 받아 지운다.
@@ -169,6 +130,7 @@
     - Figma 확인은 figma-inspector(Sonnet)에 맡긴다.
     - 브라우저 확인은 ego-browser로 한다.
   - 판단이 갈리는 동작이나 API는 구현하기 전에 묻는다. 확인하지 못한 항목은 통과로 쓰지 않는다. CI는 폴링하지 않는다.
+  - 새 컴포넌트는 브랜치(`feat/<name>`)에서 작업하고 PR로 올린다. merge는 merge commit 방식이다(`--delete-branch`는 쓰지 않는다).
 
 ## 7. 실행 방법
 ```bash
@@ -183,18 +145,14 @@ pnpm turbo run build --filter=web
 ```
 
 ## 8. 관련 파일
-- `packages/ui/src/field-message.tsx`: `joinIds`(aria-describedby 합치기)
-- `packages/ui/src/field-input.tsx`: `useMergedRef`
-- `packages/ui/src/carousel.tsx`: 자동 재생 정지, 보이지 않는 슬라이드 inert
-- `packages/ui/src/snackbar.tsx`: status, 액션이 있을 때 저절로 닫지 않는 처리
-- `packages/ui/src/calendar.tsx`, `date-picker.tsx`: 기간 라벨, 달 변경 알림, 키보드 경로 문서
-- `packages/icons/src/types.ts`: IconData(크기 하나 이상)
-- `.github/workflows/ci.yml`: lint, build, icons 타입체크
-- `packages/ui/src/floating.ts`: Tooltip·Popover 위치. 다음에 할 일 3번의 대상
-- `docs/handoff/archive/2026-11-20-02.md`: 직전 인수인계
+- `packages/ui/src/floating.ts`: Tooltip·Popover 위치(문서 좌표, anchor, fixed 경로)
+- `packages/ui/src/select-popup.tsx`: `useTopLayerList`(같은 방식의 Select 목록)
+- `packages/ui/src/thumbnail.tsx`, `thumbnail.stories.tsx`: Thumbnail
+- `packages/ui/src/avatar.tsx`: 이미지 실패 처리(Thumbnail과 같은 방식)
+- `docs/handoff/archive/2026-11-23-01.md`: 직전 인수인계
 - 관련 링크
-  - Figma `PDS_v2_leejw`(fileKey `jaF0jPAMqPXRfNNIAOSwgb`, 주소는 별도 관리)
-  - GitHub `origin`(Private): PR #35, #36, #37, #38
+  - Figma `PDS_v2_leejw`(fileKey `jaF0jPAMqPXRfNNIAOSwgb`, 주소는 별도 관리). Thumbnail `11431:63433`
+  - GitHub `origin`(Private): PR #39, #40
 
 ## 9. 새 세션 시작 지시문
 > `D:/workspace/playground/PDS`에서 docs/handoff/CURRENT.md를 읽고 현재 상태를 짧게 요약해 확인받아. 먼저 현재 브랜치, 미커밋 변경, `main`과 `origin/main`이 같은지 확인해. "3. 다음에 할 일"은 사용자가 고른 것부터 진행하고, 커밋·push·PR·merge·브랜치 삭제·Vercel 작업은 승인 없이 하지 마.
