@@ -10,6 +10,30 @@
     "./button": {
       "types": "./src/button.ts",
       "import": "./dist/button.js"
+    },
+    "./button-text": {
+      "types": "./src/button-text.ts",
+      "import": "./dist/button-text.js"
+    },
+    "./button-icon": {
+      "types": "./src/button-icon.ts",
+      "import": "./dist/button-icon.js"
+    },
+    "./button-floating": {
+      "types": "./src/button-floating.ts",
+      "import": "./dist/button-floating.js"
+    },
+    "./button-link": {
+      "types": "./src/button-link.ts",
+      "import": "./dist/button-link.js"
+    },
+    "./button-group": {
+      "types": "./src/button-group.ts",
+      "import": "./dist/button-group.js"
+    },
+    "./icon": {
+      "types": "./src/icon.ts",
+      "import": "./dist/icon.js"
     }
   },
   "scripts": {
@@ -32,5 +56,8 @@
     "vite": "^5.4.21",
     "vue": "^3.5.46",
     "vue-tsc": "^3.3.14"
+  },
+  "dependencies": {
+    "@acme/icons": "workspace:*"
   }
 }

@@ -290,6 +290,10 @@ importers:
         version: 5.5.4
 
   packages/ui-vue:
+    dependencies:
+      '@acme/icons':
+        specifier: workspace:*
+        version: link:../icons
     devDependencies:
       '@repo/eslint-config':
         specifier: workspace:*
