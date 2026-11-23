@@ -9,11 +9,18 @@ export default defineConfig({
     lib: {
       entry: {
         button: "src/button.ts",
+        "button-text": "src/button-text.ts",
+        "button-icon": "src/button-icon.ts",
+        "button-floating": "src/button-floating.ts",
+        "button-link": "src/button-link.ts",
+        "button-group": "src/button-group.ts",
+        icon: "src/icon.ts",
       },
       formats: ["es"],
     },
     rollupOptions: {
-      external: ["vue"],
+      // @acme/icons는 React(@acme/ui, tsup)처럼 번들에 넣지 않고 import로 남긴다(dependencies에 있다).
+      external: ["vue", "@acme/icons"],
     },
   },
 });
