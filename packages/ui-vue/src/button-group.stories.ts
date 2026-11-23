@@ -1,14 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
 import { ellipsisHorizontal } from "@acme/icons";
+import { ref } from "vue";
 import { Button } from "./button";
 import { ButtonGroup } from "./button-group";
 import { ButtonIcon } from "./button-icon";
 import { ButtonText } from "./button-text";
+import { Checkbox } from "./checkbox";
 import { Icon } from "./icon";
 import type { ButtonGroupAlign, ButtonGroupType } from "./button-group";
 
 // React 스토리(packages/ui/src/button-group.stories.tsx)와 같은 구성이다.
-// Dismiss(가로)는 Checkbox가 필요해 Vue Checkbox를 옮기는 2단계에서 추가한다.
 interface Args {
   align?: ButtonGroupAlign;
   type?: ButtonGroupType;
@@ -68,6 +69,22 @@ export const WithIcon: Story = {
   render: group(
     '<ButtonIcon aria-label="더보기"><Icon :icon="ellipsisHorizontal" /></ButtonIcon><Button size="medium">버튼</Button>',
   ),
+};
+
+// dismiss 가로: 체크박스는 왼쪽, medium 버튼들은 오른쪽에 붙는다
+export const Dismiss: Story = {
+  args: { type: "dismiss" },
+  render: (args) => ({
+    components: { Button, ButtonGroup, Checkbox },
+    setup: () => ({ args, hide: ref(true) }),
+    template: `
+      <ButtonGroup v-bind="args">
+        <Checkbox v-model="hide" size="medium">다시 보지 않기</Checkbox>
+        <Button size="medium" variant="tertiary">버튼</Button>
+        <Button size="medium">버튼</Button>
+      </ButtonGroup>
+    `,
+  }),
 };
 
 // dismiss 세로: 버튼은 전체 폭, 텍스트 버튼은 가운데 내용 폭

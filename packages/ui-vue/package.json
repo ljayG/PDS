@@ -66,6 +66,18 @@
     "./indicator": {
       "types": "./src/indicator.ts",
       "import": "./dist/indicator.js"
+    },
+    "./checkbox": {
+      "types": "./src/checkbox.ts",
+      "import": "./dist/checkbox.js"
+    },
+    "./radio": {
+      "types": "./src/radio.ts",
+      "import": "./dist/radio.js"
+    },
+    "./toggle": {
+      "types": "./src/toggle.ts",
+      "import": "./dist/toggle.js"
     }
   },
   "scripts": {
