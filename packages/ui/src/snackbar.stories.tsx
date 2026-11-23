@@ -104,7 +104,7 @@ function Demo({
   );
 }
 
-// Figma 가이드: 화면 아래. 5초 뒤 닫히고, 마우스를 올리거나 버튼에 포커스가 있으면 멈춘다. 버튼을 누르면 닫힌다.
+// Figma 가이드: 화면 아래. 액션 버튼이 있어 저절로 닫히지 않고(WCAG 2.2.1), 버튼을 누르면 닫힌다.
 export const Bottom: Story = {
   render: () => <Demo position="bottom" />,
 };
@@ -114,9 +114,9 @@ export const Top: Story = {
   render: () => <Demo position="top" />,
 };
 
-// duration={null}: 버튼을 누르기 전까지 닫히지 않는다.
-export const NoAutoClose: Story = {
-  render: () => <Demo duration={null} position="bottom" />,
+// duration을 주면 액션이 있어도 그 시간 뒤 닫힌다. 마우스를 올리거나 버튼에 포커스가 있으면 멈춘다.
+export const AutoClose: Story = {
+  render: () => <Demo duration={5000} position="bottom" />,
 };
 
 // 모달이 열린 동안에는 바깥이 비활성이라 스낵바 액션을 누를 수 없다. 모달을 닫고 스낵바를 띄운다.

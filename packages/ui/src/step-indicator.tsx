@@ -5,7 +5,7 @@ export interface StepItem {
   title: string;
   /** 보조 설명(Figma Optional label). horizontal, vertical에서만 보인다. */
   description?: string;
-  /** 주면 이 단계(원, 라벨, 뒤 선)가 링크가 된다. 상태와 상관없이 href를 준 단계만 링크다. */
+  /** 주면 이 단계(원, 라벨, 뒤 선)가 링크가 된다. 상태와 상관없이 href를 준 단계만 링크다. 신뢰할 수 없는 값(사용자 입력, 외부 데이터)에서 온 주소는 쓰는 쪽에서 검증한다(javascript: 등). React 19는 javascript: 주소를 막지만 React 18은 그대로 렌더한다. */
   href?: string;
 }
 

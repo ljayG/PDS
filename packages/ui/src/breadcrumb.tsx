@@ -7,7 +7,7 @@ import { Icon } from "./icon";
 export interface BreadcrumbItem {
   /** 항목 이름. */
   label: string;
-  /** 이동할 주소. 마지막 항목(현재 페이지)을 빼고는 꼭 준다(없으면 키보드로 이동할 수 없다). */
+  /** 이동할 주소. 마지막 항목(현재 페이지)을 빼고는 꼭 준다(없으면 키보드로 이동할 수 없다). 신뢰할 수 없는 값(사용자 입력, 외부 데이터)에서 온 주소는 쓰는 쪽에서 검증한다(javascript: 등). React 19는 javascript: 주소를 막지만 React 18은 그대로 렌더한다. */
   href?: string;
   /** 앱의 라우터로 이동하려면 여기서 기본 동작을 막고 이동한다(예: Next.js `router.push`). */
   onClick?: React.MouseEventHandler<HTMLAnchorElement>;
