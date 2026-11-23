@@ -174,3 +174,8 @@ export function FieldMessage({
     </p>
   );
 }
+
+/** aria-describedby용 id들을 공백으로 잇는다. 쓰는 쪽이 넘긴 값과 내부 메시지 id를 함께 읽게 한다(덮어쓰지 않는다). */
+export function joinIds(...ids: (string | false | undefined)[]): string | undefined {
+  return ids.filter(Boolean).join(" ") || undefined;
+}

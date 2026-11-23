@@ -8,6 +8,7 @@ import {
   FieldMessage,
   fieldBoxWithin,
   pickMessage,
+  joinIds,
 } from "./field-message";
 import { Icon } from "./icon";
 
@@ -94,6 +95,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       onKeyDown,
       onFocus,
       onBlur,
+      "aria-describedby": describedByProp,
       ...other
     },
     ref,
@@ -161,7 +163,7 @@ export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
             {layout === "row" ? labelElement("min-w-16 shrink-0 text-text-subtle") : null}
             <FieldInput
               align={align}
-              aria-describedby={message ? messageId : undefined}
+              aria-describedby={joinIds(describedByProp, message && messageId)}
               // 자동완성과 브라우저 자동 채우기 목록이 겹치지 않게 끈다. 넘기면 그 값을 쓴다.
               autoComplete={emailDomains ? "off" : undefined}
               header={fullLabel}

@@ -484,6 +484,10 @@ function ScrollButton({
         <ButtonIcon
           aria-label={start ? "이전 탭 보기" : "다음 탭 보기"}
           onClick={onClick}
+          // aria-hidden 안이라 마우스로 눌러도 포커스를 받지 않게 한다(포커스가 숨긴 요소에 남지 않게).
+          onMouseDown={(event) => {
+            event.preventDefault();
+          }}
           size="small"
           tabIndex={-1}
           variant="outlined"

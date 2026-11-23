@@ -8,6 +8,7 @@ import {
   fieldBoxWithin,
   keepFocus,
   pickMessage,
+  joinIds,
 } from "./field-message";
 import { Icon } from "./icon";
 import { HighlightMatch, listBase, listPlacement, listSizes, optionBase } from "./select-popup";
@@ -88,6 +89,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
     onBlur,
     onCompositionStart,
     onCompositionEnd,
+    "aria-describedby": describedByProp,
     ...other
   },
   ref,
@@ -193,7 +195,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
             aria-activedescendant={open && active >= 0 ? optionId(active) : undefined}
             aria-autocomplete={combobox ? "list" : undefined}
             aria-controls={open ? listId : undefined}
-            aria-describedby={message ? messageId : undefined}
+            aria-describedby={joinIds(describedByProp, message && messageId)}
             aria-expanded={combobox ? open : undefined}
             disabled={disabled}
             enterKeyHint="search"
@@ -243,6 +245,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
         </div>
         {open ? (
           <ul
+            aria-label="검색어 제안"
             className={`${listBase} ${listPlacement.below} ${list.list}`}
             id={listId}
             // 목록을 눌러도 입력 포커스를 유지해 blur로 닫히지 않게 한다.

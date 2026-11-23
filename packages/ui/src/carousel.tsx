@@ -85,7 +85,18 @@ export function Carousel({
   const showBottom = showDots || autoplayOn;
 
   return (
-    <section aria-label={ariaLabel} aria-roledescription="캐러셀" className={className}>
+    // 키보드 포커스가 캐러셀 바깥에서 안으로 들어오면 자동 재생을 멈춘다(APG Carousel). 다시 켜는 건 재생 버튼으로만 한다.
+    // 안에서 옮겨 다니는 포커스는 무시한다(재생을 다시 켠 뒤 점·화살표로 Tab해도 계속 재생).
+    // 마우스 클릭 포커스는 제외한다(정지 버튼을 누를 때 포커스로 먼저 멈춰 클릭이 재생으로 바뀌는 것을 막는다).
+    <section
+      aria-label={ariaLabel}
+      aria-roledescription="캐러셀"
+      className={className}
+      onFocus={(event) => {
+        const fromOutside = !event.currentTarget.contains(event.relatedTarget as Node | null);
+        if (autoplayOn && fromOutside && event.target.matches(":focus-visible")) swiperRef.current?.autoplay.stop();
+      }}
+    >
       <div className="relative">
         <Swiper
           a11y={{ containerMessage: null, itemRoleDescriptionMessage: "슬라이드", slideLabelMessage: "{{index}} / {{slidesLength}}" }}

@@ -106,9 +106,15 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
   // 값과 defaultMonth가 없으면 오늘이 정해질 때까지 달력을 숨긴다. 그동안 placeholderMonth로 자리만 잡는다.
   const view = pickedView ?? (today ? parseMonth(today) : placeholderMonth);
   const hidden = !pickedView && !today;
+  // 사용자가 달을 바꾸면 바뀐 년·월을 스크린리더에 알린다(첫 화면에서는 읽지 않게 바꾼 뒤에만 채운다).
+  const [announce, setAnnounce] = useState(false);
+  const moveView = (next: { year: number; month: number }): void => {
+    setPickedView(next);
+    setAnnounce(true);
+  };
   const shiftMonth = (offset: number): void => {
     const date = new Date(view.year, view.month - 1 + offset, 1);
-    setPickedView({ year: date.getFullYear(), month: date.getMonth() + 1 });
+    moveView({ year: date.getFullYear(), month: date.getMonth() + 1 });
   };
   const viewKey = `${view.year}-${pad(view.month)}`;
 
@@ -169,8 +175,17 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
       state = `cursor-pointer ${text} hover:bg-action-neutral-hover active:bg-action-neutral-pressed ${todayBorder}`;
     }
 
+    // 기간 선택은 시작·끝·사이를 색으로만 구분해서 문구로도 알린다.
+    let periodText = "";
+    if (props.type === "period") {
+      if (value === range.start && value === range.end) periodText = "시작일, 종료일";
+      else if (value === range.start) periodText = "시작일";
+      else if (value === range.end) periodText = "종료일";
+      else if (inRange) periodText = "선택 기간";
+    }
     const label = [
       `${date.getFullYear()}년 ${date.getMonth() + 1}월 ${day}일 ${weekdays[date.getDay()]}요일`,
+      periodText,
       holiday ? "공휴일" : "",
       event ?? "",
     ]
@@ -206,6 +221,9 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
 
   return (
     <div className={["flex flex-col pb-3", hidden ? "invisible" : "", className].filter(Boolean).join(" ")}>
+      <span aria-live="polite" className="sr-only">
+        {announce ? `${view.year}년 ${view.month}월` : ""}
+      </span>
       <div className="relative flex items-center gap-4 py-2" ref={headerRef}>
         <button
           aria-label="이전 달"
@@ -224,7 +242,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
             id={`${baseId}-year`}
             name="연도"
             onChange={(year) => {
-              setPickedView({ ...view, year });
+              moveView({ ...view, year });
             }}
             options={yearOptions}
             text={`${view.year}년`}
@@ -235,7 +253,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
             id={`${baseId}-month`}
             name="월"
             onChange={(month) => {
-              setPickedView({ ...view, month });
+              moveView({ ...view, month });
             }}
             options={monthOptions}
             text={`${view.month}월`}

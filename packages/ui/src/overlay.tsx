@@ -9,6 +9,8 @@ interface OverlayProps {
   /** 화면 전체를 덮는 `<dialog>`의 클래스. 패널 위치와 열기/닫기 전환을 정한다. */
   className: string;
   labelledBy: string;
+  /** 본문 id. 열릴 때 포커스가 하단 버튼으로 가도 스크린리더가 본문(확인 문구)을 함께 읽게 한다. */
+  describedBy?: string;
   children: React.ReactNode;
 }
 
@@ -48,6 +50,7 @@ export function Overlay({
   onClose,
   className,
   labelledBy,
+  describedBy,
   children,
 }: OverlayProps): React.JSX.Element {
   const ref = useRef<HTMLDialogElement>(null);
@@ -70,6 +73,7 @@ export function Overlay({
   return (
     // eslint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/no-noninteractive-element-interactions -- 딤 클릭은 보조 수단이고 키보드는 Esc(onCancel)가 같은 동작을 한다
     <dialog
+      aria-describedby={describedBy}
       aria-labelledby={labelledBy}
       className={`${overlayBase} ${className}`}
       // Esc: 브라우저가 바로 닫지 않게 막고 onClose로 넘긴다.

@@ -69,6 +69,7 @@ export function Modal({
   children,
 }: ModalProps): React.JSX.Element {
   const titleId = useId();
+  const bodyId = useId();
 
   if (type === "full") {
     return (
@@ -92,7 +93,7 @@ export function Modal({
         {title}
       </h2>
       {children ? (
-        <div className={`text-body-medium text-text-subtle ${isMessage ? "text-center" : ""}`}>
+        <div className={`text-body-medium text-text-subtle ${isMessage ? "text-center" : ""}`} id={bodyId}>
           {children}
         </div>
       ) : null}
@@ -100,7 +101,15 @@ export function Modal({
   );
 
   return (
-    <Overlay className={overlays[type]} labelledBy={titleId} onClose={onClose} open={open}>
+    // 본문(aria-describedby)은 확인 문구인 message만 연결한다. contents·full은 긴 글이나 목록이 올 수 있어
+    // 열릴 때 전부 이어 읽히면 장황하다.
+    <Overlay
+      className={overlays[type]}
+      describedBy={isMessage && children ? bodyId : undefined}
+      labelledBy={titleId}
+      onClose={onClose}
+      open={open}
+    >
       <div className={panel}>
         <div className="flex min-h-16 flex-col items-center gap-4">
           {isMessage && image ? (
