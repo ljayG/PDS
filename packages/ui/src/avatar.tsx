@@ -56,7 +56,8 @@ export function Avatar({
   // 불러오지 못한 주소를 기억한다. 주소가 바뀌면 다시 이미지를 시도한다.
   const [failedSrc, setFailedSrc] = useState<string>();
   const label = alt ?? `${name}님 프로필 사진`;
-  const showImage = src !== undefined && src !== failedSrc;
+  // 빈 문자열도 이미지 없음으로 본다(React 19는 src=""를 빼고 그려 error가 나지 않아 이니셜로 바뀌지 않는다).
+  const showImage = Boolean(src) && src !== failedSrc;
 
   return (
     <span

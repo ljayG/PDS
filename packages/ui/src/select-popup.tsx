@@ -280,12 +280,14 @@ export function useSelectPopup({
   const selectedIndex = options.findIndex((option) => option.value === selected);
 
   const [mode, setMode] = useState<Mode>(null);
-  const [active, setActive] = useState(0);
+  const [activeState, setActiveState] = useState(0);
+  // 열린 채 options가 줄 수 있어 마지막 항목 안으로 맞춘다. 빈 목록이면 가리킬 항목이 없다.
+  const active = Math.min(activeState, options.length - 1);
   // 막 열었을 때 선택 항목이 보이게 스크롤한다(마우스 hover로 활성 항목이 바뀔 때는 스크롤하지 않는다).
   const scrollToActive = useRef(false);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const activeId = mode === "dropdown" ? optionId(active) : undefined;
+  const activeId = mode === "dropdown" && active >= 0 ? optionId(active) : undefined;
 
   const open = (): void => {
     if (locked || options.length === 0) return;
@@ -294,7 +296,7 @@ export function useSelectPopup({
       return;
     }
     scrollToActive.current = true;
-    setActive(Math.max(selectedIndex, 0));
+    setActiveState(Math.max(selectedIndex, 0));
     setMode("dropdown");
   };
   const close = (): void => {
@@ -348,13 +350,12 @@ export function useSelectPopup({
     };
     if (key in moves) {
       event.preventDefault();
-      setActive(moves[key]);
+      setActiveState(moves[key]);
       // 활성 항목이 그대로여도(예: 맨 위에서 Home) 목록을 스크롤했을 수 있어 바로 맞춘다.
       document.getElementById(optionId(moves[key]))?.scrollIntoView({ block: "nearest" });
     } else if (key === "Enter" || key === " ") {
       event.preventDefault();
-      // 열린 채 options가 줄었을 수 있다.
-      const option = active < options.length ? options[active] : undefined;
+      const option = active >= 0 ? options[active] : undefined;
       if (option) choose(option);
     } else if (key === "Escape") {
       event.preventDefault();
@@ -382,7 +383,7 @@ export function useSelectPopup({
           id: optionId(index),
           // 터치 스크롤 중에 회색 배경이 남지 않게 마우스일 때만 따라간다.
           onPointerMove: (event) => {
-            if (event.pointerType === "mouse") setActive(index);
+            if (event.pointerType === "mouse") setActiveState(index);
           },
         };
     let highlight = "";

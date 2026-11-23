@@ -1,6 +1,7 @@
 "use client";
 
 import { forwardRef, useEffect, useRef } from "react";
+import { useMergedRef } from "./field-input";
 
 export type CheckboxSize = "large" | "medium";
 /** box: 테두리가 있는 사각형 체크박스, check: 박스 없이 체크 표시만 있는 형태. */
@@ -116,11 +117,7 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
     const isBox = variant === "box";
     const inputRef = useRef<HTMLInputElement | null>(null);
     // 내부 ref(indeterminate 반영용)와 소비자가 넘긴 ref를 함께 채운다.
-    const setRef = (node: HTMLInputElement | null): void => {
-      inputRef.current = node;
-      if (typeof ref === "function") ref(node);
-      else if (ref) ref.current = node;
-    };
+    const setRef = useMergedRef(inputRef, ref);
     useEffect(() => {
       if (inputRef.current)
         inputRef.current.indeterminate = isBox && indeterminate;

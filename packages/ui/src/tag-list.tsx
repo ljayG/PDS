@@ -139,16 +139,27 @@ export function TagList({
   }, [sticky, stickyTop, expanded]);
 
   // 닫힘이 반영된 다음 프레임의 레이아웃이 끝난 뒤(두 번째 프레임) anchoring을 되돌린다.
+  // 되돌리기 전에 사라지면 프레임을 취소하고 바로 되돌린다.
+  const anchorFrame = useRef(0);
   useLayoutEffect(() => {
     const root = anchorOff.current;
     if (!root) return;
-    anchorOff.current = null;
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => {
+    cancelAnimationFrame(anchorFrame.current);
+    anchorFrame.current = requestAnimationFrame(() => {
+      anchorFrame.current = requestAnimationFrame(() => {
+        anchorFrame.current = 0;
+        anchorOff.current = null;
         root.style.overflowAnchor = "";
       });
     });
   }, [expanded]);
+  useEffect(
+    () => () => {
+      cancelAnimationFrame(anchorFrame.current);
+      if (anchorOff.current) anchorOff.current.style.overflowAnchor = "";
+    },
+    [],
+  );
 
   const showToggle = expanded || overflowing;
 

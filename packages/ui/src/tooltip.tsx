@@ -117,8 +117,10 @@ export function Tooltip({
       setOpen(false);
     };
     // Esc를 취소해 툴팁이 Modal 안에 있어도 Modal(dialog)까지 닫히지 않게 한다.
+    // 안쪽 요소(Select·SearchBar 목록 등)가 Esc를 먼저 처리해 취소했으면 그것만 닫히게 둔다.
+    // 툴팁이 Popover 트리거에 붙어 함께 열려 있으면 Esc 한 번에 툴팁만 닫히고, 다음 Esc에 Popover가 닫힌다.
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
       event.preventDefault();
       hide();
     };

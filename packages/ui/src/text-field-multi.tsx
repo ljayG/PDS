@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useId, useMemo, useRef, useState } from "react";
+import { forwardRef, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { assignRef, ClearButton, fieldSizes, type FieldSize } from "./field-input";
 import {
   FieldMessage,
@@ -113,7 +113,19 @@ export const TextFieldMulti = forwardRef<HTMLInputElement, TextFieldMultiProps>(
       input.setSelectionRange(caret, caret);
     };
 
+    // 다음 칸으로 넘어갈 때의 커서. 값이 화면에 반영된 뒤 놓는다. 먼저 놓으면 React가 그 칸 값을 바꾸며 커서가 끝으로 간다.
+    const pendingCaret = useRef<{ index: number; caret: number } | null>(null);
+    useLayoutEffect(() => {
+      const pending = pendingCaret.current;
+      if (!pending) return;
+      pendingCaret.current = null;
+      // 포커스는 change에서 이미 옮겼다. 그 사이 포커스가 다른 곳으로 갔으면(다시 그리기가 늦어진 경우) 빼앗지 않는다.
+      const input = inputs.current[pending.index];
+      if (input && document.activeElement === input) input.setSelectionRange(pending.caret, pending.caret);
+    });
+
     const change = (index: number, raw: string): void => {
+      pendingCaret.current = null;
       // 바뀐 칸부터 끝까지를 이어진 숫자로 보고 다시 나눈다. 넘친 숫자는 다음 칸 앞으로 밀려 들어간다.
       const digits = raw.replace(/\D/g, "");
       // 받은 값이 칸 수보다 짧아도 onChange에는 항상 칸 수만큼 넘긴다.
@@ -133,10 +145,15 @@ export const TextFieldMulti = forwardRef<HTMLInputElement, TextFieldMultiProps>(
         position -= segments[target];
         target += 1;
       }
-      if (target !== index) focusAt(target, Math.min(position, segments[target]));
+      if (target === index) return;
+      const caret = Math.min(position, segments[target]);
+      // 포커스는 바로 옮기고(값이 그대로라 다시 그려지지 않아도 다음 칸으로 간다), 커서는 반영 뒤에 다시 놓는다.
+      focusAt(target, caret);
+      pendingCaret.current = { index: target, caret };
     };
 
     const keyDown = (index: number, event: React.KeyboardEvent<HTMLInputElement>): void => {
+      pendingCaret.current = null;
       const input = event.currentTarget;
       const atStart = input.selectionStart === 0 && input.selectionEnd === 0;
       const atEnd = input.selectionStart === input.value.length;

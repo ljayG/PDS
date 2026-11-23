@@ -130,8 +130,9 @@ export function Popover({
     const inside = (node: EventTarget | null): boolean =>
       node instanceof Node && (popover.contains(node) || trigger.contains(node));
     // Esc를 취소해 Popover가 Modal 안에 있어도 Modal(dialog)까지 닫히지 않게 한다.
+    // 안쪽 요소(Popover 안 Select·SearchBar 목록 등)가 Esc를 먼저 처리해 취소했으면 그것만 닫히게 둔다.
     const onKeyDown = (event: KeyboardEvent): void => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
       event.preventDefault();
       changeRef.current(false, true);
     };

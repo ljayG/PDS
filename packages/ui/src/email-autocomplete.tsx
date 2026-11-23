@@ -1,7 +1,7 @@
 // TextField의 이메일 도메인 자동완성(emailDomains). exports에 등록하지 않는 내부 모듈이다.
 
 import { useRef, useState } from "react";
-import { assignRef, setInputValue, type FieldSize } from "./field-input";
+import { setInputValue, type FieldSize, useMergedRef } from "./field-input";
 import { keepFocus } from "./field-message";
 import {
   HighlightMatch,
@@ -89,18 +89,17 @@ export function useEmailAutocomplete({
   const optionId = (index: number): string => `${inputId}-domain-${index}`;
   const inputRef = useRef<HTMLInputElement | null>(null);
   const listRef = useRef<HTMLUListElement>(null);
-  const setRef = (node: HTMLInputElement | null): void => {
-    inputRef.current = node;
-    assignRef(ref, node);
-  };
+  const setRef = useMergedRef(inputRef, ref);
 
   // 제어 컴포넌트면 value를, 아니면 입력 이벤트로 현재 글자를 따라간다.
   const [typed, setTyped] = useState(defaultValue === undefined ? "" : String(defaultValue));
   const text = value === undefined ? typed : String(value);
   // 포커스, 입력에서 열고 blur, Esc, 선택에서 닫는다.
   const [expanded, setExpanded] = useState(false);
-  const [active, setActive] = useState(-1);
+  const [activeState, setActiveState] = useState(-1);
   const options = domains && !locked ? matchEmailDomains(text, domains) : [];
+  // 입력 이벤트 없이 후보가 줄 수 있다(부모가 value를 바꿈, emailDomains 변경). 범위를 넘으면 선택 없음으로 본다.
+  const active = activeState < options.length ? activeState : -1;
   const open = expanded && options.length > 0;
   const placement = useListPlacement(open, listRef, options.length);
 
@@ -108,7 +107,7 @@ export function useEmailAutocomplete({
 
   const setOpen = (next: boolean): void => {
     setExpanded(next);
-    setActive(-1);
+    setActiveState(-1);
   };
 
   // 후보는 "@"까지의 입력(아이디@)에 도메인을 붙인 완성 주소다.
@@ -151,7 +150,7 @@ export function useEmailAutocomplete({
           event.preventDefault();
           const next =
             event.key === "ArrowDown" ? Math.min(active + 1, options.length - 1) : Math.max(active - 1, -1);
-          setActive(next);
+          setActiveState(next);
           if (next >= 0) document.getElementById(optionId(next))?.scrollIntoView({ block: "nearest" });
         } else if (event.key === "Enter" && active >= 0) {
           event.preventDefault();
@@ -187,7 +186,7 @@ export function useEmailAutocomplete({
               choose(domain);
             }}
             onPointerMove={(event) => {
-              if (event.pointerType === "mouse") setActive(index);
+              if (event.pointerType === "mouse") setActiveState(index);
             }}
             role="option"
           >

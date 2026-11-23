@@ -1,3 +1,6 @@
+"use client";
+
+// 훅은 없지만 훅을 쓰는 Select 진입점을 import한다. 지시어가 없으면 dist 청크 그래프에 지시어가 남지 않아 서버 컴포넌트에서 실패한다.
 import { arrowLeft, arrowRight, ellipsisHorizontal } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
 import { ButtonText } from "./button-text";
