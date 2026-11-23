@@ -6,6 +6,7 @@ import {
   fieldBox,
   fieldControlText,
   pickMessage,
+  joinIds,
 } from "./field-message";
 
 interface TextareaBaseProps
@@ -81,6 +82,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
       id,
       value,
       defaultValue,
+      "aria-describedby": describedByProp,
       ...other
     },
     ref,
@@ -101,10 +103,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(
     const invalid = Boolean(error) || over;
 
     const message = pickMessage(hint, error, success);
-    const describedBy =
-      [message ? messageId : "", hasCounter ? counterId : ""]
-        .filter(Boolean)
-        .join(" ") || undefined;
+    const describedBy = joinIds(describedByProp, message && messageId, hasCounter && counterId);
 
     const boxState = fieldBox(locked, invalid, boxNormal);
 

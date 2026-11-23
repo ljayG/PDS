@@ -364,16 +364,29 @@ export function useSelectPopup({
   };
 
   // 드롭다운 항목은 트리거가 포커스를 가진 채 aria-activedescendant로 가리키고(마우스는 hover로 이동),
-  // 시트 항목은 각각 Tab으로 이동해 Enter/Space로 고른다.
+  // 시트 목록은 Tab 정지점이 하나(선택 항목, 없으면 첫 항목)이고 방향키·Home·End로 항목을 옮겨 Enter/Space로 고른다(APG listbox).
+  const sheetTabIndex = selectedIndex >= 0 ? selectedIndex : 0;
   const renderOption = (option: SelectOption, index: number, inSheet: boolean): React.JSX.Element => {
     const isSelected = index === selectedIndex;
     const optionSize = inSheet ? "large" : size;
     const { option: row, check } = listSizes[optionSize];
     const modeProps: React.LiHTMLAttributes<HTMLLIElement> = inSheet
       ? {
-          tabIndex: 0,
+          tabIndex: index === sheetTabIndex ? 0 : -1,
           onKeyDown: (event) => {
-            if (event.key === "Enter" || event.key === " ") {
+            const item = event.currentTarget;
+            const list = item.parentElement;
+            const targets: Record<string, Element | null | undefined> = {
+              ArrowDown: item.nextElementSibling,
+              ArrowUp: item.previousElementSibling,
+              Home: list?.firstElementChild,
+              End: list?.lastElementChild,
+            };
+            if (event.key in targets) {
+              event.preventDefault();
+              const target = targets[event.key];
+              if (target instanceof HTMLElement) target.focus();
+            } else if (event.key === "Enter" || event.key === " ") {
               event.preventDefault();
               choose(option);
             }

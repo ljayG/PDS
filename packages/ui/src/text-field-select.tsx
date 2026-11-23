@@ -7,6 +7,7 @@ import {
   fieldBox,
   fieldBoxFocusWithin,
   pickMessage,
+  joinIds,
 } from "./field-message";
 import {
   ChevronIcon,
@@ -101,6 +102,7 @@ export const TextFieldSelect = forwardRef<HTMLInputElement, TextFieldSelectProps
       onSelectChange,
       selectPlaceholder = "선택",
       mobileType = "bottomSheet",
+      "aria-describedby": describedByProp,
       ...other
     },
     ref,
@@ -177,7 +179,7 @@ export const TextFieldSelect = forwardRef<HTMLInputElement, TextFieldSelectProps
     const input = (
       <div className="flex min-w-0 flex-1 items-center gap-2">
         <FieldInput
-          aria-describedby={describedBy}
+          aria-describedby={joinIds(describedByProp, describedBy)}
           id={inputId}
           invalid={Boolean(error)}
           ref={ref}

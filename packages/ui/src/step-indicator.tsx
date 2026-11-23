@@ -38,10 +38,12 @@ type StepState = "completion" | "ongoing" | "before";
 // 값은 Figma PDS_v2_leejw step indicator(11431:61813) 기준.
 // 원 20. 완료: element-primary-light 배경 + border-primary-light 1px, 가운데 8px 체크(element-primary, 선 1).
 // 현재: element-primary 링(바깥 지름 20, 두께 1.7)과 가운데 점(지름 12.8). 예정: element-disabled.
-// simple은 현재·예정 원에 숫자(13px, 현재 text-basic-inverse, 예정 text-disabled-on)를 넣는다(현재는 채운 원).
+// simple은 현재·예정 원에 숫자(13px, 현재 text-inverse-static, 예정 text-disabled-on)를 넣는다(현재는 채운 원).
 // 연결선 1.2: 완료 단계 뒤는 element-primary, 나머지는 element-disabled. 원과 선 사이 8(simple은 4+2).
 // horizontal: 단계가 폭을 똑같이 나눈다. 원과 라벨 사이 8, 제목(15px text-basic)과 설명(13px text-subtler) 사이 2.
 // vertical: 원과 라벨 사이 12, 단계 높이 최소 64(라벨 아래 16). simple: 단계 폭 48.
+// - 현재 숫자: Figma는 text/basic-inverse인데 다크에서 대비 3.47:1(13px 기준 4.5 미달)이라 다크에서도 흰색인
+//   text-inverse-static을 쓴다(light는 같은 흰색, 다크 4.67:1). Button primary 글자와 같다.
 // Figma 정의가 없어 정한 것(사용자 확인):
 // - 기본은 표시 전용이다(가이드: 기본 클릭 불가). 현재 단계에 aria-current="step", 단계마다 상태를 숨긴 글자로 읽는다.
 // - href를 준 단계는 상태와 상관없이 링크다(원·라벨·뒤 선을 감싼다). 모양은 바꾸지 않는다(포커스는 브라우저 기본 링).
@@ -70,7 +72,7 @@ function Marker({ state, number }: { state: StepState; number?: number }): React
   }
   if (number !== undefined) {
     const color =
-      state === "ongoing" ? "bg-element-primary text-text-basic-inverse" : "bg-element-disabled text-text-disabled-on";
+      state === "ongoing" ? "bg-element-primary text-text-inverse-static" : "bg-element-disabled text-text-disabled-on";
     return (
       <span className={`flex size-5 shrink-0 items-center justify-center rounded-full text-label-xsmall ${color}`}>
         {number}

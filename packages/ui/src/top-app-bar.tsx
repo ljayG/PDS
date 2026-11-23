@@ -102,9 +102,12 @@ export function TopAppBar({
           {actionGroup}
         </div>
         <div className="flex h-12 items-center pr-2 pl-3">
-          <h1 className="min-w-0 truncate text-navigation-title-medium font-semibold text-text-bolder">
-            {title}
-          </h1>
+          {/* 제목이 없으면 빈 제목(h1)을 만들지 않는다. */}
+          {title ? (
+            <h1 className="min-w-0 truncate text-navigation-title-medium font-semibold text-text-bolder">
+              {title}
+            </h1>
+          ) : null}
         </div>
       </header>
     );
@@ -113,7 +116,7 @@ export function TopAppBar({
   if (type === "popup") {
     return (
       <header className={classes("relative h-16 items-center justify-end px-1")}>
-        <h1 className={`absolute inset-x-13 text-center ${titleSmall}`}>{title}</h1>
+        {title ? <h1 className={`absolute inset-x-13 text-center ${titleSmall}`}>{title}</h1> : null}
         {onClose ? (
           <IconButton icon={close} label={closeLabel} onClick={onClose} />
         ) : null}
@@ -142,9 +145,9 @@ export function TopAppBar({
   return (
     <header className={classes("h-16 items-center px-1")}>
       {back}
-      <h1 className={["flex-1 pr-2", back ? "" : "pl-3", titleSmall].filter(Boolean).join(" ")}>
-        {title}
-      </h1>
+      {title ? (
+        <h1 className={["flex-1 pr-2", back ? "" : "pl-3", titleSmall].filter(Boolean).join(" ")}>{title}</h1>
+      ) : null}
       {actionGroup}
     </header>
   );
