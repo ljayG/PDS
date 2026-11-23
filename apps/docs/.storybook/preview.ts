@@ -1,5 +1,6 @@
 import type { Preview } from "@storybook/react";
 import * as icons from "@acme/icons";
+import type { IconData } from "@acme/icons";
 import "swiper/css";
 import "./preview.css";
 
@@ -8,8 +9,8 @@ import "./preview.css";
 const iconNames = new Map<string, string>();
 for (const [name, data] of Object.entries(icons)) {
   if (Array.isArray(data)) continue; // iconSizes
-  for (const shape of Object.values(data)) {
-    for (const path of shape?.paths ?? []) iconNames.set(path.d, name);
+  for (const shape of Object.values(data as IconData)) {
+    for (const path of shape.paths) iconNames.set(path.d, name);
   }
 }
 
@@ -32,6 +33,8 @@ function nameIconData(code: string): string {
       else if (code[end] === "}" && --depth === 0) break;
     }
     const block = code.slice(start, end + 1);
+    // 이름 붙은 캡처 그룹은 docs tsconfig 대상(ES2018 이전)에서 타입 오류라 번호 그룹을 쓴다.
+    // eslint-disable-next-line prefer-named-capture-group -- 위 설명 참고
     const d = /\bd: ['"]([^'"]+)['"]/.exec(block)?.[1];
     const name = d ? iconNames.get(d) : undefined;
     out += code.slice(i, start) + (name ? `{${name}}` : block);
