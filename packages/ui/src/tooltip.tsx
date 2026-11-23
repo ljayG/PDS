@@ -38,8 +38,8 @@ export interface TooltipProps {
 // - 공간이 모자라면 반대쪽으로 뒤집고, 화면 밖으로 넘치면 가장자리 8px 안으로 밀며 꼬리는 계속 요소 가운데를 가리킨다.
 // - 꼬리 끝과 요소 사이 4px(Figma 샘플은 1px, 6px로 제각각). 글자는 최대 폭에서 줄을 바꾼다. 이미지 슬롯 대신 아이콘을 쓴다.
 // - Figma에 없는 left/right의 start·center 정렬도 같은 규칙으로 지원한다. Figma Arrow=left Direction=bottom의 꼬리(64x8)는 다른 꼬리와 같은 모양으로 통일했다.
-// - top layer(popover)에 fixed 좌표로 그려 overflow 부모에 잘리지 않는다. 열린 동안 스크롤하거나 창 크기가 바뀌면 위치를 다시 잰다
-//   (포커스할 때 브라우저가 요소를 화면 안으로 스크롤하므로 닫지 않는다).
+// - top layer(popover)에 그려 overflow 부모에 잘리지 않는다. 열린 동안 스크롤해도 닫지 않고 요소를 따라간다
+//   (포커스할 때 브라우저가 요소를 화면 안으로 스크롤하므로).
 // 위치 계산(뒤집기, 가장자리 밀기, 다시 재기)은 Popover와 함께 쓰는 floating.ts에 있다.
 const tooltipTail: FloatingTail = { insetVertical: 31, insetHorizontal: 15.5, length: 6, min: 15 };
 
@@ -155,8 +155,9 @@ export function Tooltip({
           ref={tooltipRef}
           role="tooltip"
           style={{
-            left: placement?.x ?? 0,
-            top: placement?.y ?? 0,
+            position: placement?.position,
+            left: placement?.left ?? 0,
+            top: placement?.top ?? 0,
             visibility: placement ? undefined : "hidden",
           }}
         >

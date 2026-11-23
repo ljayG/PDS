@@ -171,8 +171,9 @@ export function Popover({
           ref={popoverRef}
           role="dialog"
           style={{
-            left: placement?.x ?? 0,
-            top: placement?.y ?? 0,
+            position: placement?.position,
+            left: placement?.left ?? 0,
+            top: placement?.top ?? 0,
             visibility: placed ? undefined : "hidden",
           }}
         >
