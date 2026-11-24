@@ -90,6 +90,18 @@
     "./text-field-multi": {
       "types": "./src/text-field-multi.ts",
       "import": "./dist/text-field-multi.js"
+    },
+    "./search-bar": {
+      "types": "./src/search-bar.ts",
+      "import": "./dist/search-bar.js"
+    },
+    "./segmented-control": {
+      "types": "./src/segmented-control.ts",
+      "import": "./dist/segmented-control.js"
+    },
+    "./chip": {
+      "types": "./src/chip.ts",
+      "import": "./dist/chip.js"
     }
   },
   "scripts": {

@@ -24,6 +24,7 @@
   - API 규칙: 값 바꾸기는 `v-model`(`modelValue`), `ReactNode` props는 slot(kebab-case, 예: `left-icon`), `className`은 Vue 속성 상속(`class`), portal은 `Teleport`, `useId`는 Vue 3.5의 `useId`.
   - 입력 컴포넌트(Checkbox, Radio, Toggle 등)는 `inheritAttrs: false`로 두고 `$attrs.class`와 `$attrs.style`은 바깥 요소에, 나머지(`name`, `aria-*`, 리스너)는 `inputAttrs($attrs)`(`input-attrs.ts`)로 input에 붙인다. `useAttrs()`는 반응형이 아니라 computed로 감싸지 않는다.
   - 입력 컴포넌트는 `defineExpose({ focus })`로 포커스만 연다. input 요소는 내보내지 않는다(DOM을 직접 바꾸면 `v-model` 값과 어긋나고, 묶음 컴포넌트는 포커스 자리를 컴포넌트가 정해야 한다). 바깥 요소가 곧 포커스 대상인 버튼 계열은 노출하지 않는다(부모가 `$el.focus()`). Vue는 `$el` 접근을 막지 못하므로 공식 경로가 `focus()`라는 약속이다.
+  - 묶음 컴포넌트(React Context를 쓰는 ChipGroup 등)는 React처럼 자식으로 구성하고 상태는 provide/inject로 나눈다. 주입 키와 `use<Name>()`은 내부 조각(`chip-context.ts`)에 두고, 값은 getter로 넘겨 반응형을 유지한다. 포커스는 묶음만 `focus()`로 열어 선택된 항목(없으면 첫 활성 항목)으로 옮기고 자식은 노출하지 않는다.
   - `vite.config.ts`는 tsconfig에서 뺀다. `@vitejs/plugin-vue` 6의 타입 파일이 TypeScript 5.5에서 문법 오류로 읽힌다.
 - 훅(`useState`, `useEffect`, `useRef`, `useId` 등)을 쓰는 공개 컴포넌트는 파일 맨 위에 `"use client";`를 둔다. 없으면 `apps/web`의 서버 컴포넌트에서 import할 때 빌드가 실패한다. tsup이 진입점 dist에 지시어를 유지한다. 내부 조각(`overlay.tsx` 등)은 진입점을 통해서만 쓰이므로 필요 없다. 자기는 훅이 없어도 훅을 쓰는 다른 진입점(예: Pagination이 Select)을 import하면 지시어를 둔다. tsup이 그 진입점을 청크로 나누면서 청크에는 지시어가 남지 않기 때문이다.
 - `apps/web`은 `@acme/ui`와 `@acme/icons`를 `transpilePackages`로 사용하고(`@acme/ui` dist가 TS 원본인 `@acme/icons`를 import하므로 둘 다 필요), `apps/docs`는 React 18, `apps/web`은 React 19다. `@acme/ui`는 `react`를 peerDependency(`^18 || ^19`)로만 둔다. 그 안에서 `JSX.Element` 같은 React 18 전역 타입 대신 `React.JSX.Element`를 쓴다.
