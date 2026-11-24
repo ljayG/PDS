@@ -46,12 +46,7 @@ export const Single: Story = {
   render: () => (
     <div className="flex flex-col gap-10">
       {sizes.map((size) => (
-        <Accordion
-          className="w-87.5"
-          defaultValue="limit"
-          key={size}
-          size={size}
-        >
+        <Accordion className="w-87.5" defaultValue="limit" key={size} size={size}>
           {faqs.map((faq) => (
             <AccordionItem key={faq.value} title={faq.title} value={faq.value}>
               <Body>{faq.body}</Body>
@@ -66,18 +61,9 @@ export const Single: Story = {
 // 멀티형: 여러 항목을 동시에 열 수 있다. 마지막 항목은 disabled.
 export const Multiple: Story = {
   render: () => (
-    <Accordion
-      className="w-87.5"
-      defaultValue={["limit", "fee"]}
-      type="multiple"
-    >
+    <Accordion className="w-87.5" defaultValue={["limit", "fee"]} type="multiple">
       {faqs.map((faq, index) => (
-        <AccordionItem
-          disabled={index === faqs.length - 1}
-          key={faq.value}
-          title={faq.title}
-          value={faq.value}
-        >
+        <AccordionItem disabled={index === faqs.length - 1} key={faq.value} title={faq.title} value={faq.value}>
           <Body>{faq.body}</Body>
         </AccordionItem>
       ))}
@@ -88,13 +74,7 @@ export const Multiple: Story = {
 // 스토리용 아이콘. Figma 샘플은 자리표시자(icon/blank)라 실제 아이콘은 쓰는 쪽이 넣는다.
 function QuestionIcon(): React.JSX.Element {
   return (
-    <svg
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeWidth={1.5}
-      viewBox="0 0 24 24"
-    >
+    <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth={1.5} viewBox="0 0 24 24">
       <circle cx="12" cy="12" r="9" />
       <path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5V14M12 17h.01" />
     </svg>
@@ -106,12 +86,7 @@ export const WithIcon: Story = {
   render: () => (
     <Accordion className="w-87.5" defaultValue="limit" size="medium">
       {faqs.map((faq) => (
-        <AccordionItem
-          icon={<QuestionIcon />}
-          key={faq.value}
-          title={faq.title}
-          value={faq.value}
-        >
+        <AccordionItem icon={<QuestionIcon />} key={faq.value} title={faq.title} value={faq.value}>
           <Body>{faq.body}</Body>
         </AccordionItem>
       ))}
@@ -128,11 +103,7 @@ export const ContentInset: Story = {
           <p className="text-body-small text-text-subtle">{`contentInset={${String(inset)}}`}</p>
           <Accordion contentInset={inset} defaultValue="limit" size="medium">
             {faqs.slice(0, 2).map((faq) => (
-              <AccordionItem
-                key={faq.value}
-                title={faq.title}
-                value={faq.value}
-              >
+              <AccordionItem key={faq.value} title={faq.title} value={faq.value}>
                 <Body>{faq.body}</Body>
               </AccordionItem>
             ))}

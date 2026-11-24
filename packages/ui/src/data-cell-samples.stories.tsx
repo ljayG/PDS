@@ -95,35 +95,17 @@ export const Groups: Story = {
       </DataCellList>
       <DataCellList className={`gap-4 ${groupDivider}`}>
         {three.map((index) => (
-          <DataCell
-            key={index}
-            label="Data label"
-            labelSub="description"
-            value="10,200원"
-            valueSize="medium-bold"
-          />
+          <DataCell key={index} label="Data label" labelSub="description" value="10,200원" valueSize="medium-bold" />
         ))}
       </DataCellList>
       <DataCellList className={`gap-5 ${groupDivider}`}>
         {three.map((index) => (
-          <DataCell
-            image={avatar}
-            key={index}
-            label="Data label"
-            value="10,200원"
-            valueSize="large-bold"
-          />
+          <DataCell image={avatar} key={index} label="Data label" value="10,200원" valueSize="large-bold" />
         ))}
       </DataCellList>
       <DataCellList className={`gap-4 ${groupDivider}`}>
         {three.map((index) => (
-          <DataCell
-            image={avatar}
-            key={index}
-            label="Data label"
-            value="10,200원"
-            valueSize="large-bold"
-          />
+          <DataCell image={avatar} key={index} label="Data label" value="10,200원" valueSize="large-bold" />
         ))}
       </DataCellList>
     </div>
@@ -145,23 +127,11 @@ export const Complete: Story = {
       <DataCellList className={`gap-4 ${groupDivider}`}>
         <DataCell label="쿠폰명" value="유플러스닷컴 쇼핑쿠폰팩" />
         <DataCell label="번호" labelSize="large" value="10,200원" />
-        <DataCell
-          label="금액"
-          labelSize="large"
-          value="5,000원"
-          valueColor="primary"
-          valueSize="large-bold"
-        />
+        <DataCell label="금액" labelSize="large" value="5,000원" valueColor="primary" valueSize="large-bold" />
       </DataCellList>
       <DataCellList className="gap-2 rounded-max border border-border-neutral-light bg-surface-neutral-subtler p-5">
         {account.map((item) => (
-          <DataCell
-            key={item.label}
-            label={item.label}
-            labelSize="small"
-            value={item.value}
-            valueSize="small-bold"
-          />
+          <DataCell key={item.label} label={item.label} labelSize="small" value={item.value} valueSize="small-bold" />
         ))}
       </DataCellList>
     </div>
@@ -169,11 +139,7 @@ export const Complete: Story = {
 };
 
 // Figma 11418:38450의 카드. 펼치면 회색 영역에 상세 셀과 "닫기"가 나온다. 접힌 상태는 셀 간격 16, 펼친 상태는 8.
-function AccountCard({
-  defaultExpanded = false,
-}: {
-  defaultExpanded?: boolean;
-}): React.JSX.Element {
+function AccountCard({ defaultExpanded = false }: { defaultExpanded?: boolean }): React.JSX.Element {
   const [expanded, setExpanded] = useState(defaultExpanded);
   const detailId = useId();
   return (
@@ -183,13 +149,7 @@ function AccountCard({
           <div className="w-full" hidden={!expanded} id={detailId}>
             <DataCellList className="gap-2">
               {account.map((item) => (
-                <DataCell
-                  key={item.label}
-                  label={item.label}
-                  labelSize="small"
-                  value={item.value}
-                  valueSize="small"
-                />
+                <DataCell key={item.label} label={item.label} labelSize="small" value={item.value} valueSize="small" />
               ))}
             </DataCellList>
           </div>

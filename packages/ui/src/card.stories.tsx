@@ -37,19 +37,8 @@ export const AllSlots: Story = {
       top={<Badge>추천</Badge>}
     >
       <DataCellList className="gap-2">
-        <DataCell
-          label="기본 금리"
-          labelSize="small"
-          value="연 3.0%"
-          valueSize="small-bold"
-        />
-        <DataCell
-          label="최고 금리"
-          labelSize="small"
-          value="연 4.5%"
-          valueColor="primary"
-          valueSize="small-bold"
-        />
+        <DataCell label="기본 금리" labelSize="small" value="연 3.0%" valueSize="small-bold" />
+        <DataCell label="최고 금리" labelSize="small" value="연 4.5%" valueColor="primary" valueSize="small-bold" />
       </DataCellList>
     </Card>
   ),
@@ -60,12 +49,7 @@ export const Sizes: Story = {
   render: () => (
     <div className="flex w-87.5 flex-col gap-4">
       {sizes.map((size) => (
-        <Card
-          description="안쪽 여백만 크기에 따라 달라집니다."
-          key={size}
-          size={size}
-          title={size}
-        />
+        <Card description="안쪽 여백만 크기에 따라 달라집니다." key={size} size={size} title={size} />
       ))}
     </div>
   ),
@@ -75,12 +59,7 @@ export const Sizes: Story = {
 export const Clickable: Story = {
   render: () => (
     <div className="grid w-87.5 grid-cols-2 gap-4">
-      <Card
-        description="상세로 이동합니다."
-        href="#detail"
-        size="small"
-        title="링크 카드"
-      />
+      <Card description="상세로 이동합니다." href="#detail" size="small" title="링크 카드" />
       <Card
         description="버튼처럼 동작합니다."
         onClick={() => undefined}

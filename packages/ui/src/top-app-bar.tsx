@@ -46,8 +46,7 @@ export interface TopAppBarProps {
 // 좌우 여백은 search만 달라(오른쪽 16) 타입별로 준다.
 const base = "flex w-full bg-surface-elevated-01";
 
-const titleSmall =
-  "min-w-0 truncate text-heading-xsmall font-semibold text-text-bolder";
+const titleSmall = "min-w-0 truncate text-heading-xsmall font-semibold text-text-bolder";
 
 function IconButton({
   label,
@@ -59,13 +58,7 @@ function IconButton({
   onClick: () => void;
 }): React.JSX.Element {
   return (
-    <ButtonIcon
-      aria-label={label}
-      className="shrink-0"
-      onClick={onClick}
-      size="large"
-      variant="ghost"
-    >
+    <ButtonIcon aria-label={label} className="shrink-0" onClick={onClick} size="large" variant="ghost">
       <Icon className="text-icon-gray" icon={icon} />
     </ButtonIcon>
   );
@@ -84,15 +77,12 @@ export function TopAppBar({
   closeLabel = "닫기",
   className,
 }: TopAppBarProps): React.JSX.Element {
-  const back = onBack ? (
-    <IconButton icon={arrowLeft} label={backLabel} onClick={onBack} />
-  ) : null;
+  const back = onBack ? <IconButton icon={arrowLeft} label={backLabel} onClick={onBack} /> : null;
   const actionGroup = actions ? (
     // 오른쪽 끝에 붙인다. 앞에 뒤로가기나 제목이 없어도 같다.
     <div className="ml-auto flex shrink-0 items-center">{actions}</div>
   ) : null;
-  const classes = (layout: string): string =>
-    [base, layout, className].filter(Boolean).join(" ");
+  const classes = (layout: string): string => [base, layout, className].filter(Boolean).join(" ");
 
   if (type === "big-title") {
     return (
@@ -104,9 +94,7 @@ export function TopAppBar({
         <div className="flex h-12 items-center pr-2 pl-3">
           {/* 제목이 없으면 빈 제목(h1)을 만들지 않는다. */}
           {title ? (
-            <h1 className="min-w-0 truncate text-navigation-title-medium font-semibold text-text-bolder">
-              {title}
-            </h1>
+            <h1 className="min-w-0 truncate text-navigation-title-medium font-semibold text-text-bolder">{title}</h1>
           ) : null}
         </div>
       </header>
@@ -117,9 +105,7 @@ export function TopAppBar({
     return (
       <header className={classes("relative h-16 items-center justify-end px-1")}>
         {title ? <h1 className={`absolute inset-x-13 text-center ${titleSmall}`}>{title}</h1> : null}
-        {onClose ? (
-          <IconButton icon={close} label={closeLabel} onClick={onClose} />
-        ) : null}
+        {onClose ? <IconButton icon={close} label={closeLabel} onClick={onClose} /> : null}
       </header>
     );
   }

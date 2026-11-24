@@ -41,13 +41,7 @@ export const ArrowList: Story = {
       <h2 className={pageTitle}>타이틀</h2>
       <List className="gap-8">
         {insurance.map((item) => (
-          <ListItem
-            href="#product"
-            image={avatar}
-            key={item.title}
-            subtext={item.subtext}
-            title={item.title}
-          />
+          <ListItem href="#product" image={avatar} key={item.title} subtext={item.subtext} title={item.title} />
         ))}
       </List>
     </div>
@@ -68,11 +62,7 @@ export const BadgeList: Story = {
         ].map((title) => (
           <ListItem href="#event" image={avatar} key={title} title={title} />
         ))}
-        <ListItem
-          image={avatar}
-          title="리스트 타이틀"
-          trailing={<Badge color="info">오픈예정</Badge>}
-        />
+        <ListItem image={avatar} title="리스트 타이틀" trailing={<Badge color="info">오픈예정</Badge>} />
       </List>
     </div>
   ),
@@ -84,19 +74,17 @@ export const CardList: Story = {
     <div className="flex flex-col gap-6 px-4 pt-6">
       <Card size="large">
         <List className="gap-8">
-          {[...insurance, { title: "롯데 체크카드", subtext: undefined }].map(
-            (item, index) => (
-              <ListItem
-                href="#product"
-                image={avatar}
-                // Figma 카드 1은 "롯데 체크카드"가 두 번 있어 순서로 key를 준다.
-                // eslint-disable-next-line react/no-array-index-key -- 같은 제목이 있는 고정 예시 목록
-                key={index}
-                subtext={item.subtext}
-                title={item.title}
-              />
-            ),
-          )}
+          {[...insurance, { title: "롯데 체크카드", subtext: undefined }].map((item, index) => (
+            <ListItem
+              href="#product"
+              image={avatar}
+              // Figma 카드 1은 "롯데 체크카드"가 두 번 있어 순서로 key를 준다.
+              // eslint-disable-next-line react/no-array-index-key -- 같은 제목이 있는 고정 예시 목록
+              key={index}
+              subtext={item.subtext}
+              title={item.title}
+            />
+          ))}
         </List>
       </Card>
       <Card title="타이틀">
@@ -108,13 +96,7 @@ export const CardList: Story = {
               key={key}
               size="small"
               title="리스트 타이틀"
-              trailing={
-                <Toggle
-                  aria-labelledby={`card-switch-${key}-title`}
-                  id={`card-switch-${key}`}
-                  size="small"
-                />
-              }
+              trailing={<Toggle aria-labelledby={`card-switch-${key}-title`} id={`card-switch-${key}`} size="small" />}
             />
           ))}
         </List>
@@ -122,13 +104,7 @@ export const CardList: Story = {
       <Card title="타이틀">
         <List className="gap-3">
           {["주식", "젤리 투자", "송금 송금내역"].map((title) => (
-            <ListItem
-              href="#menu"
-              image={avatar}
-              key={title}
-              size="small"
-              title={title}
-            />
+            <ListItem href="#menu" image={avatar} key={title} size="small" title={title} />
           ))}
         </List>
       </Card>
@@ -144,13 +120,7 @@ const cards = [
   { title: "BC카드 (최대 5,950원)" },
 ];
 
-function CheckList({
-  image,
-  subtext,
-}: {
-  image?: boolean;
-  subtext?: boolean;
-}): React.JSX.Element {
+function CheckList({ image, subtext }: { image?: boolean; subtext?: boolean }): React.JSX.Element {
   const baseId = useId();
   return (
     // 보조 문구가 있으면 아이템 위아래 여백 없이 간격 20, 없으면 위아래 8 + 간격 12(Figma 값).

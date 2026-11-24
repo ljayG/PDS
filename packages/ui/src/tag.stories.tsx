@@ -52,11 +52,21 @@ export const RecommendedSample: Story = {
     <div className="flex w-87.5 flex-col gap-4">
       <span className="text-heading-xsmall font-semibold text-text-basic">추천 태그</span>
       <div className="flex flex-wrap gap-2">
-        {["#삼성전자", "#애플", "#코스피", "#연금저축", "#ISA", "#ETF", "#배당주", "#금리", "#환율", "#리포트", "#뉴스"].map(
-          (tag) => (
-            <TagButton key={tag}>{tag}</TagButton>
-          ),
-        )}
+        {[
+          "#삼성전자",
+          "#애플",
+          "#코스피",
+          "#연금저축",
+          "#ISA",
+          "#ETF",
+          "#배당주",
+          "#금리",
+          "#환율",
+          "#리포트",
+          "#뉴스",
+        ].map((tag) => (
+          <TagButton key={tag}>{tag}</TagButton>
+        ))}
       </div>
     </div>
   ),

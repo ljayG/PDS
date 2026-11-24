@@ -117,7 +117,11 @@ export function Carousel({
     >
       <div className="relative">
         <Swiper
-          a11y={{ containerMessage: null, itemRoleDescriptionMessage: "슬라이드", slideLabelMessage: "{{index}} / {{slidesLength}}" }}
+          a11y={{
+            containerMessage: null,
+            itemRoleDescriptionMessage: "슬라이드",
+            slideLabelMessage: "{{index}} / {{slidesLength}}",
+          }}
           allowTouchMove={multiple}
           // swiper 기본값(disableOnInteraction: false)은 넘겨도 다시 재생한다. 넘기면 멈추게 한다.
           autoplay={autoplayOn ? { delay, disableOnInteraction: true, pauseOnMouseEnter: true } : false}

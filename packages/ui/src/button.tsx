@@ -3,8 +3,7 @@ import { forwardRef } from "react";
 export type ButtonVariant = "primary" | "secondary" | "tertiary";
 export type ButtonSize = "large" | "medium" | "small" | "xsmall";
 
-export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
   /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
   className?: string;
@@ -58,38 +57,20 @@ const sizes: Record<ButtonSize, { button: string; left: string; right: string }>
 };
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  {
-    children,
-    variant = "primary",
-    size = "large",
-    leftIcon,
-    rightIcon,
-    className,
-    ...other
-  },
+  { children, variant = "primary", size = "large", leftIcon, rightIcon, className, ...other },
   ref,
 ): React.JSX.Element {
   const style = sizes[size];
   return (
     <button
-      className={[base, variants[variant], style.button, className]
-        .filter(Boolean)
-        .join(" ")}
+      className={[base, variants[variant], style.button, className].filter(Boolean).join(" ")}
       ref={ref}
       type="button"
       {...other}
     >
-      {leftIcon ? (
-        <span className={`inline-flex shrink-0 [&>svg]:size-full ${style.left}`}>
-          {leftIcon}
-        </span>
-      ) : null}
+      {leftIcon ? <span className={`inline-flex shrink-0 [&>svg]:size-full ${style.left}`}>{leftIcon}</span> : null}
       {children}
-      {rightIcon ? (
-        <span className={`inline-flex shrink-0 [&>svg]:size-full ${style.right}`}>
-          {rightIcon}
-        </span>
-      ) : null}
+      {rightIcon ? <span className={`inline-flex shrink-0 [&>svg]:size-full ${style.right}`}>{rightIcon}</span> : null}
     </button>
   );
 });

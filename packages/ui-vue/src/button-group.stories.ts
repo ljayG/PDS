@@ -32,11 +32,13 @@ export default meta;
 type Story = StoryObj<Args>;
 
 // 스토리마다 ButtonGroup 안의 내용만 다르다.
-const group = (inner: string): Story["render"] => (args) => ({
-  components: { Button, ButtonGroup, ButtonIcon, ButtonText, Icon },
-  setup: () => ({ args, ellipsisHorizontal }),
-  template: `<ButtonGroup v-bind="args">${inner}</ButtonGroup>`,
-});
+const group =
+  (inner: string): Story["render"] =>
+  (args) => ({
+    components: { Button, ButtonGroup, ButtonIcon, ButtonText, Icon },
+    setup: () => ({ args, ellipsisHorizontal }),
+    template: `<ButtonGroup v-bind="args">${inner}</ButtonGroup>`,
+  });
 
 const tertiaryPrimary = '<Button variant="tertiary">버튼</Button><Button>버튼</Button>';
 
@@ -90,9 +92,7 @@ export const Dismiss: Story = {
 // dismiss 세로: 버튼은 전체 폭, 텍스트 버튼은 가운데 내용 폭
 export const DismissVertical: Story = {
   args: { type: "dismiss", align: "vertical" },
-  render: group(
-    '<Button>버튼</Button><ButtonText size="medium" variant="secondary">오늘 하루 그만 보기</ButtonText>',
-  ),
+  render: group('<Button>버튼</Button><ButtonText size="medium" variant="secondary">오늘 하루 그만 보기</ButtonText>'),
 };
 
 // 화면 하단 고정 배치 예시(Figma 샘플): 위 40, 아래 24 여백은 사용하는 쪽에서 준다

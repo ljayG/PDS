@@ -3,13 +3,7 @@
 import { forwardRef, useEffect, useId, useRef, useState } from "react";
 import { search as searchIcon, type IconSize } from "@acme/icons";
 import { FieldInput, fieldSizes, setInputValue, type FieldSize, useMergedRef } from "./field-input";
-import {
-  FieldMessage,
-  fieldBoxWithin,
-  keepFocus,
-  pickMessage,
-  joinIds,
-} from "./field-message";
+import { FieldMessage, fieldBoxWithin, keepFocus, pickMessage, joinIds } from "./field-message";
 import { Icon } from "./icon";
 import { HighlightMatch, listBase, listPlacement, listSizes, optionBase } from "./select-popup";
 
@@ -17,8 +11,7 @@ export type SearchBarSize = "xlarge" | "large" | "medium" | "small";
 /** `line`은 흰 배경 + 테두리, `fill`은 평소 회색 배경에 테두리가 없는 박스(포커스·오류는 line과 같다). */
 export type SearchBarAppearance = "line" | "fill";
 
-export interface SearchBarProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
+export interface SearchBarProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
   /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
   className?: string;
   /** xlarge는 박스 없이 밑줄만 있는 형태로, 화면 상단(앱바 자리)에 쓴다. */
@@ -149,10 +142,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
     if (event.defaultPrevented || event.nativeEvent.isComposing) return;
     if (open && (event.key === "ArrowDown" || event.key === "ArrowUp")) {
       event.preventDefault();
-      const next =
-        event.key === "ArrowDown"
-          ? Math.min(active + 1, options.length - 1)
-          : Math.max(active - 1, -1);
+      const next = event.key === "ArrowDown" ? Math.min(active + 1, options.length - 1) : Math.max(active - 1, -1);
       setActive(next);
       if (next >= 0) document.getElementById(optionId(next))?.scrollIntoView({ block: "nearest" });
     } else if (event.key === "Enter") {
@@ -173,9 +163,7 @@ export const SearchBar = forwardRef<HTMLInputElement, SearchBarProps>(function S
 
   return (
     <div
-      className={["flex flex-col", underline ? "gap-3" : "gap-2", className]
-        .filter(Boolean)
-        .join(" ")}
+      className={["flex flex-col", underline ? "gap-3" : "gap-2", className].filter(Boolean).join(" ")}
       role="search"
     >
       <div className="relative">

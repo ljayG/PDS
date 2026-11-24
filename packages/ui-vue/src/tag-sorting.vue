@@ -54,12 +54,7 @@ const sizes: Record<TagSize, { box: string; withDelete: string; withoutDelete: s
       onClick || onDelete ? interactiveClass : '',
     ]"
   >
-    <button
-      v-if="onClick"
-      class="cursor-pointer"
-      type="button"
-      @click="onClick"
-    >
+    <button v-if="onClick" class="cursor-pointer" type="button" @click="onClick">
       {{ text }}
     </button>
     <span v-else>{{ text }}</span>
@@ -70,10 +65,7 @@ const sizes: Record<TagSize, { box: string; withDelete: string; withoutDelete: s
       type="button"
       @click="onDelete"
     >
-      <Icon
-        :icon="xSmall"
-        :size="sizes[size].icon"
-      />
+      <Icon :icon="xSmall" :size="sizes[size].icon" />
     </button>
   </span>
 </template>

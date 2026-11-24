@@ -7,8 +7,7 @@ export type CheckboxSize = "large" | "medium";
 /** box: 테두리가 있는 사각형 체크박스, check: 박스 없이 체크 표시만 있는 형태. */
 export type CheckboxVariant = "box" | "check";
 
-interface CheckboxBaseProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
+interface CheckboxBaseProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
   /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
   className?: string;
   variant?: CheckboxVariant;
@@ -25,10 +24,7 @@ interface CheckboxBaseProps
 export type CheckboxProps = CheckboxBaseProps &
   (
     | { children: React.ReactNode }
-    | ({ children?: undefined } & (
-        | { "aria-label": string }
-        | { "aria-labelledby": string }
-      ))
+    | ({ children?: undefined } & ({ "aria-label": string } | { "aria-labelledby": string }))
   );
 
 // 값은 Figma PDS_v2 Checkbox 기준 (large 24px, medium 20px, 박스 radius 6px, 라벨과 gap 8px).
@@ -44,8 +40,7 @@ const boxInput =
 
 // check 형태는 박스를 그리지 않고 입력 영역(포커스 링 용도)만 남긴다.
 const checkInput =
-  "peer col-start-1 row-start-1 cursor-pointer appearance-none rounded-min " +
-  "disabled:cursor-not-allowed";
+  "peer col-start-1 row-start-1 cursor-pointer appearance-none rounded-min disabled:cursor-not-allowed";
 
 // 라벨이 있을 때만 위아래 여백을 둔다(box 3px, check 2px). 단독이면 입력 크기 그대로다.
 const verticalMargin: Record<CheckboxVariant, string> = {
@@ -54,8 +49,7 @@ const verticalMargin: Record<CheckboxVariant, string> = {
 };
 
 // 표시(체크, 가로선)는 입력 위에 겹쳐 그리고, 클릭은 입력이 받는다.
-const markBase =
-  "pointer-events-none col-start-1 row-start-1 place-self-center stroke-current";
+const markBase = "pointer-events-none col-start-1 row-start-1 place-self-center stroke-current";
 const boxMark = `${markBase} text-element-white peer-disabled:text-text-disabled`;
 // 선택 안 됨은 연한 회색, 선택됨은 보라색 체크. 둘은 선 굵기와 경로가 달라 svg를 따로 둔다.
 // Figma에 disabled 정의가 없어 비활성은 연한 회색으로 둔다(추정).
@@ -101,123 +95,102 @@ const sizes: Record<
   },
 };
 
-export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(
-  function Checkbox(
-    {
-      children,
-      className,
-      variant = "box",
-      size = "large",
-      indeterminate = false,
-      ...other
-    },
-    ref,
-  ): React.JSX.Element {
-    const style = sizes[size];
-    const isBox = variant === "box";
-    const inputRef = useRef<HTMLInputElement | null>(null);
-    // 내부 ref(indeterminate 반영용)와 소비자가 넘긴 ref를 함께 채운다.
-    const setRef = useMergedRef(inputRef, ref);
-    useEffect(() => {
-      if (inputRef.current)
-        inputRef.current.indeterminate = isBox && indeterminate;
-    }, [isBox, indeterminate]);
+export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Checkbox(
+  { children, className, variant = "box", size = "large", indeterminate = false, ...other },
+  ref,
+): React.JSX.Element {
+  const style = sizes[size];
+  const isBox = variant === "box";
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  // 내부 ref(indeterminate 반영용)와 소비자가 넘긴 ref를 함께 채운다.
+  const setRef = useMergedRef(inputRef, ref);
+  useEffect(() => {
+    if (inputRef.current) inputRef.current.indeterminate = isBox && indeterminate;
+  }, [isBox, indeterminate]);
 
-    return (
-      <label
-        className={[
-          "inline-grid grid-flow-col items-center justify-start gap-x-2 has-disabled:cursor-not-allowed",
-          className,
-        ]
+  return (
+    <label
+      className={[
+        "inline-grid grid-flow-col items-center justify-start gap-x-2 has-disabled:cursor-not-allowed",
+        className,
+      ]
+        .filter(Boolean)
+        .join(" ")}
+    >
+      <input
+        className={[isBox ? boxInput : checkInput, children ? verticalMargin[variant] : "", style.input]
           .filter(Boolean)
           .join(" ")}
-      >
-        <input
+        ref={setRef}
+        type="checkbox"
+        {...other}
+      />
+      {isBox && indeterminate ? (
+        <svg
+          aria-hidden="true"
+          className={[boxMark, style.box.dash].join(" ")}
+          fill="none"
+          strokeLinecap="round"
+          strokeWidth={size === "large" ? 2 : 1.6}
+          viewBox={size === "large" ? "0 0 14 2" : "0 0 12 2"}
+        >
+          <path d={size === "large" ? "M1 1H13" : "M1 1H11"} />
+        </svg>
+      ) : null}
+      {isBox && !indeterminate ? (
+        <svg
+          aria-hidden="true"
           className={[
-            isBox ? boxInput : checkInput,
-            children ? verticalMargin[variant] : "",
-            style.input,
-          ]
-            .filter(Boolean)
-            .join(" ")}
-          ref={setRef}
-          type="checkbox"
-          {...other}
-        />
-        {isBox && indeterminate ? (
+            boxMark,
+            "opacity-0 transition-opacity duration-200 peer-checked:opacity-100",
+            style.box.check,
+          ].join(" ")}
+          fill="none"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          strokeWidth={size === "large" ? 1.8 : 1.6}
+          viewBox={size === "large" ? "0 0 16 16" : "0 0 12 12"}
+        >
+          <path d={size === "large" ? "M14.4 2.8L7.2 12.8L2 8.4" : "M10.8 2.1L5.4 9.6L1.5 6.3"} />
+        </svg>
+      ) : null}
+      {!isBox ? (
+        <>
           <svg
             aria-hidden="true"
-            className={[boxMark, style.box.dash].join(" ")}
-            fill="none"
-            strokeLinecap="round"
-            strokeWidth={size === "large" ? 2 : 1.6}
-            viewBox={size === "large" ? "0 0 14 2" : "0 0 12 2"}
-          >
-            <path d={size === "large" ? "M1 1H13" : "M1 1H11"} />
-          </svg>
-        ) : null}
-        {isBox && !indeterminate ? (
-          <svg
-            aria-hidden="true"
-            className={[
-              boxMark,
-              "opacity-0 transition-opacity duration-200 peer-checked:opacity-100",
-              style.box.check,
-            ].join(" ")}
+            className={[checkMarkOff, style.check.svg].join(" ")}
             fill="none"
             strokeLinecap="round"
             strokeLinejoin="round"
-            strokeWidth={size === "large" ? 1.8 : 1.6}
-            viewBox={size === "large" ? "0 0 16 16" : "0 0 12 12"}
+            strokeWidth={style.check.off.width}
+            viewBox={style.check.viewBox}
           >
-            <path
-              d={
-                size === "large"
-                  ? "M14.4 2.8L7.2 12.8L2 8.4"
-                  : "M10.8 2.1L5.4 9.6L1.5 6.3"
-              }
-            />
+            <path d={style.check.off.d} />
           </svg>
-        ) : null}
-        {!isBox ? (
-          <>
-            <svg
-              aria-hidden="true"
-              className={[checkMarkOff, style.check.svg].join(" ")}
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={style.check.off.width}
-              viewBox={style.check.viewBox}
-            >
-              <path d={style.check.off.d} />
-            </svg>
-            <svg
-              aria-hidden="true"
-              className={[checkMarkOn, style.check.svg].join(" ")}
-              fill="none"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={style.check.on.width}
-              viewBox={style.check.viewBox}
-            >
-              <path d={style.check.on.d} />
-            </svg>
-          </>
-        ) : null}
-        {children ? (
-          <span
-            className={[
-              "col-start-2 row-start-1 text-text-bolder peer-disabled:text-text-disabled",
-              style.label,
-            ].join(" ")}
+          <svg
+            aria-hidden="true"
+            className={[checkMarkOn, style.check.svg].join(" ")}
+            fill="none"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            strokeWidth={style.check.on.width}
+            viewBox={style.check.viewBox}
           >
-            {children}
-          </span>
-        ) : null}
-      </label>
-    );
-  },
-);
+            <path d={style.check.on.d} />
+          </svg>
+        </>
+      ) : null}
+      {children ? (
+        <span
+          className={["col-start-2 row-start-1 text-text-bolder peer-disabled:text-text-disabled", style.label].join(
+            " ",
+          )}
+        >
+          {children}
+        </span>
+      ) : null}
+    </label>
+  );
+});
 
 Checkbox.displayName = "Checkbox";

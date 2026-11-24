@@ -44,8 +44,7 @@ const overlayTypes: Record<BottomSheetType, string> = {
 };
 
 const panelBase =
-  "flex min-h-0 w-full flex-col overflow-clip bg-surface-elevated-02 " +
-  "md:max-w-lg md:rounded-max md:shadow-modal";
+  "flex min-h-0 w-full flex-col overflow-clip bg-surface-elevated-02 md:max-w-lg md:rounded-max md:shadow-modal";
 
 const panelTypes: Record<BottomSheetType, string> = {
   floating: "rounded-max",
@@ -68,12 +67,7 @@ export function BottomSheet({
 }: BottomSheetProps): React.JSX.Element {
   const titleId = useId();
   return (
-    <Overlay
-      className={[overlayBase, overlayTypes[type]].join(" ")}
-      labelledBy={titleId}
-      onClose={onClose}
-      open={open}
-    >
+    <Overlay className={[overlayBase, overlayTypes[type]].join(" ")} labelledBy={titleId} onClose={onClose} open={open}>
       <div className={[panelBase, panelTypes[type], panelHeights[height]].join(" ")}>
         <SheetLayout footer={footer} onClose={onClose} title={title} titleId={titleId}>
           {children}

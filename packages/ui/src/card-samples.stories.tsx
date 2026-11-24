@@ -110,12 +110,7 @@ export const Large: Story = {
           <List className="gap-6">
             <ListItem image={avatar} size="medium" title="리스트 타이틀" trailing={<Badge>신규</Badge>} />
             <ListItem image={avatar} size="medium" title="리스트 타이틀" trailing={<Badge>신규</Badge>} />
-            <ListItem
-              image={avatar}
-              size="medium"
-              title="리스트 타이틀"
-              trailing={<Badge color="point">인기</Badge>}
-            />
+            <ListItem image={avatar} size="medium" title="리스트 타이틀" trailing={<Badge color="point">인기</Badge>} />
           </List>
         </div>
       </Card>

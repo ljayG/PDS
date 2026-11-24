@@ -104,10 +104,7 @@ export function Card(props: CardProps): React.JSX.Element {
             </div>
           ) : null}
           {description ? (
-            <p
-              className="line-clamp-3 break-keep text-body-medium text-text-subtle"
-              id={descriptionId}
-            >
+            <p className="line-clamp-3 break-keep text-body-medium text-text-subtle" id={descriptionId}>
               {description}
             </p>
           ) : null}

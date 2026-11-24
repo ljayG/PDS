@@ -39,22 +39,18 @@ export interface PaginationProps {
 // - number-simple: 현재 페이지를 가운데에 둔 연속 번호 5개. 처음·끝에서는 그쪽 끝에 붙는다(< 5 6 7 8 9 >).
 // - 첫 페이지의 이전, 마지막 페이지의 다음은 disabled(가이드 문구). Figma에 그 모양이 없어 회색으로 둔다.
 // - 포커스는 브라우저 기본 링.
-const itemBase =
-  "inline-flex size-10 shrink-0 items-center justify-center rounded-medium text-body-medium";
+const itemBase = "inline-flex size-10 shrink-0 items-center justify-center rounded-medium text-body-medium";
 
-const itemButton =
-  `${itemBase} cursor-pointer text-text-subtle hover:bg-action-neutral-hover active:bg-action-neutral-pressed`;
+const itemButton = `${itemBase} cursor-pointer text-text-subtle hover:bg-action-neutral-hover active:bg-action-neutral-pressed`;
 
 const itemCurrent = `${itemBase} bg-action-neutral-active font-semibold text-text-basic-inverse`;
 
 // number, number-simple의 양 끝 화살표는 Figma button__icon(ghost, small). ButtonIcon에는 disabled 색이 없어 아이콘 색으로 정한다.
-const arrowColor = (disabled: boolean): string =>
-  disabled ? "text-icon-disabled-on" : "text-icon-gray";
+const arrowColor = (disabled: boolean): string => (disabled ? "text-icon-disabled-on" : "text-icon-gray");
 
 type PageItem = number | "ellipsis";
 
-const range = (from: number, to: number): number[] =>
-  Array.from({ length: to - from + 1 }, (_, i) => from + i);
+const range = (from: number, to: number): number[] => Array.from({ length: to - from + 1 }, (_, i) => from + i);
 
 /** 현재 페이지를 가운데에 둔 연속 번호 run개. 처음·끝에서는 그쪽 끝에 붙는다. */
 function pageWindow(page: number, totalPages: number, run: number): number[] {
@@ -144,10 +140,7 @@ export function Pagination({
 
   if (type === "number-button") {
     return (
-      <nav
-        aria-label={ariaLabel}
-        className={["flex flex-col items-center gap-4", className].filter(Boolean).join(" ")}
-      >
+      <nav aria-label={ariaLabel} className={["flex flex-col items-center gap-4", className].filter(Boolean).join(" ")}>
         <div className="flex items-center gap-10">
           <ButtonText
             disabled={isFirst}

@@ -16,4 +16,7 @@ const parts = computed(() => {
 </script>
 
 <!-- eslint-disable-next-line vue/singleline-html-element-content-newline, vue/max-attributes-per-line -->
-<template>{{ parts.before }}<span v-if="parts.match" class="text-text-primary">{{ parts.match }}</span>{{ parts.after }}</template>
+<template>
+  {{ parts.before }}<span v-if="parts.match" class="text-text-primary">{{ parts.match }}</span
+  >{{ parts.after }}
+</template>

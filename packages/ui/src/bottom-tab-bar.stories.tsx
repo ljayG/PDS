@@ -1,12 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import {
-  documentFill,
-  ellipsisHorizontal,
-  heartFill,
-  homeFill,
-  inquiryFill,
-} from "@acme/icons";
+import { documentFill, ellipsisHorizontal, heartFill, homeFill, inquiryFill } from "@acme/icons";
 import { BottomTabBar, BottomTabLink } from "./bottom-tab-bar";
 
 const meta: Meta<typeof BottomTabBar> = {

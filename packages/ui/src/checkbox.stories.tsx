@@ -103,9 +103,7 @@ export const CheckMatrix: Story = {
 
 // 라벨 없이 단독으로 쓰는 형태 (Figma checkbox__item). 접근 가능한 이름(aria-label)이 필수다.
 export const Standalone: Story = {
-  render: (args) => (
-    <Checkbox aria-label="약관 동의" size={args.size} variant={args.variant} />
-  ),
+  render: (args) => <Checkbox aria-label="약관 동의" size={args.size} variant={args.variant} />,
 };
 
 // Figma checkbox__item의 Size x Select x State 매트릭스(박스형)와 체크형을 단독으로 보여 준다.
@@ -127,12 +125,7 @@ export const StandaloneMatrix: Story = {
           ))}
           <div className="flex items-center gap-8">
             <Checkbox aria-label="체크박스" size={size} variant="check" />
-            <Checkbox
-              aria-label="체크박스"
-              defaultChecked
-              size={size}
-              variant="check"
-            />
+            <Checkbox aria-label="체크박스" defaultChecked size={size} variant="check" />
           </div>
         </div>
       ))}

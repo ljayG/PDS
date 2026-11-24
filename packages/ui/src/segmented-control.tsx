@@ -39,10 +39,7 @@ export type SegmentedControlProps = SegmentedControlBaseProps &
 // - 흰 선택 표시는 항목과 별도 요소로 두고 선택한 항목 위치로 미끄러지듯 옮긴다(0.2초, 동작 줄이기 설정이면 즉시).
 // - hover는 없고(배경이 hover 색과 같아 보이지 않는다), 선택 안 된 항목을 누르는 동안만 pressed 배경.
 // - 컨테이너는 Figma의 overflow clip을 따르지 않는다(포커스 링이 잘리지 않게). 선택 표시 그림자는 padding 안에 든다.
-const types: Record<
-  SegmentedControlType,
-  { box: string; item: string; radius: string; text: string }
-> = {
+const types: Record<SegmentedControlType, { box: string; item: string; radius: string; text: string }> = {
   block: {
     box: "flex w-full rounded-large",
     item: "h-10 flex-1",
@@ -89,9 +86,7 @@ export function SegmentedControl({
   const measure = (): void => {
     const item = itemRefs.current[selectedIndex];
     const next = item ? { left: item.offsetLeft, width: item.offsetWidth } : null;
-    setIndicator((prev) =>
-      prev?.left === next?.left && prev?.width === next?.width ? prev : next,
-    );
+    setIndicator((prev) => (prev?.left === next?.left && prev?.width === next?.width ? prev : next));
   };
   const measureRef = useRef(measure);
   measureRef.current = measure;
@@ -116,13 +111,7 @@ export function SegmentedControl({
 
   return (
     <div
-      className={[
-        "relative gap-1 bg-surface-neutral-subtler p-1",
-        style.box,
-        className,
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={["relative gap-1 bg-surface-neutral-subtler p-1", style.box, className].filter(Boolean).join(" ")}
       ref={boxRef}
       role="radiogroup"
       {...aria}
@@ -143,11 +132,7 @@ export function SegmentedControl({
         const itemDisabled = disabled || Boolean(option.disabled);
         return (
           <label
-            className={[
-              "relative flex min-w-12 items-center justify-center px-2",
-              style.item,
-              style.text,
-            ].join(" ")}
+            className={["relative flex min-w-12 items-center justify-center px-2", style.item, style.text].join(" ")}
             key={option.value}
             ref={(element) => {
               itemRefs.current[index] = element;

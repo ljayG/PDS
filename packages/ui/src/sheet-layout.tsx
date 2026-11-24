@@ -24,20 +24,11 @@ const footerGradient =
   "before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-2.5 " +
   "before:bg-linear-to-t before:from-surface-elevated-02 before:to-transparent";
 
-export function SheetLayout({
-  title,
-  titleId,
-  onClose,
-  footer,
-  children,
-}: SheetLayoutProps): React.JSX.Element {
+export function SheetLayout({ title, titleId, onClose, footer, children }: SheetLayoutProps): React.JSX.Element {
   return (
     <>
       <div className="flex shrink-0 items-center gap-4 pt-5 pr-2 pl-5">
-        <h2
-          className="min-w-0 flex-1 truncate text-heading-small font-semibold text-text-basic"
-          id={titleId}
-        >
+        <h2 className="min-w-0 flex-1 truncate text-heading-small font-semibold text-text-basic" id={titleId}>
           {title}
         </h2>
         <ButtonIcon aria-label="닫기" onClick={onClose} size="large">
@@ -45,16 +36,9 @@ export function SheetLayout({
           <Icon className="text-icon-gray" icon={close} />
         </ButtonIcon>
       </div>
-      <div
-        className={`min-h-0 flex-1 overflow-y-auto px-4 pt-4 ${footer ? "pb-4" : "pb-6"}`}
-      >
-        {children}
-      </div>
+      <div className={`min-h-0 flex-1 overflow-y-auto px-4 pt-4 ${footer ? "pb-4" : "pb-6"}`}>{children}</div>
       {footer ? (
-        <ButtonGroup
-          className={`relative shrink-0 pt-2 pb-6 [&>*:only-child]:flex-1 ${footerGradient}`}
-          type="split"
-        >
+        <ButtonGroup className={`relative shrink-0 pt-2 pb-6 [&>*:only-child]:flex-1 ${footerGradient}`} type="split">
           {footer}
         </ButtonGroup>
       ) : null}

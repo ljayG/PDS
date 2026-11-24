@@ -42,21 +42,12 @@ const sizes: Record<ButtonTextSize, { button: string; icon: string }> = {
 </script>
 
 <template>
-  <button
-    :class="[base, variants[variant], sizes[size].button]"
-    type="button"
-  >
-    <span
-      v-if="$slots['left-icon']"
-      :class="sizes[size].icon"
-    >
+  <button :class="[base, variants[variant], sizes[size].button]" type="button">
+    <span v-if="$slots['left-icon']" :class="sizes[size].icon">
       <slot name="left-icon" />
     </span>
     <slot />
-    <span
-      v-if="$slots['right-icon']"
-      :class="sizes[size].icon"
-    >
+    <span v-if="$slots['right-icon']" :class="sizes[size].icon">
       <slot name="right-icon" />
     </span>
   </button>

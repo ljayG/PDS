@@ -66,12 +66,7 @@ export const OverflowAuto: Story = {
 export const TextFieldSelectWidth: Story = {
   render: () => (
     <div className={`flex h-40 flex-col gap-4 overflow-hidden ${clipBox}`}>
-      <TextFieldSelect
-        aria-label="전화번호"
-        mobileType="dropdown"
-        options={countryCodes}
-        selectLabel="국가번호"
-      />
+      <TextFieldSelect aria-label="전화번호" mobileType="dropdown" options={countryCodes} selectLabel="국가번호" />
       <TextFieldSelect
         aria-label="이메일 아이디"
         mobileType="dropdown"

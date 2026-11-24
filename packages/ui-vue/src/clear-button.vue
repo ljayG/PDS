@@ -22,12 +22,7 @@ const { size } = defineProps<{ size: FieldSize }>();
       fill="none"
       viewBox="-1.6667 -1.6667 20 20"
     >
-      <circle
-        cx="8.3333"
-        cy="8.3333"
-        fill="currentColor"
-        r="8.3333"
-      />
+      <circle cx="8.3333" cy="8.3333" fill="currentColor" r="8.3333" />
       <path
         class="fill-icon-inverse"
         clip-rule="evenodd"

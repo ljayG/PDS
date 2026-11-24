@@ -68,9 +68,7 @@ export function Breadcrumb({
   const renderItem = (item: BreadcrumbItem, index: number): React.JSX.Element => {
     const content = (
       <>
-        {index === 0 ? (
-          <Icon className="shrink-0 text-icon-gray" icon={homeFill} size={16} />
-        ) : null}
+        {index === 0 ? <Icon className="shrink-0 text-icon-gray" icon={homeFill} size={16} /> : null}
         <span className="truncate">{item.label}</span>
       </>
     );
@@ -82,12 +80,7 @@ export function Breadcrumb({
             {content}
           </span>
         ) : (
-          <a
-            className={link}
-            href={item.href}
-            onClick={item.onClick}
-            ref={index === 1 ? firstHiddenRef : undefined}
-          >
+          <a className={link} href={item.href} onClick={item.onClick} ref={index === 1 ? firstHiddenRef : undefined}>
             {content}
           </a>
         )}

@@ -21,10 +21,7 @@ const sizes: Record<ChipActionSize, string> = {
 </script>
 
 <template>
-  <button
-    :class="[base, sizes[size]]"
-    type="button"
-  >
+  <button :class="[base, sizes[size]]" type="button">
     <slot />
   </button>
 </template>

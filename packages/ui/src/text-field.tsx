@@ -4,12 +4,7 @@ import { forwardRef, useId } from "react";
 import { certified } from "@acme/icons";
 import { defaultEmailDomains, useEmailAutocomplete } from "./email-autocomplete";
 import { FieldInput, fieldSizes, type FieldSize } from "./field-input";
-import {
-  FieldMessage,
-  fieldBoxWithin,
-  pickMessage,
-  joinIds,
-} from "./field-message";
+import { FieldMessage, fieldBoxWithin, pickMessage, joinIds } from "./field-message";
 import { Icon } from "./icon";
 
 export type TextFieldSize = FieldSize;
@@ -18,8 +13,7 @@ export type TextFieldAlign = "left" | "right";
 export type TextFieldLayout = "stacked" | "row" | "full";
 export type TextFieldAppearance = "line" | "fill";
 
-interface TextFieldBaseProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
+interface TextFieldBaseProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size"> {
   /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
   className?: string;
   /** `full` 레이아웃은 크기가 하나(높이 80)라 무시한다. */
@@ -55,13 +49,7 @@ interface TextFieldBaseProps
  * 라벨이 없으면 스크린리더가 읽을 이름이 필요하므로 `aria-label` 또는 `aria-labelledby`가 필수다.
  */
 export type TextFieldProps = TextFieldBaseProps &
-  (
-    | { label: React.ReactNode }
-    | ({ label?: undefined } & (
-        | { "aria-label": string }
-        | { "aria-labelledby": string }
-      ))
-  );
+  ({ label: React.ReactNode } | ({ label?: undefined } & ({ "aria-label": string } | { "aria-labelledby": string })));
 
 // Tailwind는 완성된 클래스 문자열만 감지하므로 조립하지 않고 그대로 적는다.
 const boxBase = "group/box flex items-center gap-2 border px-4";
@@ -74,126 +62,113 @@ const boxBase = "group/box flex items-center gap-2 border px-4";
 // - full의 메시지는 Figma에서 focused·error에만 보이지만, 다른 레이아웃처럼 넘긴 메시지를 항상 보여준다.
 // - full의 지우기 아이콘은 Figma 24px이지만 large 입력과 같은 20px을 쓴다.
 // - 라벨 열이 64px보다 긴 라벨은 줄바꿈 없이 늘어난다(Figma에 규칙 없음).
-export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
-  function TextField(
-    {
-      className,
-      size = "large",
-      layout = "stacked",
-      appearance = "line",
-      align = "left",
-      label,
-      unit,
-      secureIcon,
-      action,
-      emailDomains,
-      hint,
-      error,
-      success,
-      id,
-      onChange,
-      onKeyDown,
-      onFocus,
-      onBlur,
-      "aria-describedby": describedByProp,
-      ...other
-    },
-    ref,
-  ): React.JSX.Element {
-    const isFull = layout === "full";
-    const fieldSize = isFull ? "large" : size;
-    const style = fieldSizes[fieldSize];
-    const generatedId = useId();
-    const inputId = id ?? generatedId;
-    const messageId = `${inputId}-message`;
-    const locked = Boolean(other.disabled || other.readOnly);
-    const autocomplete = useEmailAutocomplete({
-      domains: emailDomains === true ? defaultEmailDomains : emailDomains || undefined,
-      inputId,
-      locked,
-      size: fieldSize,
-      value: other.value,
-      defaultValue: other.defaultValue,
-      ref,
-      onChange,
-      onKeyDown,
-      onFocus,
-      onBlur,
-    });
-
-    const message = pickMessage(hint, error, success);
-    const fill = isFull && appearance === "fill";
-    const boxState = fieldBoxWithin(locked, Boolean(error), fill);
-    const boxSize = isFull ? "h-20 rounded-xlarge" : style.box;
-
-    const labelElement = (extra: string): React.ReactNode =>
-      label ? (
-        <label className={`text-label-small ${extra}`} htmlFor={inputId}>
-          {label}
-        </label>
-      ) : null;
-
-    let fullLabel: ((hasValue: boolean) => React.ReactNode) | undefined;
-    if (isFull && label) {
-      fullLabel = (hasValue) => {
-        let color = "text-text-subtle";
-        if (!locked) {
-          color = hasValue
-            ? "text-text-subtler"
-            : "text-text-basic group-focus-within/box:text-text-subtler";
-        }
-        return labelElement(color);
-      };
-    }
-
-    return (
-      <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
-        {layout === "stacked" ? labelElement("text-text-subtle") : null}
-        {/* 자동완성 목록이 박스 아래(또는 위)에 붙도록 감싼다. */}
-        <div className="relative">
-          <div
-            className={[
-              boxBase,
-              boxSize,
-              boxState,
-              // 열린 목록이 박스와 2px 겹칠 때 박스 테두리가 위에 보이게 한다.
-              autocomplete.open ? "relative z-20" : "",
-            ].join(" ")}
-          >
-            {layout === "row" ? labelElement("min-w-16 shrink-0 text-text-subtle") : null}
-            <FieldInput
-              align={align}
-              aria-describedby={joinIds(describedByProp, message && messageId)}
-              // 자동완성과 브라우저 자동 채우기 목록이 겹치지 않게 끈다. 넘기면 그 값을 쓴다.
-              autoComplete={emailDomains ? "off" : undefined}
-              header={fullLabel}
-              id={inputId}
-              invalid={Boolean(error)}
-              size={fieldSize}
-              {...other}
-              {...autocomplete.inputProps}
-            />
-            {unit ? (
-              <span
-                className={[
-                  "shrink-0 whitespace-nowrap text-text-subtle",
-                  style.text,
-                ].join(" ")}
-              >
-                {unit}
-              </span>
-            ) : null}
-            {secureIcon ? <Icon className={`shrink-0 text-icon-gray ${style.clearIcon}`} icon={certified} /> : null}
-            {action}
-          </div>
-          {autocomplete.list}
-        </div>
-        {message ? (
-          <FieldMessage id={messageId} kind={message.kind} text={message.text} />
-        ) : null}
-      </div>
-    );
+export const TextField = forwardRef<HTMLInputElement, TextFieldProps>(function TextField(
+  {
+    className,
+    size = "large",
+    layout = "stacked",
+    appearance = "line",
+    align = "left",
+    label,
+    unit,
+    secureIcon,
+    action,
+    emailDomains,
+    hint,
+    error,
+    success,
+    id,
+    onChange,
+    onKeyDown,
+    onFocus,
+    onBlur,
+    "aria-describedby": describedByProp,
+    ...other
   },
-);
+  ref,
+): React.JSX.Element {
+  const isFull = layout === "full";
+  const fieldSize = isFull ? "large" : size;
+  const style = fieldSizes[fieldSize];
+  const generatedId = useId();
+  const inputId = id ?? generatedId;
+  const messageId = `${inputId}-message`;
+  const locked = Boolean(other.disabled || other.readOnly);
+  const autocomplete = useEmailAutocomplete({
+    domains: emailDomains === true ? defaultEmailDomains : emailDomains || undefined,
+    inputId,
+    locked,
+    size: fieldSize,
+    value: other.value,
+    defaultValue: other.defaultValue,
+    ref,
+    onChange,
+    onKeyDown,
+    onFocus,
+    onBlur,
+  });
+
+  const message = pickMessage(hint, error, success);
+  const fill = isFull && appearance === "fill";
+  const boxState = fieldBoxWithin(locked, Boolean(error), fill);
+  const boxSize = isFull ? "h-20 rounded-xlarge" : style.box;
+
+  const labelElement = (extra: string): React.ReactNode =>
+    label ? (
+      <label className={`text-label-small ${extra}`} htmlFor={inputId}>
+        {label}
+      </label>
+    ) : null;
+
+  let fullLabel: ((hasValue: boolean) => React.ReactNode) | undefined;
+  if (isFull && label) {
+    fullLabel = (hasValue) => {
+      let color = "text-text-subtle";
+      if (!locked) {
+        color = hasValue ? "text-text-subtler" : "text-text-basic group-focus-within/box:text-text-subtler";
+      }
+      return labelElement(color);
+    };
+  }
+
+  return (
+    <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}>
+      {layout === "stacked" ? labelElement("text-text-subtle") : null}
+      {/* 자동완성 목록이 박스 아래(또는 위)에 붙도록 감싼다. */}
+      <div className="relative">
+        <div
+          className={[
+            boxBase,
+            boxSize,
+            boxState,
+            // 열린 목록이 박스와 2px 겹칠 때 박스 테두리가 위에 보이게 한다.
+            autocomplete.open ? "relative z-20" : "",
+          ].join(" ")}
+        >
+          {layout === "row" ? labelElement("min-w-16 shrink-0 text-text-subtle") : null}
+          <FieldInput
+            align={align}
+            aria-describedby={joinIds(describedByProp, message && messageId)}
+            // 자동완성과 브라우저 자동 채우기 목록이 겹치지 않게 끈다. 넘기면 그 값을 쓴다.
+            autoComplete={emailDomains ? "off" : undefined}
+            header={fullLabel}
+            id={inputId}
+            invalid={Boolean(error)}
+            size={fieldSize}
+            {...other}
+            {...autocomplete.inputProps}
+          />
+          {unit ? (
+            <span className={["shrink-0 whitespace-nowrap text-text-subtle", style.text].join(" ")}>{unit}</span>
+          ) : null}
+          {secureIcon ? <Icon className={`shrink-0 text-icon-gray ${style.clearIcon}`} icon={certified} /> : null}
+          {action}
+        </div>
+        {autocomplete.list}
+      </div>
+      {message ? <FieldMessage id={messageId} kind={message.kind} text={message.text} /> : null}
+    </div>
+  );
+});
 
 TextField.displayName = "TextField";

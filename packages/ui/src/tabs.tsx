@@ -1,13 +1,6 @@
 "use client";
 
-import {
-  createContext,
-  useContext,
-  useId,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { createContext, useContext, useId, useLayoutEffect, useRef, useState } from "react";
 import { arrowRight } from "@acme/icons";
 import { ButtonIcon } from "./button-icon";
 import { useDragScroll } from "./drag-scroll";
@@ -115,18 +108,14 @@ export function Tabs(props: TabsProps): React.JSX.Element {
 //   배경(surface-elevated-01)만 깔고 그림자, 구분선은 넣지 않는다. 부모 안에서만 고정되므로 TabList는 Tabs(패널 포함)가
 //   보이는 동안, TabNav는 TabNav의 부모가 보이는 동안 고정된다.
 //   className의 여백(예: pb-4)도 배경 안에 들어가 고정된 채 유지된다. 스크롤 버튼은 여백과 관계없이 탭 줄 높이에 맞는다.
-const tabBase =
-  "flex cursor-pointer items-center justify-center whitespace-nowrap font-semibold";
+const tabBase = "flex cursor-pointer items-center justify-center whitespace-nowrap font-semibold";
 
 const tabLayouts: Record<TabsLayout, string> = {
   scroll: "min-w-12 shrink-0",
   fill: "min-w-0 flex-1",
 };
 
-const tabTypes: Record<
-  TabsType,
-  { base: string; selected: string; unselected: string }
-> = {
+const tabTypes: Record<TabsType, { base: string; selected: string; unselected: string }> = {
   primary: {
     base: "h-12 border-b-3 px-2",
     // 선택된 탭의 선 색은 tabClasses에서 정한다(움직이는 선을 그리는 동안은 투명).
@@ -198,9 +187,7 @@ export function TabList({
   const { type, layout, selected } = useTabs();
 
   const handleKeyDown = (event: React.KeyboardEvent<HTMLDivElement>): void => {
-    const tabs = Array.from(
-      event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'),
-    );
+    const tabs = Array.from(event.currentTarget.querySelectorAll<HTMLElement>('[role="tab"]'));
     const current = tabs.indexOf(event.target as HTMLElement);
     if (current < 0) return;
     const last = tabs.length - 1;
@@ -302,10 +289,7 @@ function TabRow({
   stickyTop?: number;
   className?: string;
   // 줄 안의 핸들러(포커스, 끌기, 스크롤)와 겹치지 않는 것만 받는다.
-  listProps?: Pick<
-    React.HTMLAttributes<HTMLDivElement>,
-    "role" | "aria-label" | "aria-labelledby" | "onKeyDown"
-  >;
+  listProps?: Pick<React.HTMLAttributes<HTMLDivElement>, "role" | "aria-label" | "aria-labelledby" | "onKeyDown">;
   children: React.ReactNode;
 }): React.JSX.Element {
   const listRef = useRef<HTMLDivElement>(null);
@@ -318,13 +302,9 @@ function TabRow({
 
   // 선택된 탭 아래 선의 위치. secondary가 되면 null로 지운다.
   const measureLine = (list: HTMLDivElement): void => {
-    const tab = hasLine
-      ? list.querySelector<HTMLElement>('[aria-selected="true"], [aria-current="page"]')
-      : null;
+    const tab = hasLine ? list.querySelector<HTMLElement>('[aria-selected="true"], [aria-current="page"]') : null;
     const next = tab ? { left: tab.offsetLeft, width: tab.offsetWidth } : null;
-    setLine((prev) =>
-      prev?.left === next?.left && prev?.width === next?.width ? prev : next,
-    );
+    setLine((prev) => (prev?.left === next?.left && prev?.width === next?.width ? prev : next));
   };
 
   // 앞뒤로 더 넘길 내용이 있는지 잰다. 소수점 오차 때문에 1px 여유를 둔다.
@@ -335,9 +315,7 @@ function TabRow({
     const max = list.scrollWidth - list.clientWidth;
     const start = list.scrollLeft > 1;
     const end = list.scrollLeft < max - 1;
-    setEdges((prev) =>
-      prev.start === start && prev.end === end ? prev : { start, end },
-    );
+    setEdges((prev) => (prev.start === start && prev.end === end ? prev : { start, end }));
   };
 
   const measure = (): void => {
@@ -399,9 +377,7 @@ function TabRow({
           className={[
             // relative: 선이 이 줄 기준으로 놓여 스크롤과 함께 움직인다.
             "relative flex gap-1",
-            scrollable
-              ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-              : "",
+            scrollable ? "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" : "",
             showStart ? "scroll-pl-16" : "",
             showEnd ? "scroll-pr-16" : "",
             dragClass,
@@ -452,21 +428,12 @@ function TabRow({
 
 // 마우스용 스크롤 버튼(Figma swiper). 키보드는 탭을 옮기면 되므로 포커스와 스크린리더에서 뺀다.
 // 높이는 탭 줄(바깥 relative 안에서 흐름에 있는 유일한 요소)에 맞춘다.
-function ScrollButton({
-  side,
-  onClick,
-}: {
-  side: "start" | "end";
-  onClick: () => void;
-}): React.JSX.Element {
+function ScrollButton({ side, onClick }: { side: "start" | "end"; onClick: () => void }): React.JSX.Element {
   const start = side === "start";
   return (
     <div
       aria-hidden="true"
-      className={[
-        "absolute inset-y-0 flex items-center",
-        start ? "left-0 flex-row-reverse" : "right-0",
-      ].join(" ")}
+      className={["absolute inset-y-0 flex items-center", start ? "left-0 flex-row-reverse" : "right-0"].join(" ")}
     >
       <span
         className={[
@@ -475,12 +442,7 @@ function ScrollButton({
           start ? "bg-linear-to-l" : "bg-linear-to-r",
         ].join(" ")}
       />
-      <span
-        className={[
-          "flex h-full items-center bg-surface-elevated-01",
-          start ? "pl-2" : "pr-2",
-        ].join(" ")}
-      >
+      <span className={["flex h-full items-center bg-surface-elevated-01", start ? "pl-2" : "pr-2"].join(" ")}>
         <ButtonIcon
           aria-label={start ? "이전 탭 보기" : "다음 탭 보기"}
           onClick={onClick}
@@ -492,10 +454,7 @@ function ScrollButton({
           tabIndex={-1}
           variant="outlined"
         >
-          <Icon
-            className={["text-icon-gray", start ? "rotate-180" : ""].join(" ")}
-            icon={arrowRight}
-          />
+          <Icon className={["text-icon-gray", start ? "rotate-180" : ""].join(" ")} icon={arrowRight} />
         </ButtonIcon>
       </span>
     </div>
@@ -549,13 +508,7 @@ export interface TabLinkProps {
 }
 
 /** TabNav 안의 링크 하나. */
-export function TabLink({
-  href,
-  current = false,
-  onClick,
-  children,
-  className,
-}: TabLinkProps): React.JSX.Element {
+export function TabLink({ href, current = false, onClick, children, className }: TabLinkProps): React.JSX.Element {
   const context = useContext(TabNavContext);
   const lineDrawn = useContext(LineContext);
   if (!context) throw new Error("TabLink는 TabNav 안에서 써야 한다.");
@@ -583,11 +536,7 @@ export interface TabPanelProps {
 }
 
 /** 탭의 내용. 짝인 Tab이 선택됐을 때만 보인다. */
-export function TabPanel({
-  value,
-  children,
-  className,
-}: TabPanelProps): React.JSX.Element {
+export function TabPanel({ value, children, className }: TabPanelProps): React.JSX.Element {
   const { selected, baseId } = useTabs();
   return (
     <div

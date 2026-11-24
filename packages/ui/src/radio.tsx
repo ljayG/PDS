@@ -2,8 +2,7 @@ import { forwardRef } from "react";
 
 export type RadioSize = "large" | "medium";
 
-interface RadioBaseProps
-  extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
+interface RadioBaseProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type"> {
   /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
   className?: string;
   size?: RadioSize;
@@ -17,10 +16,7 @@ interface RadioBaseProps
 export type RadioProps = RadioBaseProps &
   (
     | { children: React.ReactNode }
-    | ({ children?: undefined } & (
-        | { "aria-label": string }
-        | { "aria-labelledby": string }
-      ))
+    | ({ children?: undefined } & ({ "aria-label": string } | { "aria-labelledby": string }))
   );
 
 // 값은 Figma PDS_v2 Radio button 기준 (large 24px, medium 20px, 라벨과 gap 8px).
@@ -40,10 +36,7 @@ const dot =
   "bg-element-primary transition duration-200 peer-checked:scale-100 peer-checked:opacity-100 " +
   "peer-disabled:bg-element-disabled-on";
 
-const sizes: Record<
-  RadioSize,
-  { input: string; dot: string; label: string }
-> = {
+const sizes: Record<RadioSize, { input: string; dot: string; label: string }> = {
   large: {
     input: "size-6 enabled:checked:border-[1.6px]",
     dot: "size-3",
@@ -71,9 +64,7 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
         .join(" ")}
     >
       <input
-        className={[input, children ? "my-0.75" : "", style.input]
-          .filter(Boolean)
-          .join(" ")}
+        className={[input, children ? "my-0.75" : "", style.input].filter(Boolean).join(" ")}
         ref={ref}
         type="radio"
         {...other}
@@ -81,10 +72,9 @@ export const Radio = forwardRef<HTMLInputElement, RadioProps>(function Radio(
       <span aria-hidden="true" className={[dot, style.dot].join(" ")} />
       {children ? (
         <span
-          className={[
-            "col-start-2 row-start-1 text-text-bolder peer-disabled:text-text-disabled",
-            style.label,
-          ].join(" ")}
+          className={["col-start-2 row-start-1 text-text-bolder peer-disabled:text-text-disabled", style.label].join(
+            " ",
+          )}
         >
           {children}
         </span>

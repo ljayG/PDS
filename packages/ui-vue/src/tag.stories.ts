@@ -50,7 +50,19 @@ export const RecommendedSample: Story = {
   render: () => ({
     components: { TagButton },
     setup: () => ({
-      tags: ["#삼성전자", "#애플", "#코스피", "#연금저축", "#ISA", "#ETF", "#배당주", "#금리", "#환율", "#리포트", "#뉴스"],
+      tags: [
+        "#삼성전자",
+        "#애플",
+        "#코스피",
+        "#연금저축",
+        "#ISA",
+        "#ETF",
+        "#배당주",
+        "#금리",
+        "#환율",
+        "#리포트",
+        "#뉴스",
+      ],
     }),
     template: `
       <div class="flex w-87.5 flex-col gap-4">

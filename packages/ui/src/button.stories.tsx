@@ -34,13 +34,7 @@ export const Disabled: Story = { args: { disabled: true } };
 
 function ArrowRight(): React.JSX.Element {
   return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-    >
+    <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
       <path d="M5 12h14m-6-6 6 6-6 6" />
     </svg>
   );
@@ -56,12 +50,7 @@ export const Matrix: Story = {
         variants.map((variant) => (
           <div className="flex items-center gap-4" key={`${variant}-${disabled}`}>
             {sizes.map((size) => (
-              <Button
-                disabled={disabled}
-                key={size}
-                size={size}
-                variant={variant}
-              >
+              <Button disabled={disabled} key={size} size={size} variant={variant}>
                 버튼
               </Button>
             ))}

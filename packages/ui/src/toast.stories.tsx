@@ -50,11 +50,7 @@ interface Item {
   open: boolean;
 }
 
-const messages = [
-  "이체 완료되었습니다.",
-  "계좌 번호가 복사되었습니다.",
-  "네트워크 연결 상태를 확인해주세요.",
-];
+const messages = ["이체 완료되었습니다.", "계좌 번호가 복사되었습니다.", "네트워크 연결 상태를 확인해주세요."];
 
 // 쓰는 쪽이 목록을 관리하는 예. 닫힌 토스트는 사라지는 전환이 끝나도록 남겨 두고, 다음에 추가할 때 정리한다.
 function useToastList(): {
@@ -67,15 +63,10 @@ function useToastList(): {
   const add = (): void => {
     const id = nextId.current++;
     const message = messages[id % messages.length] ?? "";
-    setItems((list) => [
-      ...list.filter((item) => item.open),
-      { id, message, open: true },
-    ]);
+    setItems((list) => [...list.filter((item) => item.open), { id, message, open: true }]);
   };
   const close = (id: number): void => {
-    setItems((list) =>
-      list.map((item) => (item.id === id ? { ...item, open: false } : item)),
-    );
+    setItems((list) => list.map((item) => (item.id === id ? { ...item, open: false } : item)));
   };
   return { items, add, close };
 }
@@ -109,13 +100,7 @@ function ToastStack({
   );
 }
 
-function Demo({
-  position,
-  type,
-}: {
-  position: ToastPosition;
-  type: ToastType;
-}): React.JSX.Element {
+function Demo({ position, type }: { position: ToastPosition; type: ToastType }): React.JSX.Element {
   const { items, add, close } = useToastList();
   return (
     <>

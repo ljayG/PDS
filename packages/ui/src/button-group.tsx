@@ -43,23 +43,15 @@ const layouts: Record<ButtonGroupAlign, Record<ButtonGroupType, string>> = {
   },
 };
 
-export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(
-  function ButtonGroup(
-    { children, align = "horizontal", type = "equal", className, ...other },
-    ref,
-  ): React.JSX.Element {
-    return (
-      <div
-        className={[base, layouts[align][type], className]
-          .filter(Boolean)
-          .join(" ")}
-        ref={ref}
-        {...other}
-      >
-        {children}
-      </div>
-    );
-  },
-);
+export const ButtonGroup = forwardRef<HTMLDivElement, ButtonGroupProps>(function ButtonGroup(
+  { children, align = "horizontal", type = "equal", className, ...other },
+  ref,
+): React.JSX.Element {
+  return (
+    <div className={[base, layouts[align][type], className].filter(Boolean).join(" ")} ref={ref} {...other}>
+      {children}
+    </div>
+  );
+});
 
 ButtonGroup.displayName = "ButtonGroup";

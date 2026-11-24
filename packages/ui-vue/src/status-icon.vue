@@ -37,14 +37,8 @@ const warningGlyph =
     fill="none"
     viewBox="0 0 24 24"
   >
-    <path
-      :d="warningShape"
-      fill="currentColor"
-    />
-    <path
-      class="fill-icon-inverse"
-      :d="warningGlyph"
-    />
+    <path :d="warningShape" fill="currentColor" />
+    <path class="fill-icon-inverse" :d="warningGlyph" />
   </svg>
   <svg
     v-else
@@ -54,33 +48,12 @@ const warningGlyph =
     viewBox="-1.3333 -1.3333 16 16"
   >
     <template v-if="kind === 'hint'">
-      <circle
-        cx="6.6667"
-        cy="6.6667"
-        r="6.1"
-        stroke="currentColor"
-        stroke-width="1.1"
-      />
-      <path
-        d="M6.6667 6V9.6M6.6667 3.9V4.4"
-        stroke="currentColor"
-        stroke-linecap="round"
-        stroke-width="1.2"
-      />
+      <circle cx="6.6667" cy="6.6667" r="6.1" stroke="currentColor" stroke-width="1.1" />
+      <path d="M6.6667 6V9.6M6.6667 3.9V4.4" stroke="currentColor" stroke-linecap="round" stroke-width="1.2" />
     </template>
     <template v-else>
-      <circle
-        cx="6.6667"
-        cy="6.6667"
-        fill="currentColor"
-        r="6.6667"
-      />
-      <path
-        class="fill-icon-inverse"
-        clip-rule="evenodd"
-        :d="glyphs[kind]"
-        fill-rule="evenodd"
-      />
+      <circle cx="6.6667" cy="6.6667" fill="currentColor" r="6.6667" />
+      <path class="fill-icon-inverse" clip-rule="evenodd" :d="glyphs[kind]" fill-rule="evenodd" />
     </template>
   </svg>
 </template>

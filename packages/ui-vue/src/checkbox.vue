@@ -118,7 +118,7 @@ const sizes: Record<
       v-bind="inputAttrs($attrs)"
       type="checkbox"
       :class="[isBox ? boxInput : checkInput, $slots.default ? verticalMargin[variant] : '', sizes[size].input]"
-    >
+    />
     <svg
       v-if="isBox && indeterminate"
       aria-hidden="true"

@@ -112,7 +112,8 @@ export const WithoutLabel: Story = {
   render: (args) => ({
     components: { TextField },
     setup: () => ({ args }),
-    template: '<TextField :align="args.align" aria-label="검색어" placeholder="검색어를 입력하세요" :size="args.size" />',
+    template:
+      '<TextField :align="args.align" aria-label="검색어" placeholder="검색어를 입력하세요" :size="args.size" />',
   }),
 };
 

@@ -19,9 +19,7 @@ const meta: Meta<Args> = {
   title: "Data Display/Avatar",
   args: { size: "medium", name: "홍길동", badge: "" },
   argTypes: { size: { control: { type: "radio" }, options: sizes } },
-  render: ({ badge, ...args }) => (
-    <Avatar badge={badge || undefined} {...args} />
-  ),
+  render: ({ badge, ...args }) => <Avatar badge={badge || undefined} {...args} />,
 };
 
 export default meta;
@@ -52,7 +50,5 @@ export const Sizes: Story = {
 // 이미지를 불러오지 못하면 이니셜로 바뀐다.
 export const BrokenImage: Story = {
   args: { name: "Kim", size: "large" },
-  render: (args) => (
-    <Avatar name={args.name} size={args.size} src="/not-found.png" />
-  ),
+  render: (args) => <Avatar name={args.name} size={args.size} src="/not-found.png" />,
 };

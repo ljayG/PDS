@@ -9,8 +9,7 @@ export const keepFocus = (event: React.MouseEvent): void => {
 // 오류, 잠금(disabled/read only) 박스. 포커스 상태는 선택자가 달라(focus-within, focus) 각 컴포넌트에 둔다.
 // 테두리는 항상 1px이고, 2px로 보이는 상태는 안쪽 그림자 1px을 더해 입력 위치가 움직이지 않게 한다.
 const fieldBoxError =
-  "border-input-border-error bg-input-surface " +
-  "shadow-[inset_0_0_0_1px_var(--color-input-border-error)]";
+  "border-input-border-error bg-input-surface shadow-[inset_0_0_0_1px_var(--color-input-border-error)]";
 const fieldBoxLocked = "border-input-border-disabled bg-input-surface-disabled";
 
 /** 박스 안 요소(input, button)에 포커스가 있으면 보라색 2px로 보이는 기본 박스. TextField, Select, TextFieldSelect, SearchBar가 쓴다. */
@@ -31,11 +30,7 @@ const fieldBoxFill =
 const fieldBoxFillLocked = "border-transparent bg-input-surface-disabled";
 
 /** 박스 상태 클래스. 잠금, 오류, 기본(포커스 포함, 컴포넌트가 넘김) 순으로 우선한다. */
-export function fieldBox(
-  locked: boolean,
-  invalid: boolean,
-  normal: string,
-): string {
+export function fieldBox(locked: boolean, invalid: boolean, normal: string): string {
   if (locked) return fieldBoxLocked;
   if (invalid) return fieldBoxError;
   return normal;
@@ -87,8 +82,10 @@ const glyphs: Record<Exclude<MessageKind, "hint">, string> = {
 };
 
 // Figma icon/system-warning(24 기준): 둥근 삼각형과 그 안의 흰 느낌표.
-const warningShape = "M11.1704 2.49351C11.5391 1.8355 12.4609 1.8355 12.8296 2.49351L22.3702 19.5195C22.7389 20.1775 22.278 21 21.5406 21H2.45939C1.72195 21 1.26105 20.1775 1.62977 19.5195L11.1704 2.49351Z";
-const warningGlyph = "M12.5 16C12.7761 16 13 16.2239 13 16.5V17.5C13 17.7761 12.7761 18 12.5 18H11.5C11.2239 18 11 17.7761 11 17.5V16.5C11 16.2239 11.2239 16 11.5 16H12.5ZM12.5 8C12.7761 8 13 8.22386 13 8.5V14.5C13 14.7761 12.7761 15 12.5 15H11.5C11.2239 15 11 14.7761 11 14.5V8.5C11 8.22386 11.2239 8 11.5 8H12.5Z";
+const warningShape =
+  "M11.1704 2.49351C11.5391 1.8355 12.4609 1.8355 12.8296 2.49351L22.3702 19.5195C22.7389 20.1775 22.278 21 21.5406 21H2.45939C1.72195 21 1.26105 20.1775 1.62977 19.5195L11.1704 2.49351Z";
+const warningGlyph =
+  "M12.5 16C12.7761 16 13 16.2239 13 16.5V17.5C13 17.7761 12.7761 18 12.5 18H11.5C11.2239 18 11 17.7761 11 17.5V16.5C11 16.2239 11.2239 16 11.5 16H12.5ZM12.5 8C12.7761 8 13 8.22386 13 8.5V14.5C13 14.7761 12.7761 15 12.5 15H11.5C11.2239 15 11 14.7761 11 14.5V8.5C11 8.22386 11.2239 8 11.5 8H12.5Z";
 
 /** 상태 종류. 입력 필드 메시지(MessageKind)에 Alert의 warning을 더했다. */
 type StatusKind = MessageKind | "warning";
@@ -112,29 +109,13 @@ export function StatusIcon({ kind }: { kind: StatusKind }): React.JSX.Element {
     >
       {kind === "hint" ? (
         <>
-          <circle
-            cx="6.6667"
-            cy="6.6667"
-            r="6.1"
-            stroke="currentColor"
-            strokeWidth="1.1"
-          />
-          <path
-            d="M6.6667 6V9.6M6.6667 3.9V4.4"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeWidth="1.2"
-          />
+          <circle cx="6.6667" cy="6.6667" r="6.1" stroke="currentColor" strokeWidth="1.1" />
+          <path d="M6.6667 6V9.6M6.6667 3.9V4.4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.2" />
         </>
       ) : (
         <>
           <circle cx="6.6667" cy="6.6667" fill="currentColor" r="6.6667" />
-          <path
-            className="fill-icon-inverse"
-            clipRule="evenodd"
-            d={glyphs[kind]}
-            fillRule="evenodd"
-          />
+          <path className="fill-icon-inverse" clipRule="evenodd" d={glyphs[kind]} fillRule="evenodd" />
         </>
       )}
     </svg>
@@ -157,11 +138,7 @@ export function FieldMessage({
 }): React.JSX.Element {
   return (
     <p
-      className={[
-        "flex items-start gap-1 text-label-xsmall",
-        messageStyle[kind].text,
-        className,
-      ]
+      className={["flex items-start gap-1 text-label-xsmall", messageStyle[kind].text, className]
         .filter(Boolean)
         .join(" ")}
       id={id}

@@ -22,18 +22,13 @@ export const noticeViewportPositions: Record<NoticePosition, string> = {
 export const noticeTransition =
   "transition-[opacity,translate,display] transition-discrete duration-200 motion-reduce:transition-none";
 
-export const noticeMotions: Record<
-  NoticePosition,
-  { shown: string; hidden: string }
-> = {
+export const noticeMotions: Record<NoticePosition, { shown: string; hidden: string }> = {
   top: {
-    shown:
-      "flex translate-y-0 opacity-100 starting:-translate-y-2 starting:opacity-0",
+    shown: "flex translate-y-0 opacity-100 starting:-translate-y-2 starting:opacity-0",
     hidden: "hidden -translate-y-2 opacity-0",
   },
   bottom: {
-    shown:
-      "flex translate-y-0 opacity-100 starting:translate-y-2 starting:opacity-0",
+    shown: "flex translate-y-0 opacity-100 starting:translate-y-2 starting:opacity-0",
     hidden: "hidden translate-y-2 opacity-0",
   },
 };

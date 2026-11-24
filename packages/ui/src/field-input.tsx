@@ -30,7 +30,10 @@ export function assignRef<T>(ref: React.ForwardedRef<T>, node: T | null): void {
  * 내부 ref와 소비자 ref를 함께 채우는 ref 콜백. 소비자 ref가 바뀔 때만 새로 만든다
  * (렌더마다 새로 만들면 React가 ref를 null→node로 다시 붙여 소비자 콜백 ref의 부수효과가 반복된다).
  */
-export function useMergedRef<T>(inner: React.MutableRefObject<T | null>, ref: React.ForwardedRef<T>): (node: T | null) => void {
+export function useMergedRef<T>(
+  inner: React.MutableRefObject<T | null>,
+  ref: React.ForwardedRef<T>,
+): (node: T | null) => void {
   return useCallback(
     (node: T | null) => {
       inner.current = node;
@@ -89,9 +92,7 @@ export const FieldInput = forwardRef<HTMLInputElement, FieldInputProps>(function
   const setRef = useMergedRef(inputRef, ref);
 
   // 지우기 버튼은 값이 있을 때만 보인다. 제어 컴포넌트면 value를, 아니면 입력 이벤트로 추적한다.
-  const [filled, setFilled] = useState(
-    defaultValue !== undefined && String(defaultValue) !== "",
-  );
+  const [filled, setFilled] = useState(defaultValue !== undefined && String(defaultValue) !== "");
   const hasValue = value !== undefined ? String(value) !== "" : filled;
   const locked = Boolean(disabled || readOnly);
 

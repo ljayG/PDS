@@ -25,18 +25,10 @@ const meta: Meta<typeof Carousel> = {
   argTypes: {
     indicator: { control: { type: "radio" }, options: ["dot", "number", "none"] },
   },
-  render: (args) => (
-    <Carousel {...args}>{[0, 1, 2, 3, 4].map((index) => slide(index))}</Carousel>
-  ),
+  render: (args) => <Carousel {...args}>{[0, 1, 2, 3, 4].map((index) => slide(index))}</Carousel>,
   // Story를 <Story />(컴포넌트)로 그리면 Storybook 10에서 Carousel만 "Rendered more hooks" 오류가 난다(원인 미확인).
   // 함수로 불러 같은 렌더 안에서 그린다.
-  decorators: [
-    (Story) => (
-      <div className="w-87.5">
-        {Story()}
-      </div>
-    ),
-  ],
+  decorators: [(Story) => <div className="w-87.5">{Story()}</div>],
 };
 
 export default meta;
@@ -56,14 +48,6 @@ export const Autoplay: Story = { args: { autoplay: 3000, arrows: true } };
 // Figma 샘플 1: 폭 320 슬라이드, 간격 24, 다음 장이 오른쪽에 걸쳐 보인다(페이지 390, 좌우 여백 20).
 export const Peek: Story = {
   args: { peek: true },
-  render: (args) => (
-    <Carousel {...args}>{[0, 1, 2, 3, 4].map((index) => slide(index, "w-80"))}</Carousel>
-  ),
-  decorators: [
-    (Story) => (
-      <div className="w-97.5 overflow-hidden px-5">
-        {Story()}
-      </div>
-    ),
-  ],
+  render: (args) => <Carousel {...args}>{[0, 1, 2, 3, 4].map((index) => slide(index, "w-80"))}</Carousel>,
+  decorators: [(Story) => <div className="w-97.5 overflow-hidden px-5">{Story()}</div>],
 };

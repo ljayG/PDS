@@ -37,12 +37,7 @@ export const Matrix: Story = {
       {variants.map((variant) => (
         <div className="flex items-center gap-6" key={variant}>
           {sizes.map((size) => (
-            <ButtonIcon
-              aria-label="검색"
-              key={size}
-              size={size}
-              variant={variant}
-            >
+            <ButtonIcon aria-label="검색" key={size} size={size} variant={variant}>
               <Icon icon={search} />
             </ButtonIcon>
           ))}

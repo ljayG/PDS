@@ -2,13 +2,7 @@
 
 import { forwardRef, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { assignRef, ClearButton, fieldSizes, type FieldSize } from "./field-input";
-import {
-  FieldMessage,
-  fieldBox,
-  fieldBoxFocusWithin,
-  fieldControlText,
-  pickMessage,
-} from "./field-message";
+import { FieldMessage, fieldBox, fieldBoxFocusWithin, fieldControlText, pickMessage } from "./field-message";
 
 export type TextFieldMultiSize = FieldSize;
 
@@ -49,10 +43,7 @@ interface TextFieldMultiBaseProps {
  * 라벨(`label`)과 함께 쓰거나, 라벨 없이 쓸 수 있다. 라벨이 없으면 `aria-label` 또는 `aria-labelledby`가 필수다.
  */
 export type TextFieldMultiProps = TextFieldMultiBaseProps &
-  (
-    | { label: React.ReactNode }
-    | ({ label?: undefined } & ({ "aria-label": string } | { "aria-labelledby": string }))
-  );
+  ({ label: React.ReactNode } | ({ label?: undefined } & ({ "aria-label": string } | { "aria-labelledby": string })));
 
 // 값은 Figma PDS_v2 Text_field__multi(11071:31173) 기준. 칸은 글자 폭(hug)이고 칸과 구분자 사이는 8px.
 // Figma 정의가 없어 정한 것:

@@ -46,8 +46,7 @@ const opposite: Record<FloatingSide, FloatingSide> = {
  */
 export const floatingRoot = "fixed right-auto bottom-auto z-30 m-0 overflow-visible border-0 bg-transparent p-0";
 
-const clamp = (value: number, min: number, max: number): number =>
-  Math.min(Math.max(value, min), Math.max(min, max));
+const clamp = (value: number, min: number, max: number): number => Math.min(Math.max(value, min), Math.max(min, max));
 
 /**
  * 요소 옆에 박스를 놓을 화면 좌표를 정한다. 그쪽 공간이 모자라고 반대쪽이 더 넓으면 뒤집는다.
@@ -155,14 +154,12 @@ export function useFloating(
 
     const measure = (): void => {
       const rect = target.getBoundingClientRect();
-      const { side: actual, x, y, tail: tailAt } = place(
-        rect,
-        floating.offsetWidth,
-        floating.offsetHeight,
-        side,
-        align,
-        tail,
-      );
+      const {
+        side: actual,
+        x,
+        y,
+        tail: tailAt,
+      } = place(rect, floating.offsetWidth, floating.offsetHeight, side, align, tail);
       let left: number | string = x;
       let top: number | string = y;
       if (anchorTarget) {
@@ -175,11 +172,7 @@ export function useFloating(
       const next: FloatingPlacement = { side: actual, position, left, top, tail: tailAt };
       // 값이 그대로면 이전 값을 돌려줘 다시 렌더하지 않는다(스크롤, ResizeObserver 첫 호출 등).
       setPlacement((prev) =>
-        prev &&
-        prev.side === next.side &&
-        prev.left === next.left &&
-        prev.top === next.top &&
-        prev.tail === next.tail
+        prev && prev.side === next.side && prev.left === next.left && prev.top === next.top && prev.tail === next.tail
           ? prev
           : next,
       );
@@ -193,7 +186,8 @@ export function useFloating(
       resize?.disconnect();
       document.removeEventListener("scroll", measure, { capture: true });
       window.removeEventListener("resize", measure);
-      if (anchorTarget?.style.getPropertyValue("anchor-name") === name) anchorTarget.style.removeProperty("anchor-name");
+      if (anchorTarget?.style.getPropertyValue("anchor-name") === name)
+        anchorTarget.style.removeProperty("anchor-name");
     };
   }, [open, anchorRef, floatingRef, side, align, tail, id]);
   return placement;

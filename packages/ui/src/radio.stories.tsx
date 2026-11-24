@@ -33,13 +33,7 @@ export const Group: Story = {
   render: (args) => (
     <div className="flex flex-col gap-4" role="radiogroup">
       {["신용카드", "간편결제", "계좌이체"].map((label, index) => (
-        <Radio
-          defaultChecked={index === 0}
-          key={label}
-          name="payment"
-          size={args.size}
-          value={label}
-        >
+        <Radio defaultChecked={index === 0} key={label} name="payment" size={args.size} value={label}>
           {label}
         </Radio>
       ))}
@@ -58,12 +52,7 @@ export const Matrix: Story = {
               <Radio defaultChecked={checked} name={`a-${size}-${checked}`} size={size}>
                 라디오버튼
               </Radio>
-              <Radio
-                defaultChecked={checked}
-                disabled
-                name={`b-${size}-${checked}`}
-                size={size}
-              >
+              <Radio defaultChecked={checked} disabled name={`b-${size}-${checked}`} size={size}>
                 라디오버튼
               </Radio>
             </div>
@@ -88,12 +77,7 @@ export const StandaloneMatrix: Story = {
         <div className="flex flex-col gap-4" key={size}>
           {[false, true].map((checked) => (
             <div className="flex items-center gap-8" key={String(checked)}>
-              <Radio
-                aria-label="라디오버튼"
-                defaultChecked={checked}
-                name={`a-${size}-${checked}`}
-                size={size}
-              />
+              <Radio aria-label="라디오버튼" defaultChecked={checked} name={`a-${size}-${checked}`} size={size} />
               <Radio
                 aria-label="라디오버튼"
                 defaultChecked={checked}

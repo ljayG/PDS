@@ -10,12 +10,7 @@ import type { ProgressBarType } from "./progress-bar";
 // Figma 정의가 없어 정한 것(사용자 확인):
 // - Figma 안쪽 여백(large 좌우 24·위아래 4, fill 위아래 4)은 넣지 않는다. 여백은 쓰는 쪽이 class로 준다.
 // - % 글자는 그리지 않는다. 100%가 되면 숨기고 완료 안내를 하는 것도 쓰는 쪽이 한다(가이드).
-const {
-  value,
-  type = "large",
-  ariaLabel,
-  ariaLabelledby,
-} = defineProps<ProgressProps & { type?: ProgressBarType }>();
+const { value, type = "large", ariaLabel, ariaLabelledby } = defineProps<ProgressProps & { type?: ProgressBarType }>();
 
 const tracks: Record<ProgressBarType, { track: string; bar: string }> = {
   large: { track: "h-1.5 rounded-full", bar: "rounded-full" },

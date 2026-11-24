@@ -2,13 +2,7 @@
 
 import { useId, useRef, useState, useSyncExternalStore } from "react";
 import { arrowDropDown, arrowLeft, arrowRight } from "@acme/icons";
-import {
-  monthDays,
-  pad,
-  parseMonth,
-  toDateString,
-  type DateRange,
-} from "./date-utils";
+import { monthDays, pad, parseMonth, toDateString, type DateRange } from "./date-utils";
 import { Icon } from "./icon";
 import { IconPaths } from "./icon-paths";
 import { useSelectPopup, type SelectOption } from "./select-popup";
@@ -98,8 +92,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
   // day 값도 start=end인 기간으로 바꿔 같은 규칙으로 그린다.
   const [inner, setInner] = useState<string | DateRange | undefined>(props.defaultValue);
   const current = props.value !== undefined ? props.value : inner;
-  const range: DateRange =
-    typeof current === "string" ? { start: current, end: current } : current ?? {};
+  const range: DateRange = typeof current === "string" ? { start: current, end: current } : current ?? {};
 
   // 오늘은 브라우저 시간으로 정한다. 서버 렌더와 하이드레이션 동안에는 비워 두어(getServerSnapshot)
   // 서버(UTC)와 브라우저의 날짜가 달라도 하이드레이션이 어긋나지 않고, 마운트 직후 다시 그린다.
@@ -280,10 +273,7 @@ export function Calendar(props: CalendarProps): React.JSX.Element {
       <div className="flex flex-col gap-1">
         <div aria-hidden="true" className="grid grid-cols-7 justify-items-center px-2">
           {weekdays.map((weekday) => (
-            <span
-              className="flex h-6 items-center text-label-small text-text-subtle"
-              key={weekday}
-            >
+            <span className="flex h-6 items-center text-label-small text-text-subtle" key={weekday}>
               {weekday}
             </span>
           ))}

@@ -85,12 +85,7 @@ export const Matrix: Story = {
           <SearchBar aria-label="검색" size={size} />
           <SearchBar aria-label="검색" defaultValue="검색어 입력" info="메시지를 입력해 주세요" size={size} />
           <SearchBar aria-label="검색" defaultValue="검색어 입력" size={size} success="확인되었습니다" />
-          <SearchBar
-            aria-label="검색"
-            defaultValue="검색어 입력"
-            error="오류가 있는 경우 입력해주세요"
-            size={size}
-          />
+          <SearchBar aria-label="검색" defaultValue="검색어 입력" error="오류가 있는 경우 입력해주세요" size={size} />
         </div>
       ))}
     </div>

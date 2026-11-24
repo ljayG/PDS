@@ -66,26 +66,15 @@ const toList = (value: string | string[] | null | undefined): string[] => {
 };
 
 export function Accordion(props: AccordionProps): React.JSX.Element {
-  const {
-    children,
-    size = "large",
-    headingAs = "h3",
-    contentInset = true,
-    className,
-  } = props;
-  const [inner, setInner] = useState<string[]>(() =>
-    toList(props.defaultValue),
-  );
+  const { children, size = "large", headingAs = "h3", contentInset = true, className } = props;
+  const [inner, setInner] = useState<string[]>(() => toList(props.defaultValue));
   const open = props.value === undefined ? inner : toList(props.value);
-  const isOpen = (value: string): boolean =>
-    open.some((item) => item === value);
+  const isOpen = (value: string): boolean => open.some((item) => item === value);
 
   const toggle = (value: string): void => {
     const wasOpen = isOpen(value);
     if (props.type === "multiple") {
-      const next = wasOpen
-        ? open.filter((item) => item !== value)
-        : [...open, value];
+      const next = wasOpen ? open.filter((item) => item !== value) : [...open, value];
       if (props.value === undefined) setInner(next);
       props.onChange?.(next);
       return;
@@ -96,9 +85,7 @@ export function Accordion(props: AccordionProps): React.JSX.Element {
   };
 
   return (
-    <AccordionContext.Provider
-      value={{ size, headingAs, contentInset, isOpen, toggle }}
-    >
+    <AccordionContext.Provider value={{ size, headingAs, contentInset, isOpen, toggle }}>
       <div className={className}>{children}</div>
     </AccordionContext.Provider>
   );
@@ -116,10 +103,7 @@ export function Accordion(props: AccordionProps): React.JSX.Element {
 // - 본문은 기본으로 헤더와 같은 좌우 여백(inset)을 둬 헤더 내용의 시작 위치에 맞춘다. Figma medium은 제목 x=16, 본문 x=0으로 어긋나고
 //   화면 전체 폭 목록에서 본문이 화면 끝에 붙는다. 시안의 본문은 자리표시자라 디자이너 확인 전까지 이렇게 둔다.
 //   시안대로 하려면 contentInset={false}.
-const sizes: Record<
-  AccordionSize,
-  { header: string; title: string; arrow: string; panel: string; inset: string }
-> = {
+const sizes: Record<AccordionSize, { header: string; title: string; arrow: string; panel: string; inset: string }> = {
   large: {
     header: "py-5 rounded-max",
     title: "text-body-large",
@@ -165,24 +149,14 @@ export function AccordionItem({
   disabled = false,
   className,
 }: AccordionItemProps): React.JSX.Element {
-  const {
-    size,
-    headingAs: Heading,
-    contentInset,
-    isOpen,
-    toggle,
-  } = useAccordion();
+  const { size, headingAs: Heading, contentInset, isOpen, toggle } = useAccordion();
   const style = sizes[size];
   const open = isOpen(value);
   const buttonId = useId();
   const panelId = useId();
 
   return (
-    <div
-      className={["border-t border-divider-neutral-light py-1", className]
-        .filter(Boolean)
-        .join(" ")}
-    >
+    <div className={["border-t border-divider-neutral-light py-1", className].filter(Boolean).join(" ")}>
       <Heading>
         <button
           aria-controls={panelId}
@@ -203,18 +177,11 @@ export function AccordionItem({
         >
           <span className="flex min-w-0 flex-1 items-center gap-2">
             {icon ? (
-              <span
-                aria-hidden="true"
-                className="inline-flex size-6 shrink-0 [&>svg]:size-full"
-              >
+              <span aria-hidden="true" className="inline-flex size-6 shrink-0 [&>svg]:size-full">
                 {icon}
               </span>
             ) : null}
-            <span
-              className={`break-keep ${style.title} ${titleColor(open, disabled)}`}
-            >
-              {title}
-            </span>
+            <span className={`break-keep ${style.title} ${titleColor(open, disabled)}`}>{title}</span>
           </span>
           {/* 크기는 style.arrow(large 20, medium 16)로 정하고 그림은 20px 원본을 줄여 쓴다(기존과 같다). */}
           <Icon
@@ -239,11 +206,7 @@ export function AccordionItem({
         role="region"
       >
         <div className="overflow-hidden">
-          <div
-            className={[style.panel, contentInset ? style.inset : ""].join(" ")}
-          >
-            {children}
-          </div>
+          <div className={[style.panel, contentInset ? style.inset : ""].join(" ")}>{children}</div>
         </div>
       </div>
     </div>

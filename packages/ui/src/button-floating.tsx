@@ -1,7 +1,6 @@
 import { forwardRef } from "react";
 
-export interface ButtonFloatingProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonFloatingProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** 텍스트가 없는 버튼이라 접근성을 위해 필수다. */
   "aria-label": string;
   /** 아이콘(svg)을 넘긴다. */
@@ -17,20 +16,12 @@ const base =
   "enabled:hover:bg-action-primary-hover enabled:active:bg-action-primary-pressed " +
   "disabled:cursor-not-allowed";
 
-export const ButtonFloating = forwardRef<
-  HTMLButtonElement,
-  ButtonFloatingProps
->(function ButtonFloating(
+export const ButtonFloating = forwardRef<HTMLButtonElement, ButtonFloatingProps>(function ButtonFloating(
   { children, className, ...other },
   ref,
 ): React.JSX.Element {
   return (
-    <button
-      className={[base, className].filter(Boolean).join(" ")}
-      ref={ref}
-      type="button"
-      {...other}
-    >
+    <button className={[base, className].filter(Boolean).join(" ")} ref={ref} type="button" {...other}>
       {children}
     </button>
   );

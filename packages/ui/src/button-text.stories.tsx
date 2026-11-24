@@ -36,17 +36,9 @@ export const Matrix: Story = {
     <div className="flex flex-col gap-4">
       {[false, true].map((disabled) =>
         variants.map((variant) => (
-          <div
-            className="flex items-center gap-6"
-            key={`${variant}-${disabled}`}
-          >
+          <div className="flex items-center gap-6" key={`${variant}-${disabled}`}>
             {sizes.map((size) => (
-              <ButtonText
-                disabled={disabled}
-                key={size}
-                size={size}
-                variant={variant}
-              >
+              <ButtonText disabled={disabled} key={size} size={size} variant={variant}>
                 버튼
               </ButtonText>
             ))}

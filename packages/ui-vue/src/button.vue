@@ -62,21 +62,12 @@ const sizes: Record<ButtonSize, { button: string; left: string; right: string }>
 </script>
 
 <template>
-  <button
-    :class="[base, variants[variant], sizes[size].button]"
-    type="button"
-  >
-    <span
-      v-if="$slots['left-icon']"
-      :class="['inline-flex shrink-0 [&>svg]:size-full', sizes[size].left]"
-    >
+  <button :class="[base, variants[variant], sizes[size].button]" type="button">
+    <span v-if="$slots['left-icon']" :class="['inline-flex shrink-0 [&>svg]:size-full', sizes[size].left]">
       <slot name="left-icon" />
     </span>
     <slot />
-    <span
-      v-if="$slots['right-icon']"
-      :class="['inline-flex shrink-0 [&>svg]:size-full', sizes[size].right]"
-    >
+    <span v-if="$slots['right-icon']" :class="['inline-flex shrink-0 [&>svg]:size-full', sizes[size].right]">
       <slot name="right-icon" />
     </span>
   </button>

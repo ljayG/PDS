@@ -1,12 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeaderCell,
-  TableRow,
-} from "./table";
+import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "./table";
 import type { TableHeaderType, TableSize } from "./table";
 
 // Figma PDS_v2 Table 샘플(11389:88506)을 Table 컴포넌트로 옮긴 스토리. 컴포넌트가 아니라 사용 예시다.
@@ -44,12 +37,7 @@ export const Rows: Story = {
   render: () => (
     <div className="flex flex-col gap-10">
       {variants.map(({ headerType, size }) => (
-        <Table
-          caption="보장내용별 보장 금액"
-          headerType={headerType}
-          key={headerType}
-          size={size}
-        >
+        <Table caption="보장내용별 보장 금액" headerType={headerType} key={headerType} size={size}>
           <TableHead>
             <TableRow>
               <TableHeaderCell className="w-60">보장내용</TableHeaderCell>
@@ -73,11 +61,7 @@ export const Rows: Story = {
 const services = [
   {
     title: "증권 업무",
-    items: [
-      "온라인 매체 이용방법",
-      "각 시장별 매매 및 결제제도",
-      "거래신청방법",
-    ],
+    items: ["온라인 매체 이용방법", "각 시장별 매매 및 결제제도", "거래신청방법"],
   },
   {
     title: "금융 상품 업무",
@@ -90,18 +74,11 @@ export const Columns: Story = {
   render: () => (
     <div className="flex flex-col gap-10">
       {variants.map(({ headerType, size }) => (
-        <Table
-          caption="업무별 안내 항목"
-          headerType={headerType}
-          key={headerType}
-          size={size}
-        >
+        <Table caption="업무별 안내 항목" headerType={headerType} key={headerType} size={size}>
           <TableBody>
             {services.map((service) => (
               <TableRow key={service.title}>
-                <TableHeaderCell className="w-30">
-                  {service.title}
-                </TableHeaderCell>
+                <TableHeaderCell className="w-30">{service.title}</TableHeaderCell>
                 <TableCell>
                   <ul className="list-disc ps-6">
                     {service.items.map((item) => (
@@ -120,13 +97,7 @@ export const Columns: Story = {
 
 function FilterIcon(): React.JSX.Element {
   return (
-    <svg
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeWidth={1.4}
-      viewBox="0 0 16 16"
-    >
+    <svg fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth={1.4} viewBox="0 0 16 16">
       <path d="M2.5 4h11M4.5 8h7M6.5 12h3" />
     </svg>
   );
@@ -134,20 +105,9 @@ function FilterIcon(): React.JSX.Element {
 
 function CheckCircleIcon(): React.JSX.Element {
   return (
-    <svg
-      aria-hidden="true"
-      className="size-4 shrink-0 text-icon-primary"
-      fill="none"
-      viewBox="0 0 16 16"
-    >
+    <svg aria-hidden="true" className="size-4 shrink-0 text-icon-primary" fill="none" viewBox="0 0 16 16">
       <circle cx="8" cy="8" fill="currentColor" opacity="0.1" r="7" />
-      <path
-        d="m5 8 2 2 4-4"
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={1.4}
-      />
+      <path d="m5 8 2 2 4-4" stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.4} />
     </svg>
   );
 }
@@ -164,13 +124,7 @@ export const Mixed: Story = {
   render: () => (
     <div className="flex flex-col gap-10">
       {variants.map(({ headerType, size }) => (
-        <Table
-          bordered
-          caption="통화별 외화 잔고"
-          headerType={headerType}
-          key={headerType}
-          size={size}
-        >
+        <Table bordered caption="통화별 외화 잔고" headerType={headerType} key={headerType} size={size}>
           <TableHead>
             <TableRow>
               <TableHeaderCell className="w-20" divider>
@@ -185,11 +139,7 @@ export const Mixed: Story = {
           <TableBody>
             {balances.map((row, index) => (
               <TableRow key={row.label}>
-                {index === 0 ? (
-                  <TableHeaderCell rowSpan={balances.length}>
-                    미국달러
-                  </TableHeaderCell>
-                ) : null}
+                {index === 0 ? <TableHeaderCell rowSpan={balances.length}>미국달러</TableHeaderCell> : null}
                 <TableCell sub={row.sub}>{row.label}</TableCell>
                 <TableCell align="right">{row.value}</TableCell>
               </TableRow>

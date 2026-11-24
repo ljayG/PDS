@@ -27,20 +27,14 @@ const trackPath =
 </script>
 
 <template>
-  <span
-    :class="['inline-flex shrink-0', sizes[size]]"
-    role="status"
-  >
+  <span :class="['inline-flex shrink-0', sizes[size]]" role="status">
     <svg
       aria-hidden="true"
       class="size-full animate-spinner-rotate motion-reduce:[animation-duration:3s]"
       fill="none"
       viewBox="0 0 48 48"
     >
-      <path
-        class="fill-element-primary-light"
-        :d="trackPath"
-      />
+      <path class="fill-element-primary-light" :d="trackPath" />
       <!-- 동작 줄이기면 둘레(132)의 1/4 길이로 고정한다. -->
       <circle
         class="animate-spinner-stretch stroke-element-primary motion-reduce:animate-none motion-reduce:[stroke-dasharray:33_210]"

@@ -3,16 +3,7 @@ import { Badge } from "./badge";
 import type { BadgeColor, BadgeLabelType, BadgeSize } from "./badge";
 
 const types: BadgeLabelType[] = ["outline", "solid", "solid-pastel"];
-const colors: BadgeColor[] = [
-  "primary",
-  "secondary",
-  "tertiary",
-  "point",
-  "danger",
-  "warning",
-  "success",
-  "info",
-];
+const colors: BadgeColor[] = ["primary", "secondary", "tertiary", "point", "danger", "warning", "success", "info"];
 const sizes: BadgeSize[] = ["large", "medium"];
 
 interface LabelArgs {
@@ -50,10 +41,7 @@ export const Colors: Story = {
     <div className="flex flex-col gap-4">
       {sizes.map((size) =>
         types.map((type) => (
-          <div
-            className="flex flex-wrap items-center gap-2"
-            key={`${size}-${type}`}
-          >
+          <div className="flex flex-wrap items-center gap-2" key={`${size}-${type}`}>
             {colors.map((color) => (
               <Badge color={color} key={color} size={size} type={type}>
                 Label
@@ -97,20 +85,11 @@ export const Alert: Story = {
       <div className="flex items-center gap-6">
         <span className="relative inline-flex">
           <BellIcon />
-          <Badge
-            className="absolute right-0 bottom-0.5"
-            label="새 알림"
-            type="dot"
-          />
+          <Badge className="absolute right-0 bottom-0.5" label="새 알림" type="dot" />
         </span>
         <span className="relative inline-flex">
           <BellIcon />
-          <Badge
-            className="absolute -top-2 -right-3"
-            count={8}
-            label="읽지 않은 알림 8개"
-            type="count"
-          />
+          <Badge className="absolute -top-2 -right-3" count={8} label="읽지 않은 알림 8개" type="count" />
         </span>
       </div>
     </div>
@@ -121,9 +100,7 @@ export const Alert: Story = {
 export const WithTitle: Story = {
   render: () => (
     <div className="flex w-87.5 items-center gap-2">
-      <span className="text-body-medium font-semibold text-text-basic">
-        List-title
-      </span>
+      <span className="text-body-medium font-semibold text-text-basic">List-title</span>
       <Badge type="solid">인기</Badge>
       <Badge color="point" type="solid">
         신규

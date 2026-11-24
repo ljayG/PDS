@@ -88,15 +88,10 @@ defineExpose({ focus: (options?: FocusOptions) => inputRef.value?.focus(options)
 </script>
 
 <template>
-  <div
-    :class="['group/field flex flex-col gap-2', $attrs.class]"
-    :style="$attrs.style"
-  >
-    <label
-      v-if="label || $slots.label"
-      class="text-label-small text-text-subtle"
-      :for="inputId"
-    ><slot name="label">{{ label }}</slot></label>
+  <div :class="['group/field flex flex-col gap-2', $attrs.class]" :style="$attrs.style">
+    <label v-if="label || $slots.label" class="text-label-small text-text-subtle" :for="inputId"
+      ><slot name="label">{{ label }}</slot></label
+    >
     <!-- v-model 대신 :value + @input으로 연결한다. Vue v-model은 한글 조합 중에 값을 갱신하지 않아 카운터가 늦게 바뀐다(React는 조합 중에도 갱신). -->
     <textarea
       :id="inputId"
@@ -117,38 +112,21 @@ defineExpose({ focus: (options?: FocusOptions) => inputRef.value?.focus(options)
       ]"
       @input="onInput"
     />
-    <div
-      v-if="message || hasCounter"
-      class="flex items-start gap-4"
-    >
-      <FieldMessage
-        v-if="message"
-        :id="messageId"
-        class="min-w-0 flex-1"
-        :kind="message.kind"
-        :text="message.text"
-      />
-      <span
-        v-if="hasCounter"
-        :id="counterId"
-        class="ml-auto shrink-0 text-body-small"
-      >
+    <div v-if="message || hasCounter" class="flex items-start gap-4">
+      <FieldMessage v-if="message" :id="messageId" class="min-w-0 flex-1" :kind="message.kind" :text="message.text" />
+      <span v-if="hasCounter" :id="counterId" class="ml-auto shrink-0 text-body-small">
         <!-- 화면에는 12/100으로, 스크린리더에는 문장으로 읽힌다. -->
-        <span
-          aria-hidden="true"
-          :class="['flex gap-0.5', colors.rest]"
-        >
+        <span aria-hidden="true" :class="['flex gap-0.5', colors.rest]">
           <span :class="colors.count">{{ count }}</span>
           <span>/</span>
           <span>{{ maxLength }}</span>
         </span>
-        <span class="sr-only">{{ `${maxLength}자 중 ${count}자 입력` }}{{ over ? `, ${count - (maxLength ?? 0)}자 초과` : "" }}</span>
+        <span class="sr-only"
+          >{{ `${maxLength}자 중 ${count}자 입력` }}{{ over ? `, ${count - (maxLength ?? 0)}자 초과` : "" }}</span
+        >
       </span>
     </div>
     <!-- 초과 상태가 되는 순간에만 한 번 읽히도록 문구를 고정한다. -->
-    <span
-      aria-live="polite"
-      class="sr-only"
-    >{{ over ? `최대 ${maxLength}자를 넘었습니다` : "" }}</span>
+    <span aria-live="polite" class="sr-only">{{ over ? `최대 ${maxLength}자를 넘었습니다` : "" }}</span>
   </div>
 </template>
