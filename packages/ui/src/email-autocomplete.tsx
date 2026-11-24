@@ -3,14 +3,7 @@
 import { useRef, useState } from "react";
 import { setInputValue, type FieldSize, useMergedRef } from "./field-input";
 import { keepFocus } from "./field-message";
-import {
-  HighlightMatch,
-  listBase,
-  listPlacement,
-  listSizes,
-  optionBase,
-  useListPlacement,
-} from "./select-popup";
+import { HighlightMatch, listBase, listPlacement, listSizes, optionBase, useListPlacement } from "./select-popup";
 
 /** 한국에서 많이 쓰는 이메일 도메인. 앞에 있을수록 먼저 보인다(정확한 통계가 아니라 사용 경향 기준). */
 export const defaultEmailDomains = [
@@ -44,10 +37,7 @@ function matchEmailDomains(value: string, domains: string[]): string[] {
   return domains.filter((domain) => domain.startsWith(query)).slice(0, limit);
 }
 
-type InputHandlers = Pick<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  "onChange" | "onKeyDown" | "onFocus" | "onBlur"
->;
+type InputHandlers = Pick<React.InputHTMLAttributes<HTMLInputElement>, "onChange" | "onKeyDown" | "onFocus" | "onBlur">;
 
 interface EmailAutocompleteOptions extends InputHandlers {
   /** 꺼져 있으면 넘긴 핸들러와 ref만 그대로 돌려준다. */
@@ -148,8 +138,7 @@ export function useEmailAutocomplete({
         if (event.defaultPrevented || event.nativeEvent.isComposing || !open) return;
         if (event.key === "ArrowDown" || event.key === "ArrowUp") {
           event.preventDefault();
-          const next =
-            event.key === "ArrowDown" ? Math.min(active + 1, options.length - 1) : Math.max(active - 1, -1);
+          const next = event.key === "ArrowDown" ? Math.min(active + 1, options.length - 1) : Math.max(active - 1, -1);
           setActiveState(next);
           if (next >= 0) document.getElementById(optionId(next))?.scrollIntoView({ block: "nearest" });
         } else if (event.key === "Enter" && active >= 0) {
@@ -177,7 +166,12 @@ export function useEmailAutocomplete({
           // eslint-disable-next-line jsx-a11y/click-events-have-key-events -- 위 설명 참고
           <li
             aria-selected={index === active}
-            className={[optionBase, sizeStyle.option, "text-text-basic", index === active ? "bg-action-neutral-hover" : ""]
+            className={[
+              optionBase,
+              sizeStyle.option,
+              "text-text-basic",
+              index === active ? "bg-action-neutral-hover" : "",
+            ]
               .filter(Boolean)
               .join(" ")}
             id={optionId(index)}

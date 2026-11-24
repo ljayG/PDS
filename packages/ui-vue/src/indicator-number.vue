@@ -23,18 +23,9 @@ const {
   <span
     class="inline-flex h-10 items-center gap-1 whitespace-nowrap rounded-full border border-border-neutral-light bg-surface-elevated-01 px-4 text-body-medium font-semibold"
   >
-    <span
-      aria-hidden="true"
-      class="text-text-secondary"
-    >{{ current }}</span>
-    <span
-      aria-hidden="true"
-      class="text-text-basic"
-    >/</span>
-    <span
-      aria-hidden="true"
-      class="text-text-basic"
-    >{{ count }}</span>
+    <span aria-hidden="true" class="text-text-secondary">{{ current }}</span>
+    <span aria-hidden="true" class="text-text-basic">/</span>
+    <span aria-hidden="true" class="text-text-basic">{{ count }}</span>
     <span class="sr-only">{{ positionText(count, current, label) }}</span>
   </span>
 </template>

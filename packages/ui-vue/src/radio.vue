@@ -65,7 +65,10 @@ const sizes: Record<RadioSize, { input: string; dot: string; label: string }> = 
 
 <template>
   <label
-    :class="['inline-grid grid-flow-col items-center justify-start gap-x-2 has-disabled:cursor-not-allowed', $attrs.class]"
+    :class="[
+      'inline-grid grid-flow-col items-center justify-start gap-x-2 has-disabled:cursor-not-allowed',
+      $attrs.class,
+    ]"
     :style="$attrs.style"
   >
     <!-- 내부 change를 먼저(쓰는 쪽 @change보다 앞), checked·type은 뒤에 둬 쓰는 쪽 속성이 덮지 못하게 한다.
@@ -79,12 +82,9 @@ const sizes: Record<RadioSize, { input: string; dot: string; label: string }> = 
       type="radio"
       :value="value"
       :class="[input, $slots.default ? 'my-0.75' : '', sizes[size].input]"
-    >
-    <!-- eslint-enable vue/attributes-order -->
-    <span
-      aria-hidden="true"
-      :class="[dot, sizes[size].dot]"
     />
+    <!-- eslint-enable vue/attributes-order -->
+    <span aria-hidden="true" :class="[dot, sizes[size].dot]" />
     <span
       v-if="$slots.default"
       :class="['col-start-2 row-start-1 text-text-bolder peer-disabled:text-text-disabled', sizes[size].label]"

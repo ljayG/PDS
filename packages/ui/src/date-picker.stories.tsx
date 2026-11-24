@@ -53,13 +53,7 @@ function ControlledDemo(): React.JSX.Element {
   return (
     <div className="flex flex-col gap-6">
       <DatePicker holidays={holidays} label="납입일" onChange={setDate} value={date} />
-      <DatePicker
-        holidays={holidays}
-        label="조회 기간"
-        onChange={setRange}
-        type="period"
-        value={range}
-      />
+      <DatePicker holidays={holidays} label="조회 기간" onChange={setRange} type="period" value={range} />
       <p className="text-body-small text-text-subtle">
         납입일: {date || "없음"} / 기간: {range.start ?? "없음"} ~ {range.end ?? "없음"}
       </p>

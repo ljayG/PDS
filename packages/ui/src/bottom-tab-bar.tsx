@@ -105,21 +105,13 @@ export function BottomTabLink({
     <li className="min-w-0 flex-1">
       <a
         aria-current={current ? "page" : undefined}
-        className={[
-          link,
-          current ? "font-semibold text-text-primary" : "text-text-subtler",
-          className,
-        ]
+        className={[link, current ? "font-semibold text-text-primary" : "text-text-subtler", className]
           .filter(Boolean)
           .join(" ")}
         href={href}
         onClick={onClick}
       >
-        <Icon
-          className={current ? "text-icon-primary" : "text-icon-gray-fill"}
-          icon={icon}
-          size={24}
-        />
+        <Icon className={current ? "text-icon-primary" : "text-icon-gray-fill"} icon={icon} size={24} />
         <span className="max-w-full truncate">{children}</span>
       </a>
     </li>

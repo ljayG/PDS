@@ -149,11 +149,7 @@ function CheckMark({
   return (
     <svg
       aria-hidden="true"
-      className={[
-        "shrink-0 transition-colors duration-200",
-        color,
-        style.svg,
-      ].join(" ")}
+      className={["shrink-0 transition-colors duration-200", color, style.svg].join(" ")}
       fill="none"
       stroke="currentColor"
       strokeLinecap="round"
@@ -161,18 +157,14 @@ function CheckMark({
       strokeWidth={checked ? style.on : style.off}
       viewBox="0 0 16 16"
     >
-      <path
-        d={checked ? "M14 3.2L6.8 13.2L1.6 8.8" : "M14.4 2.8L7.2 12.8L2 8.4"}
-        vectorEffect="non-scaling-stroke"
-      />
+      <path d={checked ? "M14 3.2L6.8 13.2L1.6 8.8" : "M14.4 2.8L7.2 12.8L2 8.4"} vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
 
 // 칩과 카드는 투명한 네이티브 input(radio, checkbox)을 칩 전체에 겹쳐 둔다.
 // 클릭, 키보드, 스크린리더는 input이 받고, 브라우저 기본 포커스 링이 칩 테두리를 따라 그려진다.
-const inputBase =
-  "absolute inset-0 cursor-pointer appearance-none disabled:cursor-not-allowed";
+const inputBase = "absolute inset-0 cursor-pointer appearance-none disabled:cursor-not-allowed";
 
 // Chip, ChipCard가 같이 쓰는 input 속성. 그룹 종류에 따라 radio, checkbox가 된다.
 function groupInputProps(
@@ -200,10 +192,7 @@ function groupInputProps(
 const chipBase =
   "relative inline-flex items-center justify-center whitespace-nowrap border transition-colors duration-200";
 
-const chipSizes: Record<
-  ChipSize,
-  { box: string; radius: string; icon: string; check: CheckMarkSize }
-> = {
+const chipSizes: Record<ChipSize, { box: string; radius: string; icon: string; check: CheckMarkSize }> = {
   large: { box: "h-12 gap-1 px-3 text-label-medium", radius: "rounded-large", icon: "size-4.5", check: 18 },
   medium: { box: "h-10 gap-1 px-2.5 text-label-small", radius: "rounded-medium", icon: "size-4", check: 16 },
   small: { box: "h-8 gap-0.5 px-2 text-label-xsmall", radius: "rounded-small", icon: "size-3.5", check: 14 },
@@ -306,16 +295,7 @@ export interface ChipCardProps {
 
 /** 이미지와 라벨을 담은 카드형 선택 칩(Figma chip__card). ChipGroup 안에서 쓴다. */
 export const ChipCard = forwardRef<HTMLInputElement, ChipCardProps>(function ChipCard(
-  {
-    value,
-    children,
-    description,
-    image,
-    layout = "grid",
-    showCheck = true,
-    disabled: cardDisabled,
-    className,
-  },
+  { value, children, description, image, layout = "grid", showCheck = true, disabled: cardDisabled, className },
   ref,
 ): React.JSX.Element {
   const group = useChipGroup("ChipCard");
@@ -326,15 +306,9 @@ export const ChipCard = forwardRef<HTMLInputElement, ChipCardProps>(function Chi
 
   return (
     <label
-      className={[cardBase, cardLayouts[layout], cardBorder(checked, disabled), className]
-        .filter(Boolean)
-        .join(" ")}
+      className={[cardBase, cardLayouts[layout], cardBorder(checked, disabled), className].filter(Boolean).join(" ")}
     >
-      <input
-        className={`${inputBase} rounded-max`}
-        ref={ref}
-        {...groupInputProps(group, value, checked, disabled)}
-      />
+      <input className={`${inputBase} rounded-max`} ref={ref} {...groupInputProps(group, value, checked, disabled)} />
       {isGrid ? (
         <>
           {showCheck ? (
@@ -343,25 +317,17 @@ export const ChipCard = forwardRef<HTMLInputElement, ChipCardProps>(function Chi
             </span>
           ) : null}
           <span className="flex flex-col items-center gap-3">
-            {image ? (
-              <span className="h-12 w-20 overflow-hidden [&>*]:size-full">{image}</span>
-            ) : null}
-            <span className={`w-full truncate text-center text-label-small ${labelColor}`}>
-              {children}
-            </span>
+            {image ? <span className="h-12 w-20 overflow-hidden [&>*]:size-full">{image}</span> : null}
+            <span className={`w-full truncate text-center text-label-small ${labelColor}`}>{children}</span>
           </span>
         </>
       ) : (
         <>
-          {image ? (
-            <span className="size-9 shrink-0 overflow-hidden [&>*]:size-full">{image}</span>
-          ) : null}
+          {image ? <span className="size-9 shrink-0 overflow-hidden [&>*]:size-full">{image}</span> : null}
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className={`text-label-medium ${labelColor}`}>{children}</span>
             {description ? (
-              <span
-                className={`text-label-xsmall ${disabled ? "text-text-disabled" : "text-text-subtle"}`}
-              >
+              <span className={`text-label-xsmall ${disabled ? "text-text-disabled" : "text-text-subtle"}`}>
                 {description}
               </span>
             ) : null}

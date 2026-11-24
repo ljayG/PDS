@@ -19,7 +19,7 @@ export interface ProgressProps {
 export function progressAttrs(value: number, label?: string, labelledBy?: string): Record<string, unknown> {
   // progressbar는 이름이 꼭 필요한 역할이라 둘 다 없으면 "진행률"로 읽힌다.
   return {
-    "aria-label": labelledBy ? label : (label ?? "진행률"),
+    "aria-label": labelledBy ? label : label ?? "진행률",
     "aria-labelledby": labelledBy,
     "aria-valuemax": 100,
     "aria-valuemin": 0,

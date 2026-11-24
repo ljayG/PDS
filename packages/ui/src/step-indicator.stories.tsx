@@ -12,9 +12,15 @@ const steps: StepItem[] = [
   { title: "가입 완료" },
 ];
 
-const simpleSteps: StepItem[] = ["약관 동의", "본인 인증", "정보 입력", "계좌 선택", "비밀번호 설정", "확인", "가입 완료"].map(
-  (title) => ({ title }),
-);
+const simpleSteps: StepItem[] = [
+  "약관 동의",
+  "본인 인증",
+  "정보 입력",
+  "계좌 선택",
+  "비밀번호 설정",
+  "확인",
+  "가입 완료",
+].map((title) => ({ title }));
 
 const meta: Meta<typeof StepIndicator> = {
   title: "Navigation/StepIndicator",
@@ -44,7 +50,12 @@ export const Horizontal: Story = { args: { steps: steps.slice(0, 4) } };
 export const Vertical: Story = {
   args: {
     type: "vertical",
-    steps: [...steps.slice(0, 4), { title: "비밀번호 설정", description: "숫자 6자리" }, { title: "확인" }, { title: "가입 완료" }],
+    steps: [
+      ...steps.slice(0, 4),
+      { title: "비밀번호 설정", description: "숫자 6자리" },
+      { title: "확인" },
+      { title: "가입 완료" },
+    ],
   },
 };
 

@@ -86,10 +86,7 @@ export function Modal({
   const isMessage = type === "message";
   const text = (
     <div className="flex flex-col gap-2">
-      <h2
-        className="truncate text-center text-heading-xsmall font-semibold text-text-basic"
-        id={titleId}
-      >
+      <h2 className="truncate text-center text-heading-xsmall font-semibold text-text-basic" id={titleId}>
         {title}
       </h2>
       {children ? (

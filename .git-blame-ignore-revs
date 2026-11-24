@@ -1,0 +1,5 @@
+# git blame에서 건너뛸 서식 전용 커밋. GitHub는 자동으로 읽고, 로컬은 한 번 설정한다:
+# git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# style: Prettier로 전체 포맷
+eb0083c8356fbfe3e651d5f572d97bb72e6f67df

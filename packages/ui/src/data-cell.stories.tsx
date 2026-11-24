@@ -1,26 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { DataCell, DataCellList } from "./data-cell";
-import type {
-  DataCellLabelSize,
-  DataCellValueColor,
-  DataCellValueSize,
-} from "./data-cell";
+import type { DataCellLabelSize, DataCellValueColor, DataCellValueSize } from "./data-cell";
 import { avatar, CertifiedIcon } from "./story-parts";
 
 const labelSizes: DataCellLabelSize[] = ["large", "medium", "small"];
-const valueSizes: DataCellValueSize[] = [
-  "large-bold",
-  "medium-bold",
-  "medium",
-  "small-bold",
-  "small",
-];
-const valueColors: DataCellValueColor[] = [
-  "basic",
-  "primary",
-  "positive",
-  "negative",
-];
+const valueSizes: DataCellValueSize[] = ["large-bold", "medium-bold", "medium", "small-bold", "small"];
+const valueColors: DataCellValueColor[] = ["basic", "primary", "positive", "negative"];
 
 const meta: Meta<typeof DataCell> = {
   title: "Data Display/DataCell",
@@ -70,24 +55,9 @@ export const ValueColors: Story = {
   render: () => (
     <DataCellList className="w-87.5 gap-4">
       <DataCell label="기본" value="10,000원" />
-      <DataCell
-        label="할인"
-        value="5,000원"
-        valueColor="primary"
-        valueSize="medium-bold"
-      />
-      <DataCell
-        label="수익률"
-        value="+12.4%"
-        valueColor="positive"
-        valueSize="medium-bold"
-      />
-      <DataCell
-        label="수익률"
-        value="−3.1%"
-        valueColor="negative"
-        valueSize="medium-bold"
-      />
+      <DataCell label="할인" value="5,000원" valueColor="primary" valueSize="medium-bold" />
+      <DataCell label="수익률" value="+12.4%" valueColor="positive" valueSize="medium-bold" />
+      <DataCell label="수익률" value="−3.1%" valueColor="negative" valueSize="medium-bold" />
     </DataCellList>
   ),
 };

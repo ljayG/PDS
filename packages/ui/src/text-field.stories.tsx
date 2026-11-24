@@ -60,9 +60,7 @@ export const ReadOnly: Story = {
 export const RightWithUnit: Story = { args: { align: "right", unit: "원" } };
 
 // 제어 컴포넌트에서도 지우기 버튼이 값을 비워야 한다.
-function ControlledField(
-  args: React.ComponentProps<typeof TextField>,
-): React.JSX.Element {
+function ControlledField(args: React.ComponentProps<typeof TextField>): React.JSX.Element {
   const [value, setValue] = useState("입력 값");
   return (
     <TextField
@@ -82,12 +80,7 @@ export const Controlled: Story = {
 // 라벨 없이 쓰는 형태. 접근 가능한 이름(aria-label)이 필수다.
 export const WithoutLabel: Story = {
   render: (args) => (
-    <TextField
-      align={args.align}
-      aria-label="검색어"
-      placeholder="검색어를 입력하세요"
-      size={args.size}
-    />
+    <TextField align={args.align} aria-label="검색어" placeholder="검색어를 입력하세요" size={args.size} />
   ),
 };
 
@@ -99,10 +92,7 @@ export const Matrix: Story = {
     <div className="flex flex-col gap-8">
       {aligns.map((align) =>
         sizes.map((size) => (
-          <div
-            className="grid grid-cols-[repeat(5,22.5rem)] gap-6"
-            key={`${align}-${size}`}
-          >
+          <div className="grid grid-cols-[repeat(5,22.5rem)] gap-6" key={`${align}-${size}`}>
             <TextField
               align={align}
               hint="입력시 필요한 정보를 입력해 주세요"
@@ -259,16 +249,9 @@ export const WithSelectMatrix: Story = {
           };
           const picked = position === "end" ? "pulip.com" : "82";
           return (
-            <div
-              className="grid grid-cols-[repeat(5,22.5rem)] gap-6"
-              key={`${position}-${size}`}
-            >
+            <div className="grid grid-cols-[repeat(5,22.5rem)] gap-6" key={`${position}-${size}`}>
               <TextFieldSelect {...common} hint="입력시 필요한 정보를 입력해 주세요" />
-              <TextFieldSelect
-                {...common}
-                defaultValue="입력 값"
-                error="오류가 있는 경우 입력해주세요"
-              />
+              <TextFieldSelect {...common} defaultValue="입력 값" error="오류가 있는 경우 입력해주세요" />
               <TextFieldSelect
                 {...common}
                 defaultSelectValue={picked}
@@ -276,12 +259,7 @@ export const WithSelectMatrix: Story = {
                 success="메시지를 입력해 주세요"
               />
               <TextFieldSelect {...common} disabled />
-              <TextFieldSelect
-                {...common}
-                defaultSelectValue={picked}
-                defaultValue="입력 값"
-                readOnly
-              />
+              <TextFieldSelect {...common} defaultSelectValue={picked} defaultValue="입력 값" readOnly />
             </div>
           );
         }),
@@ -365,7 +343,12 @@ export const FullMatrix: Story = {
           return (
             <div className="grid grid-cols-[repeat(5,22.5rem)] gap-6" key={`${appearance}-${String(withButton)}`}>
               <TextField {...common} action={button(true)} placeholder="내용을 입력하세요" />
-              <TextField {...common} action={button(false)} defaultValue="입력 값" error="오류가 있는 경우 입력해주세요" />
+              <TextField
+                {...common}
+                action={button(false)}
+                defaultValue="입력 값"
+                error="오류가 있는 경우 입력해주세요"
+              />
               <TextField {...common} action={button(false)} defaultValue="입력 값" />
               <TextField {...common} action={button(true)} disabled placeholder="내용을 입력하세요" />
               <TextField {...common} action={button(true)} defaultValue="입력 값" readOnly />

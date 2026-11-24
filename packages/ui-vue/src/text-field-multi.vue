@@ -131,8 +131,7 @@ function clear(): void {
 }
 
 // useAttrs()는 반응형이 아니라 computed로 감싸지 않고 렌더 때 함수로 읽는다.
-const ariaLabel = (): string | undefined =>
-  typeof attrs["aria-label"] === "string" ? attrs["aria-label"] : undefined;
+const ariaLabel = (): string | undefined => (typeof attrs["aria-label"] === "string" ? attrs["aria-label"] : undefined);
 const nameRef = (): string | undefined => {
   if (label) return labelId.value;
   return typeof attrs["aria-labelledby"] === "string" ? attrs["aria-labelledby"] : undefined;
@@ -155,37 +154,19 @@ defineExpose({ focus: (options?: FocusOptions) => inputs[0]?.focus(options) });
 </script>
 
 <template>
-  <div
-    :class="['flex flex-col gap-2', $attrs.class]"
-    :style="$attrs.style"
-  >
-    <label
-      v-if="label"
-      :id="labelId"
-      class="text-label-small text-text-subtle"
-      :for="inputId"
-    >{{ label }}</label>
+  <div :class="['flex flex-col gap-2', $attrs.class]" :style="$attrs.style">
+    <label v-if="label" :id="labelId" class="text-label-small text-text-subtle" :for="inputId">{{ label }}</label>
     <div
       :aria-label="label ? undefined : ariaLabel()"
       :aria-labelledby="nameRef()"
       :class="[boxBase, style.box, fieldBox(locked, Boolean(error), fieldBoxFocusWithin)]"
       role="group"
     >
-      <span
-        v-for="(length, index) in segments"
-        :key="index"
-        class="contents"
-      >
-        <span
-          v-if="index > 0"
-          aria-hidden="true"
-          :class="['shrink-0', separatorColor, style.text]"
-        >{{ separator }}</span>
-        <span
-          v-if="!ariaLabel()"
-          :id="`${inputId}-part-${index}`"
-          class="sr-only"
-        >{{ partText(index) }}</span>
+      <span v-for="(length, index) in segments" :key="index" class="contents">
+        <span v-if="index > 0" aria-hidden="true" :class="['shrink-0', separatorColor, style.text]">{{
+          separator
+        }}</span>
+        <span v-if="!ariaLabel()" :id="`${inputId}-part-${index}`" class="sr-only">{{ partText(index) }}</span>
         <input
           :id="index === 0 ? inputId : `${inputId}-${index}`"
           :ref="(element) => setInput(index, element)"
@@ -208,20 +189,10 @@ defineExpose({ focus: (options?: FocusOptions) => inputs[0]?.focus(options) });
           v-bind="partName(index)"
           @input="change(index, $event.target as HTMLInputElement)"
           @keydown="keyDown(index, $event)"
-        >
+        />
       </span>
-      <ClearButton
-        v-if="hasValue && !locked"
-        class="ml-auto"
-        :size="size"
-        @click="clear"
-      />
+      <ClearButton v-if="hasValue && !locked" class="ml-auto" :size="size" @click="clear" />
     </div>
-    <FieldMessage
-      v-if="message"
-      :id="messageId"
-      :kind="message.kind"
-      :text="message.text"
-    />
+    <FieldMessage v-if="message" :id="messageId" :kind="message.kind" :text="message.text" />
   </div>
 </template>

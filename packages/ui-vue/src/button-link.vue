@@ -72,10 +72,7 @@ const sizes: Record<ButtonLinkSize, { link: string; icon: string }> = {
     :href="disabled ? undefined : href"
   >
     <slot />
-    <span
-      v-if="$slots['right-icon']"
-      :class="sizes[size].icon"
-    >
+    <span v-if="$slots['right-icon']" :class="sizes[size].icon">
       <slot name="right-icon" />
     </span>
   </a>

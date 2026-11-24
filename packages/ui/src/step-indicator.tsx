@@ -131,7 +131,9 @@ export function StepIndicator({
 
   return (
     <ol
-      aria-label={current > count ? `${ariaLabel}, 총 ${count}단계 모두 완료` : `${ariaLabel}, 총 ${count}단계 중 ${current}번째`}
+      aria-label={
+        current > count ? `${ariaLabel}, 총 ${count}단계 모두 완료` : `${ariaLabel}, 총 ${count}단계 중 ${current}번째`
+      }
       className={[listClass, className].filter(Boolean).join(" ")}
     >
       {steps.map((step, index) => {

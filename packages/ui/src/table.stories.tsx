@@ -1,13 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react";
 import { useState } from "react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeaderCell,
-  TableRow,
-} from "./table";
+import { Table, TableBody, TableCell, TableHead, TableHeaderCell, TableRow } from "./table";
 import type { TableHeaderType, TableSize, TableSort } from "./table";
 
 const headerTypes: TableHeaderType[] = ["primary", "secondary", "tertiary"];
@@ -73,20 +66,13 @@ type SortKey = "rate" | "fee";
 export const Sortable: Story = {
   render: function Render() {
     const [sortKey, setSortKey] = useState<SortKey>("rate");
-    const [direction, setDirection] =
-      useState<Exclude<TableSort, "none">>("descending");
+    const [direction, setDirection] = useState<Exclude<TableSort, "none">>("descending");
     const sorted = [...funds].sort((a, b) =>
-      direction === "ascending"
-        ? a[sortKey] - b[sortKey]
-        : b[sortKey] - a[sortKey],
+      direction === "ascending" ? a[sortKey] - b[sortKey] : b[sortKey] - a[sortKey],
     );
-    const sortOf = (key: SortKey): TableSort =>
-      key === sortKey ? direction : "none";
+    const sortOf = (key: SortKey): TableSort => (key === sortKey ? direction : "none");
     const toggle = (key: SortKey): void => {
-      if (key === sortKey)
-        setDirection((value) =>
-          value === "ascending" ? "descending" : "ascending",
-        );
+      if (key === sortKey) setDirection((value) => (value === "ascending" ? "descending" : "ascending"));
       else {
         setSortKey(key);
         setDirection("ascending");
@@ -134,12 +120,7 @@ export const Sortable: Story = {
 // 화면보다 넓은 표: 감싸는 영역이 가로로 스크롤되고(키보드로도), 첫 열은 sticky로 왼쪽에 남는다.
 export const StickyFirstColumn: Story = {
   render: () => (
-    <Table
-      caption="월별 거래 내역"
-      className="w-87.5"
-      headerType="secondary"
-      size="small"
-    >
+    <Table caption="월별 거래 내역" className="w-87.5" headerType="secondary" size="small">
       <TableHead>
         <TableRow>
           <TableHeaderCell sticky>계좌</TableHeaderCell>

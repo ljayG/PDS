@@ -3,8 +3,7 @@ import { forwardRef } from "react";
 export type ButtonTextVariant = "primary" | "secondary";
 export type ButtonTextSize = "large" | "medium" | "small";
 
-export interface ButtonTextProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonTextProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   children: React.ReactNode;
   /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
   className?: string;
@@ -40,35 +39,23 @@ const sizes: Record<ButtonTextSize, { button: string; icon: string }> = {
   },
 };
 
-export const ButtonText = forwardRef<HTMLButtonElement, ButtonTextProps>(
-  function ButtonText(
-    {
-      children,
-      variant = "primary",
-      size = "large",
-      leftIcon,
-      rightIcon,
-      className,
-      ...other
-    },
-    ref,
-  ): React.JSX.Element {
-    const style = sizes[size];
-    return (
-      <button
-        className={[base, variants[variant], style.button, className]
-          .filter(Boolean)
-          .join(" ")}
-        ref={ref}
-        type="button"
-        {...other}
-      >
-        {leftIcon ? <span className={style.icon}>{leftIcon}</span> : null}
-        {children}
-        {rightIcon ? <span className={style.icon}>{rightIcon}</span> : null}
-      </button>
-    );
-  },
-);
+export const ButtonText = forwardRef<HTMLButtonElement, ButtonTextProps>(function ButtonText(
+  { children, variant = "primary", size = "large", leftIcon, rightIcon, className, ...other },
+  ref,
+): React.JSX.Element {
+  const style = sizes[size];
+  return (
+    <button
+      className={[base, variants[variant], style.button, className].filter(Boolean).join(" ")}
+      ref={ref}
+      type="button"
+      {...other}
+    >
+      {leftIcon ? <span className={style.icon}>{leftIcon}</span> : null}
+      {children}
+      {rightIcon ? <span className={style.icon}>{rightIcon}</span> : null}
+    </button>
+  );
+});
 
 ButtonText.displayName = "ButtonText";

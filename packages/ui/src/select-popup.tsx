@@ -212,8 +212,7 @@ function useTopLayerList(
   }, [open, listRef, anchorRef, itemCount, baseId]);
 }
 
-export const optionBase =
-  "flex shrink-0 cursor-pointer items-center gap-2 active:bg-action-neutral-pressed";
+export const optionBase = "flex shrink-0 cursor-pointer items-center gap-2 active:bg-action-neutral-pressed";
 
 // Tailwind md 브레이크포인트. 이보다 넓으면 PC로 보고 드롭다운을 연다.
 const desktopQuery = "(min-width: 48rem)";
@@ -505,13 +504,7 @@ function CheckIcon({ size }: { size: SelectSize }): React.JSX.Element {
   const { viewBox, d, width } = checkPaths[size];
   return (
     <svg aria-hidden="true" className="size-full text-icon-primary" fill="none" viewBox={viewBox}>
-      <path
-        d={d}
-        stroke="currentColor"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        strokeWidth={width}
-      />
+      <path d={d} stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth={width} />
     </svg>
   );
 }

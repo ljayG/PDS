@@ -19,9 +19,7 @@ interface ToastViewportContextValue {
   raise: () => void;
 }
 
-const ToastViewportContext = createContext<ToastViewportContextValue | null>(
-  null,
-);
+const ToastViewportContext = createContext<ToastViewportContextValue | null>(null);
 
 export interface ToastViewportProps {
   /** 화면 위 또는 아래 가운데. 기본 bottom. */
@@ -35,10 +33,7 @@ export interface ToastViewportProps {
  * 목록(추가, 삭제, 순서, 개수)은 쓰는 쪽이 관리한다.
  * 위치, 여백, top layer는 notice-viewport.tsx. 토스트 사이 12(gap-3)는 Figma PDS_v2 Toast(11389:81764) 샘플 기준.
  */
-export function ToastViewport({
-  position = "bottom",
-  children,
-}: ToastViewportProps): React.JSX.Element {
+export function ToastViewport({ position = "bottom", children }: ToastViewportProps): React.JSX.Element {
   const { ref, raise } = useTopLayer();
 
   return (
@@ -75,8 +70,7 @@ export interface ToastProps {
 // dark는 surface-inverse 배경에 그림자 없음, light는 surface-elevated-03 배경에 shadow3.
 // Figma의 dark backdrop-blur(2px)는 배경이 불투명해 보이지 않으므로 넣지 않았다.
 // Figma 정의가 없어 정한 것: 나타나고 사라지는 전환(notice-viewport.tsx). 기본 노출 3초(가이드 3~5초).
-const toastBase =
-  "pointer-events-auto min-w-60 max-w-full items-center justify-center gap-3 rounded-full px-6 py-4";
+const toastBase = "pointer-events-auto min-w-60 max-w-full items-center justify-center gap-3 rounded-full px-6 py-4";
 
 const types: Record<ToastType, string> = {
   dark: "bg-surface-inverse text-text-basic-inverse",
@@ -114,20 +108,13 @@ export function Toast({
   }, [open, duration, raise]);
 
   return (
-    <div
-      className={`${toastBase} ${noticeTransition} ${types[type]} ${open ? motion.shown : motion.hidden}`}
-    >
+    <div className={`${toastBase} ${noticeTransition} ${types[type]} ${open ? motion.shown : motion.hidden}`}>
       {icon ? (
-        <span
-          aria-hidden="true"
-          className="inline-flex size-6 shrink-0 [&>svg]:size-full"
-        >
+        <span aria-hidden="true" className="inline-flex size-6 shrink-0 [&>svg]:size-full">
           {icon}
         </span>
       ) : null}
-      <p className="min-w-0 truncate text-center text-body-small font-semibold">
-        {children}
-      </p>
+      <p className="min-w-0 truncate text-center text-body-small font-semibold">{children}</p>
     </div>
   );
 }

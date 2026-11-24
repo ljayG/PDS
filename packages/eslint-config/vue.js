@@ -34,5 +34,10 @@ module.exports = {
     "import/no-default-export": "off",
     // 파일 이름을 React(@acme/ui)와 같게 둔다(button.vue). 쓰는 쪽은 진입점의 이름 있는 export(Button)로 부른다.
     "vue/multi-word-component-names": "off",
+    // 템플릿 줄바꿈과 들여쓰기는 Prettier가 정한다. 권장 규칙 중 Prettier 출력과 부딪히는 것을 끈다.
+    "vue/html-closing-bracket-newline": "off",
+    "vue/html-indent": "off",
+    "vue/html-self-closing": "off",
+    "vue/max-attributes-per-line": "off",
   },
 };

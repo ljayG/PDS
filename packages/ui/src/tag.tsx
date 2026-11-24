@@ -21,10 +21,7 @@ const sortingInteractive =
   "active:border-transparent active:bg-action-neutral-pressed";
 
 // 삭제(x)는 Figma icon/x_small을 칸 크기(18/16/14)로 줄여 쓴다.
-const sortingSizes: Record<
-  TagSize,
-  { box: string; withDelete: string; withoutDelete: string; icon: IconSize }
-> = {
+const sortingSizes: Record<TagSize, { box: string; withDelete: string; withoutDelete: string; icon: IconSize }> = {
   large: { box: "h-10 pl-4 text-label-medium", withDelete: "pr-2.5", withoutDelete: "pr-4", icon: 18 },
   medium: { box: "h-8 pl-3 text-label-small", withDelete: "pr-2", withoutDelete: "pr-3", icon: 16 },
   small: { box: "h-6 pl-2 text-label-xsmall", withDelete: "pr-1", withoutDelete: "pr-2", icon: 14 },

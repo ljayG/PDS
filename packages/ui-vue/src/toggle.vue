@@ -89,7 +89,10 @@ const style = computed(() => sizes[size ?? (icon ? "medium" : "large")]);
 
 <template>
   <label
-    :class="['inline-grid grid-flow-col items-center justify-start gap-x-2 has-disabled:cursor-not-allowed', $attrs.class]"
+    :class="[
+      'inline-grid grid-flow-col items-center justify-start gap-x-2 has-disabled:cursor-not-allowed',
+      $attrs.class,
+    ]"
     :style="$attrs.style"
   >
     <!-- role·type은 v-bind 뒤에 둬 쓰는 쪽 속성이 덮지 못하게 한다. -->
@@ -100,22 +103,10 @@ const style = computed(() => sizes[size ?? (icon ? "medium" : "large")]);
       role="switch"
       type="checkbox"
       :class="[track, icon ? trackIcon : trackPlain, style.track]"
-    >
-    <span
-      aria-hidden="true"
-      :class="[handle, icon ? handleIcon : handlePlain, style.handle]"
     />
-    <svg
-      v-if="icon && style.iconPath"
-      aria-hidden="true"
-      :class="[iconBase, style.icon]"
-      :viewBox="style.iconViewBox"
-    >
-      <path
-        clip-rule="evenodd"
-        :d="style.iconPath"
-        fill-rule="evenodd"
-      />
+    <span aria-hidden="true" :class="[handle, icon ? handleIcon : handlePlain, style.handle]" />
+    <svg v-if="icon && style.iconPath" aria-hidden="true" :class="[iconBase, style.icon]" :viewBox="style.iconViewBox">
+      <path clip-rule="evenodd" :d="style.iconPath" fill-rule="evenodd" />
     </svg>
     <span
       v-if="$slots.default"

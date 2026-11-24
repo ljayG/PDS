@@ -89,7 +89,6 @@ function ArrowIcon(): React.JSX.Element {
   );
 }
 
-
 /** 목록의 한 줄(Figma list_item). List 안에서 쓴다. */
 export function ListItem(props: ListItemProps): React.JSX.Element {
   const { title, subtext, image, size = "large", className } = props;
@@ -99,17 +98,13 @@ export function ListItem(props: ListItemProps): React.JSX.Element {
   const body = (
     <>
       {image ? (
-        <span className={`${style.image} shrink-0 overflow-hidden rounded-full [&>*]:size-full`}>
-          {image}
-        </span>
+        <span className={`${style.image} shrink-0 overflow-hidden rounded-full [&>*]:size-full`}>{image}</span>
       ) : null}
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
         <span className={`font-semibold text-text-basic ${style.title}`} id={titleId}>
           {title}
         </span>
-        {subtext ? (
-          <span className="truncate text-body-xsmall text-text-subtler">{subtext}</span>
-        ) : null}
+        {subtext ? <span className="truncate text-body-xsmall text-text-subtler">{subtext}</span> : null}
       </span>
     </>
   );
@@ -139,10 +134,7 @@ export function ListItem(props: ListItemProps): React.JSX.Element {
     row = (
       <div className={rowClass}>
         {props.controlId ? (
-          <label
-            className={`flex min-w-0 flex-1 cursor-pointer items-center ${style.gap}`}
-            htmlFor={props.controlId}
-          >
+          <label className={`flex min-w-0 flex-1 cursor-pointer items-center ${style.gap}`} htmlFor={props.controlId}>
             {body}
           </label>
         ) : (

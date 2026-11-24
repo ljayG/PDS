@@ -84,7 +84,8 @@ export const InlineText: Story = {
 export const LongText: Story = {
   ...Default,
   args: {
-    content: "비밀번호는 8~16자리 영문, 숫자, 특수문자를 모두 포함해야 합니다. 이전에 쓴 비밀번호는 다시 쓸 수 없습니다.",
+    content:
+      "비밀번호는 8~16자리 영문, 숫자, 특수문자를 모두 포함해야 합니다. 이전에 쓴 비밀번호는 다시 쓸 수 없습니다.",
   },
 };
 

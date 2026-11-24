@@ -38,11 +38,7 @@ const variants: Record<ButtonIconVariant, Record<ButtonIconSize, string>> = {
 </script>
 
 <template>
-  <button
-    :aria-label="ariaLabel"
-    :class="[base, variants[variant][size]]"
-    type="button"
-  >
+  <button :aria-label="ariaLabel" :class="[base, variants[variant][size]]" type="button">
     <slot />
   </button>
 </template>

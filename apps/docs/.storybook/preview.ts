@@ -84,16 +84,7 @@ const preview: Preview = {
     options: {
       storySort: {
         method: "alphabetical",
-        order: [
-          "Actions",
-          "Inputs",
-          "Selection",
-          "Navigation",
-          "Data Display",
-          "Feedback",
-          "Overlay",
-          "Samples",
-        ],
+        order: ["Actions", "Inputs", "Selection", "Navigation", "Data Display", "Feedback", "Overlay", "Samples"],
       },
     },
   },

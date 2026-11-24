@@ -7,13 +7,7 @@ const sizes: ButtonLinkSize[] = ["large", "medium", "small"];
 
 function OpenNewWindow(): React.JSX.Element {
   return (
-    <svg
-      aria-hidden="true"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      viewBox="0 0 24 24"
-    >
+    <svg aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
       <path d="M14 4h6v6m0-6-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
     </svg>
   );
@@ -56,10 +50,7 @@ export const Matrix: Story = {
     <div className="flex flex-col gap-4">
       {[false, true].map((disabled) =>
         variants.map((variant) => (
-          <div
-            className="flex items-center gap-6"
-            key={`${variant}-${disabled}`}
-          >
+          <div className="flex items-center gap-6" key={`${variant}-${disabled}`}>
             {sizes.map((size) => (
               <ButtonLink
                 disabled={disabled}

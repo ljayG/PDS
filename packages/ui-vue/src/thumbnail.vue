@@ -45,16 +45,7 @@ function onError(): void {
 </script>
 
 <template>
-  <span
-    :class="['block overflow-hidden bg-surface-neutral-subtler', ratios[ratio]]"
-    v-bind="emptyAttrs"
-  >
-    <img
-      v-if="showImage"
-      :alt="alt"
-      class="size-full object-cover"
-      :src="src"
-      @error="onError"
-    >
+  <span :class="['block overflow-hidden bg-surface-neutral-subtler', ratios[ratio]]" v-bind="emptyAttrs">
+    <img v-if="showImage" :alt="alt" class="size-full object-cover" :src="src" @error="onError" />
   </span>
 </template>

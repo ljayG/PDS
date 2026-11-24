@@ -82,12 +82,7 @@ export const LongTitle: Story = {
   render: () => (
     <div className="flex flex-col gap-6">
       <Frame>
-        <TopAppBar
-          actions={twoActions}
-          onBack={noop}
-          title="제목이 아주 길면 한 줄로 두고 말줄임합니다"
-          type="basic"
-        />
+        <TopAppBar actions={twoActions} onBack={noop} title="제목이 아주 길면 한 줄로 두고 말줄임합니다" type="basic" />
       </Frame>
       <Frame>
         <TopAppBar
@@ -102,11 +97,7 @@ export const LongTitle: Story = {
         />
       </Frame>
       <Frame>
-        <TopAppBar
-          onClose={noop}
-          title="제목이 아주 길면 한 줄로 두고 말줄임합니다"
-          type="popup"
-        />
+        <TopAppBar onClose={noop} title="제목이 아주 길면 한 줄로 두고 말줄임합니다" type="popup" />
       </Frame>
     </div>
   ),

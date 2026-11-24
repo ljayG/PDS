@@ -169,15 +169,10 @@ defineExpose({ focus: (options?: FocusOptions) => inputRef.value?.focus(options)
 </script>
 
 <template>
-  <div
-    :class="['flex flex-col gap-2', $attrs.class]"
-    :style="$attrs.style"
-  >
-    <label
-      v-if="layout === 'stacked' && hasLabel()"
-      class="text-label-small text-text-subtle"
-      :for="inputId"
-    ><slot name="label">{{ label }}</slot></label>
+  <div :class="['flex flex-col gap-2', $attrs.class]" :style="$attrs.style">
+    <label v-if="layout === 'stacked' && hasLabel()" class="text-label-small text-text-subtle" :for="inputId"
+      ><slot name="label">{{ label }}</slot></label
+    >
     <!-- 자동완성 목록이 박스 아래(또는 위)에 붙도록 감싼다. -->
     <div class="relative">
       <!-- 열린 목록이 박스와 2px 겹칠 때 박스 테두리가 위에 보이게 한다. -->
@@ -186,13 +181,12 @@ defineExpose({ focus: (options?: FocusOptions) => inputRef.value?.focus(options)
           v-if="layout === 'row' && hasLabel()"
           class="text-label-small min-w-16 shrink-0 text-text-subtle"
           :for="inputId"
-        ><slot name="label">{{ label }}</slot></label>
+          ><slot name="label">{{ label }}</slot></label
+        >
         <MaybeStack :stack="isFull && hasLabel()">
-          <label
-            v-if="isFull && hasLabel()"
-            :class="['text-label-small', fullLabelColor]"
-            :for="inputId"
-          ><slot name="label">{{ label }}</slot></label>
+          <label v-if="isFull && hasLabel()" :class="['text-label-small', fullLabelColor]" :for="inputId"
+            ><slot name="label">{{ label }}</slot></label
+          >
           <!-- v-model 대신 :value + @input으로 연결한다. Vue v-model은 한글 조합 중에 값을 갱신하지 않는다(React는 갱신). -->
           <input
             :id="inputId"
@@ -215,22 +209,11 @@ defineExpose({ focus: (options?: FocusOptions) => inputRef.value?.focus(options)
             @focus="onFocus"
             @blur="onBlur"
             @keydown="onKeydown"
-          >
+          />
         </MaybeStack>
-        <ClearButton
-          v-if="hasValue && !locked"
-          :size="fieldSize"
-          @click="clear"
-        />
-        <span
-          v-if="unit"
-          :class="['shrink-0 whitespace-nowrap text-text-subtle', style.text]"
-        >{{ unit }}</span>
-        <Icon
-          v-if="secureIcon"
-          :class="['shrink-0 text-icon-gray', style.clearIcon]"
-          :icon="certified"
-        />
+        <ClearButton v-if="hasValue && !locked" :size="fieldSize" @click="clear" />
+        <span v-if="unit" :class="['shrink-0 whitespace-nowrap text-text-subtle', style.text]">{{ unit }}</span>
+        <Icon v-if="secureIcon" :class="['shrink-0 text-icon-gray', style.clearIcon]" :icon="certified" />
         <slot name="action" />
       </div>
       <!-- 목록을 눌러도 입력 포커스를 유지해 blur로 닫히지 않게 한다. 키보드는 입력(aria-activedescendant)이 처리한다. -->
@@ -248,26 +231,23 @@ defineExpose({ focus: (options?: FocusOptions) => inputRef.value?.focus(options)
           :id="optionId(index)"
           :key="domain"
           :aria-selected="index === active ? 'true' : 'false'"
-          :class="[optionBase, listSizes[fieldSize].option, 'text-text-basic', index === active ? 'bg-action-neutral-hover' : '']"
+          :class="[
+            optionBase,
+            listSizes[fieldSize].option,
+            'text-text-basic',
+            index === active ? 'bg-action-neutral-hover' : '',
+          ]"
           role="option"
           @click="choose(domain)"
           @pointermove="onOptionPointerMove($event, index)"
         >
           <!-- 아이디와 함께 보여 무엇이 채워질지 알 수 있게 하고, 이미 입력한 부분은 primary 색으로 구분한다. -->
           <span class="min-w-0 flex-1 truncate">
-            <HighlightMatch
-              :query="model"
-              :text="prefix + domain"
-            />
+            <HighlightMatch :query="model" :text="prefix + domain" />
           </span>
         </li>
       </ul>
     </div>
-    <FieldMessage
-      v-if="message"
-      :id="messageId"
-      :kind="message.kind"
-      :text="message.text"
-    />
+    <FieldMessage v-if="message" :id="messageId" :kind="message.kind" :text="message.text" />
   </div>
 </template>

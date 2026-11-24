@@ -1,13 +1,5 @@
 export type BadgeLabelType = "outline" | "solid" | "solid-pastel";
-export type BadgeColor =
-  | "primary"
-  | "secondary"
-  | "tertiary"
-  | "point"
-  | "danger"
-  | "warning"
-  | "success"
-  | "info";
+export type BadgeColor = "primary" | "secondary" | "tertiary" | "point" | "danger" | "warning" | "success" | "info";
 export type BadgeSize = "large" | "medium";
 
 interface BadgeLabelProps {
@@ -64,12 +56,7 @@ interface BadgeDotProps {
  * - 알림 배지(dot, count, status): 보이는 표시 대신 `label`을 읽는다. 색만으로 뜻을 전하지 않도록 필수다.
  *   아이콘 위에 겹칠 때는 감싸는 쪽을 relative로 두고 className(absolute, 위치)으로 놓는다.
  */
-export type BadgeProps = (
-  | BadgeLabelProps
-  | BadgeCountProps
-  | BadgeStatusProps
-  | BadgeDotProps
-) & {
+export type BadgeProps = (BadgeLabelProps | BadgeCountProps | BadgeStatusProps | BadgeDotProps) & {
   /** 여백, 정렬, 위치 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. */
   className?: string;
 };
@@ -146,11 +133,7 @@ export function Badge(props: BadgeProps): React.JSX.Element {
     }
     return (
       <span
-        className={[
-          alertBase,
-          props.type === "count" ? "min-w-6.5 px-2" : "w-6",
-          props.className,
-        ]
+        className={[alertBase, props.type === "count" ? "min-w-6.5 px-2" : "w-6", props.className]
           .filter(Boolean)
           .join(" ")}
       >
@@ -160,13 +143,7 @@ export function Badge(props: BadgeProps): React.JSX.Element {
     );
   }
 
-  const {
-    type = "solid-pastel",
-    color = "primary",
-    size = "medium",
-    children,
-    className,
-  } = props;
+  const { type = "solid-pastel", color = "primary", size = "medium", children, className } = props;
   return (
     <span
       className={[

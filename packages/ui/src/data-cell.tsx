@@ -94,9 +94,7 @@ export function DataCell({
   return (
     <div className={[`flex gap-3 ${align}`, className].filter(Boolean).join(" ")}>
       <dt className={`flex min-w-0 flex-1 gap-3 ${align}`}>
-        {image ? (
-          <span className="size-6 shrink-0 overflow-hidden rounded-full [&>*]:size-full">{image}</span>
-        ) : null}
+        {image ? <span className="size-6 shrink-0 overflow-hidden rounded-full [&>*]:size-full">{image}</span> : null}
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className={`flex items-center gap-1 ${labelStyle.text} ${labelColors[labelColor]}`}>
             {label}

@@ -96,14 +96,7 @@ const alertText = computed(() => {
     <span aria-hidden="true">{{ alertText }}</span>
     <span class="sr-only">{{ label }}</span>
   </span>
-  <span
-    v-else
-    :class="[
-      labelBase,
-      labelSizes[size],
-      labelColors[type][color],
-    ]"
-  >
+  <span v-else :class="[labelBase, labelSizes[size], labelColors[type][color]]">
     <slot />
   </span>
 </template>

@@ -3,8 +3,7 @@ import { forwardRef } from "react";
 export type ButtonLinkVariant = "default" | "subtle";
 export type ButtonLinkSize = "large" | "medium" | "small";
 
-export interface ButtonLinkProps
-  extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
+export interface ButtonLinkProps extends React.AnchorHTMLAttributes<HTMLAnchorElement> {
   /** 이동할 주소. 신뢰할 수 없는 값(사용자 입력, 외부 데이터)에서 온 주소는 쓰는 쪽에서 검증한다(javascript: 등). React 19는 javascript: 주소를 막지만 React 18은 그대로 렌더한다. */
   href?: string;
   children: React.ReactNode;
@@ -45,43 +44,39 @@ const sizes: Record<ButtonLinkSize, { link: string; icon: string }> = {
   },
 };
 
-export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(
-  function ButtonLink(
-    {
-      children,
-      variant = "default",
-      size = "large",
-      rightIcon,
-      disabled = false,
-      className,
-      href,
-      onClick,
-      tabIndex,
-      ...other
-    },
-    ref,
-  ): React.JSX.Element {
-    const style = sizes[size];
-    // href가 없는 <a>는 링크 role을 잃으므로 비활성일 때 role="link"를 유지한다.
-    // 비활성 상태는 소비자가 넘긴 tabIndex, onClick보다 우선한다.
-    return (
-      <a
-        {...other}
-        aria-disabled={disabled || undefined}
-        className={[base, variants[variant], style.link, className]
-          .filter(Boolean)
-          .join(" ")}
-        href={disabled ? undefined : href}
-        onClick={disabled ? undefined : onClick}
-        ref={ref}
-        role={disabled ? "link" : other.role}
-        tabIndex={disabled ? -1 : tabIndex}
-      >
-        {children}
-        {rightIcon ? <span className={style.icon}>{rightIcon}</span> : null}
-      </a>
-    );
+export const ButtonLink = forwardRef<HTMLAnchorElement, ButtonLinkProps>(function ButtonLink(
+  {
+    children,
+    variant = "default",
+    size = "large",
+    rightIcon,
+    disabled = false,
+    className,
+    href,
+    onClick,
+    tabIndex,
+    ...other
   },
-);
+  ref,
+): React.JSX.Element {
+  const style = sizes[size];
+  // href가 없는 <a>는 링크 role을 잃으므로 비활성일 때 role="link"를 유지한다.
+  // 비활성 상태는 소비자가 넘긴 tabIndex, onClick보다 우선한다.
+  return (
+    <a
+      {...other}
+      aria-disabled={disabled || undefined}
+      className={[base, variants[variant], style.link, className].filter(Boolean).join(" ")}
+      href={disabled ? undefined : href}
+      onClick={disabled ? undefined : onClick}
+      ref={ref}
+      role={disabled ? "link" : other.role}
+      tabIndex={disabled ? -1 : tabIndex}
+    >
+      {children}
+      {rightIcon ? <span className={style.icon}>{rightIcon}</span> : null}
+    </a>
+  );
+});
 
 ButtonLink.displayName = "ButtonLink";

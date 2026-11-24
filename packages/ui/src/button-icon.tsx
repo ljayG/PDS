@@ -3,8 +3,7 @@ import { forwardRef } from "react";
 export type ButtonIconVariant = "ghost" | "outlined";
 export type ButtonIconSize = "large" | "medium" | "small";
 
-export interface ButtonIconProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+export interface ButtonIconProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   /** 텍스트가 없는 버튼이라 접근성을 위해 필수다. */
   "aria-label": string;
   /** 아이콘(svg)을 넘긴다. */
@@ -23,10 +22,7 @@ const base =
 
 // ghost는 모서리가 둥근 사각형, outlined는 테두리가 있는 원형.
 // ghost medium/small의 radius는 Figma 코드 값(1px)이 화면과 달라 크기에 맞춘 추정값이다.
-const variants: Record<
-  ButtonIconVariant,
-  Record<ButtonIconSize, string>
-> = {
+const variants: Record<ButtonIconVariant, Record<ButtonIconSize, string>> = {
   ghost: {
     large: "size-12 rounded-medium [&>svg]:size-6",
     medium: "size-10 rounded-small [&>svg]:size-5",
@@ -39,24 +35,20 @@ const variants: Record<
   },
 };
 
-export const ButtonIcon = forwardRef<HTMLButtonElement, ButtonIconProps>(
-  function ButtonIcon(
-    { children, variant = "ghost", size = "large", className, ...other },
-    ref,
-  ): React.JSX.Element {
-    return (
-      <button
-        className={[base, variants[variant][size], className]
-          .filter(Boolean)
-          .join(" ")}
-        ref={ref}
-        type="button"
-        {...other}
-      >
-        {children}
-      </button>
-    );
-  },
-);
+export const ButtonIcon = forwardRef<HTMLButtonElement, ButtonIconProps>(function ButtonIcon(
+  { children, variant = "ghost", size = "large", className, ...other },
+  ref,
+): React.JSX.Element {
+  return (
+    <button
+      className={[base, variants[variant][size], className].filter(Boolean).join(" ")}
+      ref={ref}
+      type="button"
+      {...other}
+    >
+      {children}
+    </button>
+  );
+});
 
 ButtonIcon.displayName = "ButtonIcon";

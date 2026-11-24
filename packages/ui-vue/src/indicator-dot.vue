@@ -45,24 +45,11 @@ function toParticle(n: number): string {
 </script>
 
 <template>
-  <span
-    v-if="!onSelect"
-    :class="[box, 'gap-1 px-4']"
-  >
-    <span
-      v-for="position in positions"
-      :key="position"
-      aria-hidden="true"
-      :class="dotClass(position === current)"
-    />
+  <span v-if="!onSelect" :class="[box, 'gap-1 px-4']">
+    <span v-for="position in positions" :key="position" aria-hidden="true" :class="dotClass(position === current)" />
     <span class="sr-only">{{ positionText(count, current, label) }}</span>
   </span>
-  <span
-    v-else
-    :aria-label="`${label} 선택`"
-    :class="[box, 'px-3.5']"
-    role="group"
-  >
+  <span v-else :aria-label="`${label} 선택`" :class="[box, 'px-3.5']" role="group">
     <button
       v-for="position in positions"
       :key="position"

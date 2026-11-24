@@ -14,11 +14,7 @@ const base =
 </script>
 
 <template>
-  <button
-    :aria-label="ariaLabel"
-    :class="base"
-    type="button"
-  >
+  <button :aria-label="ariaLabel" :class="base" type="button">
     <slot />
   </button>
 </template>

@@ -177,9 +177,7 @@ export function TagList({
         <div
           className={[
             "flex min-w-0 flex-1 items-center gap-1",
-            expanded
-              ? "flex-wrap"
-              : "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+            expanded ? "flex-wrap" : "overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
             !expanded && showToggle ? "scroll-pr-16 pr-16" : "",
             dragClass,
           ]
@@ -212,10 +210,7 @@ export function TagList({
         </div>
         {showToggle ? (
           <div
-            className={[
-              "flex h-10 shrink-0 items-center",
-              expanded ? "" : "absolute top-0 right-0",
-            ]
+            className={["flex h-10 shrink-0 items-center", expanded ? "" : "absolute top-0 right-0"]
               .filter(Boolean)
               .join(" ")}
           >

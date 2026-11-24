@@ -37,19 +37,8 @@ export const Variants: Story = {
     <div className="flex gap-10">
       {sizes.map((size) => (
         <List className="w-75 gap-6" key={size}>
-          <ListItem
-            image={avatar}
-            size={size}
-            subtext="보조텍스트"
-            title="리스트 타이틀"
-          />
-          <ListItem
-            href="#detail"
-            image={avatar}
-            size={size}
-            subtext="보조텍스트"
-            title="링크 이동"
-          />
+          <ListItem image={avatar} size={size} subtext="보조텍스트" title="리스트 타이틀" />
+          <ListItem href="#detail" image={avatar} size={size} subtext="보조텍스트" title="링크 이동" />
           <ListItem
             image={avatar}
             size={size}
@@ -61,26 +50,14 @@ export const Variants: Story = {
               </Button>
             }
           />
-          <ListItem
-            image={avatar}
-            size={size}
-            subtext="보조텍스트"
-            title="배지"
-            trailing={<Badge>Label</Badge>}
-          />
+          <ListItem image={avatar} size={size} subtext="보조텍스트" title="배지" trailing={<Badge>Label</Badge>} />
           <ListItem
             controlId={`switch-${size}`}
             image={avatar}
             size={size}
             subtext="보조텍스트"
             title="스위치"
-            trailing={
-              <Toggle
-                aria-labelledby={`switch-${size}-title`}
-                id={`switch-${size}`}
-                size={size}
-              />
-            }
+            trailing={<Toggle aria-labelledby={`switch-${size}-title`} id={`switch-${size}`} size={size} />}
           />
           <ListItem
             controlId={`check-${size}`}
@@ -108,13 +85,7 @@ export const Divider: Story = {
   render: () => (
     <List className="w-87.5" divider>
       {["입출금 통장", "적금", "예금"].map((name) => (
-        <ListItem
-          href="#account"
-          image={avatar}
-          key={name}
-          subtext="123-456-789012"
-          title={name}
-        />
+        <ListItem href="#account" image={avatar} key={name} subtext="123-456-789012" title={name} />
       ))}
     </List>
   ),

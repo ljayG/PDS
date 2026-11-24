@@ -34,24 +34,16 @@ const sizes: Record<AvatarSize, { box: string; initial: string }> = {
 };
 
 // 배지(Figma): xsmall, small은 오른쪽 위 점, medium은 왼쪽 26px 기준 "N", large 이상은 오른쪽 위 -2px "N".
-const badges: Record<AvatarSize, { type: "dot" | "status"; position: string }> =
-  {
-    xsmall: { type: "dot", position: "absolute top-0 right-0" },
-    small: { type: "dot", position: "absolute top-0 right-0" },
-    medium: { type: "status", position: "absolute -top-0.5 left-6.5" },
-    large: { type: "status", position: "absolute -top-0.5 -right-0.5" },
-    xlarge: { type: "status", position: "absolute -top-0.5 -right-0.5" },
-  };
+const badges: Record<AvatarSize, { type: "dot" | "status"; position: string }> = {
+  xsmall: { type: "dot", position: "absolute top-0 right-0" },
+  small: { type: "dot", position: "absolute top-0 right-0" },
+  medium: { type: "status", position: "absolute -top-0.5 left-6.5" },
+  large: { type: "status", position: "absolute -top-0.5 -right-0.5" },
+  xlarge: { type: "status", position: "absolute -top-0.5 -right-0.5" },
+};
 
 /** 사용자를 나타내는 작은 이미지(Figma Avatar). 사용자 식별 용도로만 쓴다. */
-export function Avatar({
-  name,
-  src,
-  alt,
-  size = "medium",
-  badge,
-  className,
-}: AvatarProps): React.JSX.Element {
+export function Avatar({ name, src, alt, size = "medium", badge, className }: AvatarProps): React.JSX.Element {
   const style = sizes[size];
   // 불러오지 못한 주소를 기억한다. 주소가 바뀌면 다시 이미지를 시도한다.
   const [failedSrc, setFailedSrc] = useState<string>();
@@ -60,11 +52,7 @@ export function Avatar({
   const showImage = Boolean(src) && src !== failedSrc;
 
   return (
-    <span
-      className={["relative inline-flex shrink-0", className]
-        .filter(Boolean)
-        .join(" ")}
-    >
+    <span className={["relative inline-flex shrink-0", className].filter(Boolean).join(" ")}>
       <span
         className={`inline-flex items-center justify-center overflow-hidden bg-element-secondary-light ${style.box}`}
       >
@@ -78,22 +66,12 @@ export function Avatar({
             src={src}
           />
         ) : (
-          <span
-            aria-label={label}
-            className={`font-semibold text-text-secondary ${style.initial}`}
-            role="img"
-          >
+          <span aria-label={label} className={`font-semibold text-text-secondary ${style.initial}`} role="img">
             {Array.from(name.trim())[0]?.toUpperCase()}
           </span>
         )}
       </span>
-      {badge ? (
-        <Badge
-          className={badges[size].position}
-          label={badge}
-          type={badges[size].type}
-        />
-      ) : null}
+      {badge ? <Badge className={badges[size].position} label={badge} type={badges[size].type} /> : null}
     </span>
   );
 }

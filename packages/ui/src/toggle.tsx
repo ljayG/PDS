@@ -2,11 +2,7 @@ import { forwardRef } from "react";
 
 export type ToggleSize = "large" | "medium" | "small";
 
-interface ToggleBaseProps
-  extends Omit<
-    React.InputHTMLAttributes<HTMLInputElement>,
-    "size" | "type" | "role"
-  > {
+interface ToggleBaseProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, "size" | "type" | "role"> {
   /** 여백, 정렬 같은 레이아웃용이다. 크기와 색은 props로 바꾼다. 클래스 충돌은 정리하지 않아 같은 속성은 덮어쓸 수 없다. */
   className?: string;
 }
@@ -15,9 +11,7 @@ interface ToggleBaseProps
  * `icon`: 켜졌을 때 체크 아이콘을 표시한다(Figma Type=icon). medium, small만 정의돼 있다.
  * 생략하면 아이콘 없는 형태(Figma Type=none)이고 기본 크기는 large다. `icon`이면 기본 크기는 medium이다.
  */
-type ToggleShapeProps =
-  | { icon?: false; size?: ToggleSize }
-  | { icon: true; size?: Exclude<ToggleSize, "large"> };
+type ToggleShapeProps = { icon?: false; size?: ToggleSize } | { icon: true; size?: Exclude<ToggleSize, "large"> };
 
 /**
  * 라벨(`children`)과 함께 쓰거나, 라벨 없이 단독으로 쓸 수 있다.
@@ -25,10 +19,7 @@ type ToggleShapeProps =
  */
 type ToggleNameProps =
   | { children: React.ReactNode }
-  | ({ children?: undefined } & (
-      | { "aria-label": string }
-      | { "aria-labelledby": string }
-    ));
+  | ({ children?: undefined } & ({ "aria-label": string } | { "aria-labelledby": string }));
 
 export type ToggleProps = ToggleBaseProps & ToggleShapeProps & ToggleNameProps;
 
@@ -41,9 +32,7 @@ const track =
   "disabled:cursor-not-allowed";
 // none: 꺼짐은 회색 트랙, 켜짐은 보라색 트랙. Figma에는 투명 테두리가 있지만 레이아웃용이고
 // 크기와 핸들 위치는 고정값이라 두지 않는다.
-const trackPlain =
-  "bg-element-neutral-light " +
-  "enabled:checked:bg-element-primary disabled:bg-element-disabled";
+const trackPlain = "bg-element-neutral-light enabled:checked:bg-element-primary disabled:bg-element-disabled";
 // icon: 꺼짐은 회색 테두리 트랙, 켜짐은 보라색 트랙. 켜짐과 disabled의 테두리는 트랙과 같은 색이다.
 const trackIcon =
   "border border-element-neutral bg-transparent " +
@@ -55,8 +44,7 @@ const handle =
   "transition-all duration-200 " +
   "peer-checked:peer-enabled:bg-element-white-static peer-disabled:bg-element-white";
 // 켜짐 핸들의 그림자는 none 타입에만 있다.
-const handlePlain =
-  "bg-element-white peer-checked:peer-enabled:shadow-toggle-handle";
+const handlePlain = "bg-element-white peer-checked:peer-enabled:shadow-toggle-handle";
 const handleIcon = "bg-element-neutral-light";
 
 const iconBase =
@@ -119,35 +107,23 @@ export const Toggle = forwardRef<HTMLInputElement, ToggleProps>(function Toggle(
         .join(" ")}
     >
       <input
-        className={[track, icon ? trackIcon : trackPlain, style.track].join(
-          " ",
-        )}
+        className={[track, icon ? trackIcon : trackPlain, style.track].join(" ")}
         ref={ref}
         role="switch"
         type="checkbox"
         {...other}
       />
-      <span
-        aria-hidden="true"
-        className={[handle, icon ? handleIcon : handlePlain, style.handle].join(
-          " ",
-        )}
-      />
+      <span aria-hidden="true" className={[handle, icon ? handleIcon : handlePlain, style.handle].join(" ")} />
       {icon ? (
-        <svg
-          aria-hidden="true"
-          className={[iconBase, style.icon].join(" ")}
-          viewBox={style.iconViewBox}
-        >
+        <svg aria-hidden="true" className={[iconBase, style.icon].join(" ")} viewBox={style.iconViewBox}>
           <path clipRule="evenodd" d={style.iconPath} fillRule="evenodd" />
         </svg>
       ) : null}
       {children ? (
         <span
-          className={[
-            "col-start-2 row-start-1 text-text-basic peer-disabled:text-text-disabled",
-            style.label,
-          ].join(" ")}
+          className={["col-start-2 row-start-1 text-text-basic peer-disabled:text-text-disabled", style.label].join(
+            " ",
+          )}
         >
           {children}
         </span>

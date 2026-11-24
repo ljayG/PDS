@@ -65,13 +65,7 @@ export function Table({
       <div
         // 표 이름(caption)과 같은 문구가 두 번 읽히지 않게 영역 이름을 따로 붙인다.
         aria-label={`${caption} 스크롤 영역`}
-        className={[
-          "overflow-x-auto",
-          bordered ? outerBorder[headerType] : "",
-          className,
-        ]
-          .filter(Boolean)
-          .join(" ")}
+        className={["overflow-x-auto", bordered ? outerBorder[headerType] : "", className].filter(Boolean).join(" ")}
         role="region"
         // 넘칠 때 키보드로 스크롤할 수 있게 한다(스크롤 영역 접근성).
         // eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- 위 설명 참고
@@ -86,11 +80,7 @@ export function Table({
   );
 }
 
-export function TableHead({
-  children,
-}: {
-  children: React.ReactNode;
-}): React.JSX.Element {
+export function TableHead({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
     <SectionContext.Provider value="head">
       <thead>{children}</thead>
@@ -98,11 +88,7 @@ export function TableHead({
   );
 }
 
-export function TableBody({
-  children,
-}: {
-  children: React.ReactNode;
-}): React.JSX.Element {
+export function TableBody({ children }: { children: React.ReactNode }): React.JSX.Element {
   return (
     <SectionContext.Provider value="body">
       <tbody>{children}</tbody>
@@ -110,11 +96,7 @@ export function TableBody({
   );
 }
 
-export function TableRow({
-  children,
-}: {
-  children: React.ReactNode;
-}): React.JSX.Element {
+export function TableRow({ children }: { children: React.ReactNode }): React.JSX.Element {
   return <tr>{children}</tr>;
 }
 
@@ -133,10 +115,7 @@ const alignJustify: Record<TableAlign, string> = {
 // th: 위아래 8, 좌우 12, 최소 폭 80, 글자 행간 1.5. Figma 높이 40은 아래선을 포함하므로 아래 여백을 7로 줄인다
 // (tertiary는 위선도 있어 위 여백도 7).
 // primary는 보라 배경과 보라 아래선, secondary는 회색 배경과 회색 아래선, tertiary는 배경 없이 위아래 검정 선.
-const headerTypes: Record<
-  TableHeaderType,
-  { cell: string; divider: string; icon: string }
-> = {
+const headerTypes: Record<TableHeaderType, { cell: string; divider: string; icon: string }> = {
   primary: {
     cell: "bg-surface-secondary-subtler border-b border-border-secondary-light text-body-medium text-text-secondary",
     divider: "border-r border-r-border-secondary-light",
@@ -161,19 +140,12 @@ const stickyClass = "sticky left-0 z-10";
 
 // 정렬 아이콘은 Figma icon/arrow-sort-both(위아래 한 덩어리)를 한 색으로 쓴다.
 // Figma 정의가 없어 정한 것: 정렬된 열은 보라(icon-primary), 정렬 안 된 열은 회색(icon-gray-light). 방향은 aria-sort로 알린다.
-function SortIcon({
-  sort,
-  className,
-}: {
-  sort: TableSort;
-  className: string;
-}): React.JSX.Element {
+function SortIcon({ sort, className }: { sort: TableSort; className: string }): React.JSX.Element {
   const color = sort === "none" ? "text-icon-gray-light" : "text-icon-primary";
   return <Icon className={`shrink-0 ${className} ${color}`} icon={arrowSortBoth} />;
 }
 
-export interface TableHeaderCellProps
-  extends Omit<React.ThHTMLAttributes<HTMLTableCellElement>, "align"> {
+export interface TableHeaderCellProps extends Omit<React.ThHTMLAttributes<HTMLTableCellElement>, "align"> {
   children: React.ReactNode;
   /** 기본 center(Figma 샘플 기준). */
   align?: TableAlign;
@@ -196,8 +168,7 @@ function defaultScope(
   colSpan: number | undefined,
   rowSpan: number | undefined,
 ): React.ThHTMLAttributes<HTMLTableCellElement>["scope"] {
-  if (section === "head")
-    return colSpan !== undefined && colSpan > 1 ? "colgroup" : "col";
+  if (section === "head") return colSpan !== undefined && colSpan > 1 ? "colgroup" : "col";
   return rowSpan !== undefined && rowSpan > 1 ? "rowgroup" : "row";
 }
 
@@ -225,10 +196,7 @@ export function TableHeaderCell({
     <>
       {children}
       {icon ? (
-        <span
-          aria-hidden="true"
-          className={`inline-flex shrink-0 ${style.icon} [&>svg]:size-full`}
-        >
+        <span aria-hidden="true" className={`inline-flex shrink-0 ${style.icon} [&>svg]:size-full`}>
           {icon}
         </span>
       ) : null}
@@ -244,12 +212,8 @@ export function TableHeaderCell({
         "min-w-20 break-keep px-3 pb-1.75 align-middle font-semibold",
         alignClass[align],
         style.cell,
-        headerType === "tertiary" && section === "head"
-          ? "border-t pt-1.75"
-          : "pt-2",
-        (bordered && section === "body") || sticky || divider
-          ? style.divider
-          : "",
+        headerType === "tertiary" && section === "head" ? "border-t pt-1.75" : "pt-2",
+        (bordered && section === "body") || sticky || divider ? style.divider : "",
         // tertiary는 배경이 없어 고정할 때만 흰 배경을 깐다(뒤 셀이 비치지 않게).
         sticky ? stickyClass : "",
         sticky && headerType === "tertiary" ? "bg-surface-elevated-01" : "",
@@ -282,8 +246,7 @@ const cellSizes: Record<TableSize, string> = {
   small: "text-label-small text-text-basic",
 };
 
-export interface TableCellProps
-  extends Omit<React.TdHTMLAttributes<HTMLTableCellElement>, "align"> {
+export interface TableCellProps extends Omit<React.TdHTMLAttributes<HTMLTableCellElement>, "align"> {
   children: React.ReactNode;
   /** 기본 left. 숫자는 right. */
   align?: TableAlign;
@@ -319,9 +282,7 @@ export function TableCell({
       {...other}
     >
       {children}
-      {sub ? (
-        <span className="block text-label-xsmall text-text-primary">{sub}</span>
-      ) : null}
+      {sub ? <span className="block text-label-xsmall text-text-primary">{sub}</span> : null}
     </td>
   );
 }

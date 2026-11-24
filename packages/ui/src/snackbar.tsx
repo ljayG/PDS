@@ -22,8 +22,7 @@ interface SnackbarViewportContextValue {
   raise: () => void;
 }
 
-const SnackbarViewportContext =
-  createContext<SnackbarViewportContextValue | null>(null);
+const SnackbarViewportContext = createContext<SnackbarViewportContextValue | null>(null);
 
 export interface SnackbarViewportProps {
   /** 화면 위 또는 아래 가운데. 기본 bottom(Figma 가이드). */
@@ -38,10 +37,7 @@ export interface SnackbarViewportProps {
  * 액션이 있는 스낵바는 모달(Modal, BottomSheet)을 닫은 뒤에 띄운다. `showModal()`로 열린 모달의 바깥은
  * 비활성(inert)이라, 스낵바가 모달 위에 보여도 누르거나 포커스할 수 없고 스크린리더가 읽지 않을 수 있다.
  */
-export function SnackbarViewport({
-  position = "bottom",
-  children,
-}: SnackbarViewportProps): React.JSX.Element {
+export function SnackbarViewport({ position = "bottom", children }: SnackbarViewportProps): React.JSX.Element {
   const { ref, raise } = useTopLayer();
 
   return (
@@ -172,33 +168,16 @@ export function Snackbar({
     >
       {image ? <div className="shrink-0">{image}</div> : null}
       <div className="flex min-w-0 flex-1 flex-col">
-        <p className="break-keep text-body-medium font-semibold text-text-basic">
-          {title}
-        </p>
-        {description ? (
-          <p className="line-clamp-2 text-body-small text-text-subtle">
-            {description}
-          </p>
-        ) : null}
+        <p className="break-keep text-body-medium font-semibold text-text-basic">{title}</p>
+        {description ? <p className="line-clamp-2 text-body-small text-text-subtle">{description}</p> : null}
       </div>
       {action?.type === "button" ? (
-        <ButtonText
-          className="shrink-0"
-          onClick={handleAction}
-          size="medium"
-          variant="primary"
-        >
+        <ButtonText className="shrink-0" onClick={handleAction} size="medium" variant="primary">
           {action.label}
         </ButtonText>
       ) : null}
       {action?.type === "arrow" ? (
-        <ButtonIcon
-          aria-label={action.label}
-          className="shrink-0"
-          onClick={handleAction}
-          size="small"
-          variant="ghost"
-        >
+        <ButtonIcon aria-label={action.label} className="shrink-0" onClick={handleAction} size="small" variant="ghost">
           <Icon className="text-icon-gray" icon={arrowRight} />
         </ButtonIcon>
       ) : null}

@@ -81,7 +81,8 @@ export const Contents: Story = {
         </Alert>
       ))}
       <Alert status="info" type="contents">
-        입력한 정보는 본인 확인에만 사용되며, 확인이 끝나면 즉시 삭제됩니다. 자세한 내용은 개인정보 처리방침을 확인해 주세요.
+        입력한 정보는 본인 확인에만 사용되며, 확인이 끝나면 즉시 삭제됩니다. 자세한 내용은 개인정보 처리방침을 확인해
+        주세요.
       </Alert>
     </div>
   ),

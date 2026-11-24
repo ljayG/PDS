@@ -122,22 +122,18 @@ export const Disabled: Story = {
   ),
 };
 
-const dummyImage = (
-  <span className="block border border-border-neutral-light bg-surface-neutral-subtler" />
-);
+const dummyImage = <span className="block border border-border-neutral-light bg-surface-neutral-subtler" />;
 
 export const CardGrid: Story = {
   render: () => (
     <div className="w-87.5">
       <ChipGroup aria-label="상품 선택" defaultValue={["2"]} type="multi">
-        {["레이블", "레이블", "레이블", "글자가 몇글자까지 들어갈까", "레이블", "레이블"].map(
-          (label, index) => (
-            // eslint-disable-next-line react/no-array-index-key -- 고정 예시 목록
-            <ChipCard image={dummyImage} key={index} value={String(index)}>
-              {label}
-            </ChipCard>
-          ),
-        )}
+        {["레이블", "레이블", "레이블", "글자가 몇글자까지 들어갈까", "레이블", "레이블"].map((label, index) => (
+          // eslint-disable-next-line react/no-array-index-key -- 고정 예시 목록
+          <ChipCard image={dummyImage} key={index} value={String(index)}>
+            {label}
+          </ChipCard>
+        ))}
       </ChipGroup>
     </div>
   ),
@@ -196,20 +192,12 @@ export const Sample: Story = {
           <span className="text-label-small text-text-subtle" id="sample-color">
             색상
           </span>
-          <ChipGroup
-            aria-labelledby="sample-color"
-            onChange={setColors}
-            size="medium"
-            type="multi"
-            value={colors}
-          >
-            {["all", "black", "yellow", "red", "brown", "blue", "orange", "green", "white", "purple"].map(
-              (color) => (
-                <Chip key={color} value={color}>
-                  {color}
-                </Chip>
-              ),
-            )}
+          <ChipGroup aria-labelledby="sample-color" onChange={setColors} size="medium" type="multi" value={colors}>
+            {["all", "black", "yellow", "red", "brown", "blue", "orange", "green", "white", "purple"].map((color) => (
+              <Chip key={color} value={color}>
+                {color}
+              </Chip>
+            ))}
           </ChipGroup>
         </div>
       </div>

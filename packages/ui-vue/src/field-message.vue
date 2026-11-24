@@ -25,6 +25,8 @@ const textColor: Record<MessageKind, string> = {
     <span class="flex items-center pt-0.5">
       <StatusIcon :kind="kind" />
     </span>
-    <span class="min-w-0 flex-1 break-words"><slot>{{ text }}</slot></span>
+    <span class="min-w-0 flex-1 break-words"
+      ><slot>{{ text }}</slot></span
+    >
   </p>
 </template>

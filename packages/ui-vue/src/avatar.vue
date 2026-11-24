@@ -57,30 +57,13 @@ function onError(): void {
 <template>
   <span class="relative inline-flex shrink-0">
     <span
-      :class="[
-        'inline-flex items-center justify-center overflow-hidden bg-element-secondary-light',
-        sizes[size].box,
-      ]"
+      :class="['inline-flex items-center justify-center overflow-hidden bg-element-secondary-light', sizes[size].box]"
     >
-      <img
-        v-if="showImage"
-        :alt="label"
-        class="size-full object-cover"
-        :src="src"
-        @error="onError"
-      >
-      <span
-        v-else
-        :aria-label="label"
-        :class="['font-semibold text-text-secondary', sizes[size].initial]"
-        role="img"
-      >{{ initial }}</span>
+      <img v-if="showImage" :alt="label" class="size-full object-cover" :src="src" @error="onError" />
+      <span v-else :aria-label="label" :class="['font-semibold text-text-secondary', sizes[size].initial]" role="img">{{
+        initial
+      }}</span>
     </span>
-    <Badge
-      v-if="badge"
-      :class="badges[size].position"
-      :label="badge"
-      :type="badges[size].type"
-    />
+    <Badge v-if="badge" :class="badges[size].position" :label="badge" :type="badges[size].type" />
   </span>
 </template>

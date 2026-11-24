@@ -2,13 +2,7 @@
 
 import { forwardRef, useId, useRef } from "react";
 import { fieldSizes } from "./field-input";
-import {
-  FieldMessage,
-  fieldBox,
-  fieldBoxFocusWithin,
-  keepFocus,
-  pickMessage,
-} from "./field-message";
+import { FieldMessage, fieldBox, fieldBoxFocusWithin, keepFocus, pickMessage } from "./field-message";
 import {
   ChevronIcon,
   triggerTextStyle,
@@ -59,13 +53,7 @@ interface SelectBaseProps {
  * 트리거 아래에 absolute로 붙어 overflow가 막힌 부모 안에서 잘리거나 부모에 스크롤이 생길 수 있다.
  */
 export type SelectProps = SelectBaseProps &
-  (
-    | { label: React.ReactNode }
-    | ({ label?: undefined } & (
-        | { "aria-label": string }
-        | { "aria-labelledby": string }
-      ))
-  );
+  ({ label: React.ReactNode } | ({ label?: undefined } & ({ "aria-label": string } | { "aria-labelledby": string })));
 
 // 값은 Figma PDS_v2 Select_box 기준. 트리거는 TextField와 같은 크기(fieldSizes), 색, 상태 규칙을 쓴다.
 // 목록, 항목, 트리거 글자색 규칙은 select-popup.tsx에 있다.
@@ -126,10 +114,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
   const textStyle = triggerTextStyle(disabled, readOnly, Boolean(popup.selectedOption));
 
   return (
-    <div
-      className={["flex flex-col gap-2", className].filter(Boolean).join(" ")}
-      ref={popup.wrapperRef}
-    >
+    <div className={["flex flex-col gap-2", className].filter(Boolean).join(" ")} ref={popup.wrapperRef}>
       {label ? (
         // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- 포커스 유지용 mousedown이고 클릭 동작은 그대로다
         <label
@@ -180,9 +165,7 @@ export const Select = forwardRef<HTMLButtonElement, SelectProps>(function Select
         </div>
         {popup.dropdown}
       </div>
-      {message ? (
-        <FieldMessage id={messageId} kind={message.kind} text={message.text} />
-      ) : null}
+      {message ? <FieldMessage id={messageId} kind={message.kind} text={message.text} /> : null}
       {popup.sheet}
     </div>
   );

@@ -72,7 +72,13 @@ function NumericSample(): React.JSX.Element {
         maskedSegments={[2, 3]}
         segments={[4, 4, 4, 4]}
       />
-      <TextFieldMulti defaultValue={["09", "28"]} label="카드 유효기간" placeholder={["MM", "YY"]} segments={[2, 2]} separator="/" />
+      <TextFieldMulti
+        defaultValue={["09", "28"]}
+        label="카드 유효기간"
+        placeholder={["MM", "YY"]}
+        segments={[2, 2]}
+        separator="/"
+      />
       <TextField align="right" defaultValue="345,000" inputMode="numeric" label="사용 포인트" unit="원" />
       <TextField
         align="right"
@@ -125,7 +131,13 @@ function EmailSample(): React.JSX.Element {
       title="이메일 입력 필드 (Email Field)"
     >
       {/* "@"를 입력하면 많이 쓰는 도메인이 아래에 열린다. 목록에 없는 도메인은 그대로 입력한다. */}
-      <TextField emailDomains hint="@를 입력하면 도메인을 고를 수 있어요" label="이메일" placeholder="이메일을 입력하세요" type="email" />
+      <TextField
+        emailDomains
+        hint="@를 입력하면 도메인을 고를 수 있어요"
+        label="이메일"
+        placeholder="이메일을 입력하세요"
+        type="email"
+      />
       {/* 아이디, @, 도메인 셀렉트가 따로 있는 형태. "직접입력"을 고르면 셀렉트 자리가 입력란으로 바뀐다. */}
       <div className="flex items-end gap-2">
         <TextField className="min-w-0 flex-1" label="이메일" placeholder="아이디" />
@@ -291,7 +303,12 @@ function PasswordSample(): React.JSX.Element {
       ]}
       title="비밀번호 필드 (Password Field)"
     >
-      <TextField autoComplete="new-password" hint="입력시 필요한 정보를 입력해 주세요" label="비밀번호" type="password" />
+      <TextField
+        autoComplete="new-password"
+        hint="입력시 필요한 정보를 입력해 주세요"
+        label="비밀번호"
+        type="password"
+      />
       <TextField
         action={
           <button
@@ -384,9 +401,33 @@ export const RowScreen: Story = {
       <hr className="border-dashed border-border-neutral-light" />
       <div className="flex flex-col gap-2">
         <h2 className="text-heading-small font-semibold text-text-basic">전세&월세정보</h2>
-        <TextField align="right" inputMode="numeric" label="대출금액" layout="row" placeholder="금액 입력" secureIcon unit="원" />
-        <TextField align="right" inputMode="decimal" label="금리" layout="row" placeholder="금리 입력" secureIcon unit="%" />
-        <TextField align="right" inputMode="numeric" label="보증금 대출" layout="row" placeholder="금액 입력" secureIcon unit="원" />
+        <TextField
+          align="right"
+          inputMode="numeric"
+          label="대출금액"
+          layout="row"
+          placeholder="금액 입력"
+          secureIcon
+          unit="원"
+        />
+        <TextField
+          align="right"
+          inputMode="decimal"
+          label="금리"
+          layout="row"
+          placeholder="금리 입력"
+          secureIcon
+          unit="%"
+        />
+        <TextField
+          align="right"
+          inputMode="numeric"
+          label="보증금 대출"
+          layout="row"
+          placeholder="금액 입력"
+          secureIcon
+          unit="원"
+        />
       </div>
     </div>
   ),
