@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import type { ToggleSize } from "./toggle";
 import { inputAttrs } from "./input-attrs";
 
@@ -21,6 +21,10 @@ const { icon = false, size } = defineProps<{
 }>();
 
 defineSlots<{ default?: () => unknown }>();
+
+const inputRef = ref<HTMLInputElement>();
+// 포커스는 focus()로만 연다. input 요소는 내보내지 않는다(DOM을 직접 바꾸면 v-model 값과 어긋난다). CLAUDE.md Vue 규칙 참고.
+defineExpose({ focus: (options?: FocusOptions) => inputRef.value?.focus(options) });
 
 const track =
   "peer col-start-1 row-start-1 cursor-pointer appearance-none rounded-full " +
@@ -90,6 +94,7 @@ const style = computed(() => sizes[size ?? (icon ? "medium" : "large")]);
   >
     <!-- role·type은 v-bind 뒤에 둬 쓰는 쪽 속성이 덮지 못하게 한다. -->
     <input
+      ref="inputRef"
       v-model="checked"
       v-bind="inputAttrs($attrs)"
       role="switch"

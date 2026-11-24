@@ -1,9 +1,11 @@
 import type { Meta, StoryObj } from "@storybook/vue3-vite";
+import { ref } from "vue";
+import { Button } from "./button";
 import { Spinner } from "./spinner";
 import type { SpinnerSize } from "./spinner";
+import { TextField } from "./text-field";
 
 // React 스토리(packages/ui/src/spinner.stories.tsx)와 같은 구성이다.
-// InComponent(TextField, Button 안)는 TextField가 필요해 Vue TextField를 옮기는 2단계에서 추가한다.
 const sizes: SpinnerSize[] = [16, 20, 24, 32, 40, 48];
 
 const meta: Meta<typeof Spinner> = {
@@ -45,6 +47,28 @@ export const WithMessage: Story = {
           <br />
           잠시만 기다려 주세요
         </p>
+      </div>
+    `,
+  }),
+};
+
+// Figma 샘플 "컴포넌트 내부 로딩"(11389:80908): 세로로 간격 24.
+// TextField는 박스 오른쪽 끝(action slot)에 20px, 입력 글자와 8 간격. 필드는 기본 모양이고 안내 문구는 없다.
+// 글자를 입력하면(값이 있으면) 확인 중으로 보고 스피너를 보여준다.
+// Button은 비활성 모양으로 글자 뒤(right-icon slot)에 20px, 간격 4. Figma도 비활성 버튼 위의 기본 색 스피너라 흰색 변형은 만들지 않았다.
+export const InComponent: Story = {
+  render: () => ({
+    components: { Button, Spinner, TextField },
+    setup: () => ({ value: ref("") }),
+    template: `
+      <div class="flex w-87.5 flex-col items-start gap-6">
+        <TextField v-model="value" class="w-full" label="인증번호" placeholder="내용을 입력하세요">
+          <template v-if="value" #action><Spinner label="인증번호 확인 중" :size="20" /></template>
+        </TextField>
+        <Button disabled>
+          버튼
+          <template #right-icon><Spinner label="처리 중" :size="20" /></template>
+        </Button>
       </div>
     `,
   }),

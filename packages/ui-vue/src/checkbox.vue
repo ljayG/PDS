@@ -35,6 +35,9 @@ watchEffect(() => {
   if (inputRef.value) inputRef.value.indeterminate = isBox.value && indeterminate;
 });
 
+// 포커스는 focus()로만 연다. input 요소는 내보내지 않는다(DOM을 직접 바꾸면 v-model 값과 어긋난다). CLAUDE.md Vue 규칙 참고.
+defineExpose({ focus: (options?: FocusOptions) => inputRef.value?.focus(options) });
+
 const boxInput =
   "peer col-start-1 row-start-1 cursor-pointer appearance-none rounded-xsmall border " +
   "transition-colors duration-200 " +

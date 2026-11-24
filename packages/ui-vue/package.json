@@ -78,6 +78,18 @@
     "./toggle": {
       "types": "./src/toggle.ts",
       "import": "./dist/toggle.js"
+    },
+    "./text-field": {
+      "types": "./src/text-field.ts",
+      "import": "./dist/text-field.js"
+    },
+    "./textarea": {
+      "types": "./src/textarea.ts",
+      "import": "./dist/textarea.js"
+    },
+    "./text-field-multi": {
+      "types": "./src/text-field-multi.ts",
+      "import": "./dist/text-field-multi.js"
     }
   },
   "scripts": {
