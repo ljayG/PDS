@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import type { RadioSize } from "./radio";
 import { inputAttrs } from "./input-attrs";
 
@@ -32,6 +32,10 @@ const checked = computed(() => model.value !== undefined && String(model.value) 
 function onChange(): void {
   model.value = ownValue.value;
 }
+
+const inputRef = ref<HTMLInputElement>();
+// 포커스는 focus()로만 연다. input 요소는 내보내지 않는다(DOM을 직접 바꾸면 v-model 값과 어긋난다). CLAUDE.md Vue 규칙 참고.
+defineExpose({ focus: (options?: FocusOptions) => inputRef.value?.focus(options) });
 
 const input =
   "peer col-start-1 row-start-1 cursor-pointer appearance-none rounded-full border " +
@@ -68,6 +72,7 @@ const sizes: Record<RadioSize, { input: string; dot: string; label: string }> = 
          이 순서가 동작을 정하므로 속성 순서 규칙을 이 요소에서만 끈다. -->
     <!-- eslint-disable vue/attributes-order -->
     <input
+      ref="inputRef"
       @change="onChange"
       v-bind="inputAttrs($attrs)"
       :checked="checked"
