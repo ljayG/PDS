@@ -83,3 +83,4 @@ pnpm changeset                        # 변경 이력 추가
 - `CURRENT.md`는 사용자가 요청할 때만 `docs/handoff/TEMPLATE.md` 양식에 맞춰 갱신한다. 작업을 마쳤다고 먼저 갱신하거나 갱신을 제안하지 않는다.
 - 갱신 전 이전 `CURRENT.md`는 `docs/handoff/archive/`에 날짜를 붙여 보관한다.
 - 접속 정보, 토큰, 고객사 내부 정보는 적지 않는다.
+- 확인·보관·작성의 상세 절차는 `handoff` 스킬(`.claude/skills/handoff/SKILL.md`)을 따른다.
