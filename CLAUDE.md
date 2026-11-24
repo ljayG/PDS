@@ -37,6 +37,7 @@ pnpm install
 pnpm dev                              # turbo: web(3000) + docs(6006) + ui watch + web-nuxt(3001) + docs-vue(6007) + ui-vue watch
 pnpm build                            # 전체 빌드
 pnpm lint                             # 전체 린트
+pnpm format                           # Prettier 포맷(ts, tsx, vue). CI는 pnpm format:check로 검사
 pnpm turbo run build --filter=web     # web과 의존 패키지(ui)만 빌드
 pnpm --filter docs dev                # React Storybook만 실행(6006)
 pnpm --filter docs-vue dev            # Vue Storybook만 실행(6007)
